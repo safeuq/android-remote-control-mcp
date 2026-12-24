@@ -370,6 +370,12 @@ class ToolPermissionsIntegrationTest {
                 "update_calendar_event",
                 "delete_calendar_event",
                 "respond_to_calendar_event",
+                "learn_start",
+                "learn_save",
+                "learn_cancel",
+                "list_actions",
+                "run_action",
+                "delete_action",
             )
     }
 }

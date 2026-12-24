@@ -426,4 +426,15 @@ internal val ALL_TOOL_CATEGORIES: List<ToolCategory> =
                 ),
             ),
         ),
+        ToolCategory(
+            R.string.mcp_tools_category_actions,
+            listOf(
+                ToolEntry("learn_start", R.string.mcp_tool_learn_start, R.string.tool_call_action_learn_start),
+                ToolEntry("learn_save", R.string.mcp_tool_learn_save, R.string.tool_call_action_learn_save),
+                ToolEntry("learn_cancel", R.string.mcp_tool_learn_cancel, R.string.tool_call_action_learn_cancel),
+                ToolEntry("list_actions", R.string.mcp_tool_list_actions, R.string.tool_call_action_list_actions),
+                ToolEntry("run_action", R.string.mcp_tool_run_action, R.string.tool_call_action_run_action),
+                ToolEntry("delete_action", R.string.mcp_tool_delete_action, R.string.tool_call_action_delete_action),
+            ),
+        ),
     )

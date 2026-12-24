@@ -10,6 +10,7 @@ import com.danielealbano.androidremotecontrolmcp.mcp.tools.ReferenceCountedToolC
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.ShellToolContext
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.ToolCallIndicator
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.ToolUsageRecorder
+import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerActionTools
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerAppManagementTools
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerCalendarTools
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerCallTools
@@ -55,6 +56,7 @@ class McpToolRegistration
         private val sms: SmsToolDeps,
         private val calendar: CalendarToolDeps,
         private val toolUsageRecorder: ToolUsageRecorder,
+        private val actions: ActionToolDeps,
         @ApplicationContext private val context: Context,
     ) {
         /** The indicator of the last [registerAll] (the start's thread), turned off by [releaseToolCallIndicator]. */
@@ -83,6 +85,7 @@ class McpToolRegistration
                     toolCallIndicator,
                     inFlightToolCalls,
                     toolUsageRecorder,
+                    actions.recorder,
                 )
             registerAccessibilityToolBundle(registrar, toolNamePrefix, perms)
             val d = device
@@ -117,6 +120,7 @@ class McpToolRegistration
             registerCallTools(registrar, calls, privacy, toolNamePrefix, perms)
             registerSmsTools(registrar, sms, privacy, toolNamePrefix, perms)
             registerCalendarTools(registrar, calendar, privacy, toolNamePrefix, perms)
+            registerActionTools(registrar, actions, toolNamePrefix, perms)
         }
 
         private fun registerAccessibilityToolBundle(

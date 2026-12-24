@@ -145,6 +145,7 @@ The typical startup flow: User opens app → enables Accessibility Service in An
   - `services/calls/` — `CallsManager.kt`, `CallsManagerImpl.kt`, `CallsError.kt`, `CallsErrorMapping.kt`, `CallsPlatform.kt`, `AndroidCallsPlatform.kt` (the only user of the deprecated Telecom and Telephony call APIs), `CallLogPlatform.kt`, `AndroidCallLogPlatform.kt`, `SimAccounts.kt`, `CallStates.kt`, `CallLogSearch.kt`, `CallPartyResolver.kt`
   - `services/sms/` — `SmsProvider.kt` (with the filter, row, request and result types), `SmsProviderImpl.kt`, `SmsPlatform.kt`, `AndroidSmsPlatform.kt` (the provider queries and the number matching), `AndroidPreparedSms.kt` (submits the parts and receives their sent results), `SmsSendTracker.kt`
   - `services/calendar/` — `CalendarManager.kt`, `CalendarManagerImpl.kt`, `CalendarError.kt`, `CalendarErrorMapping.kt`, `CalendarPlatform.kt`, `AndroidCalendarPlatform.kt`, `CalendarColumns.kt`, `CalendarList.kt`, `EventState.kt`, `EventTimes.kt`, `Recurrence.kt`, `RecurrenceDates.kt`, `EventSearch.kt`, `EventReader.kt`, `EventValues.kt`, `EventChanges.kt`, `RelatedRows.kt`, `EventWriter.kt`, `EventScopes.kt`, `OccurrencePlans.kt`, `SeriesPlans.kt`, `WritePlan.kt`, `EventUpdatePlanner.kt`, `EventDeletes.kt`, `EventResponses.kt`
+  - `services/actions/` — `LearnedAction.kt` (the saved form and its `{parameter}` templates), `LearnedActionStore.kt`, `ActionNodes.kt` (node to selector and back), `ActionRecorder.kt`, `ActionRunner.kt`
   - `services/channel/` — `EventChannelService.kt`, `EventDispatcher.kt`, `EventDispatcherImpl.kt`, `GeofenceChannelController.kt`, `listeners/` (`NotificationEventListener.kt`, `WifiEventListener.kt`, `CallEventListener.kt`, `SmsEventListener.kt`)
   - `services/mcp/` — `McpServerService.kt`, `McpToolRegistration.kt`, `McpToolDependencies.kt`, `ContactsToolDeps.kt`, `CallsToolDeps.kt`, `CalendarToolDeps.kt`, `SmsToolDeps.kt`, `ServerStartTracker.kt`, `InactivityTimer.kt` (stops the server when it is not used), `WakeAlarm.kt`, `InactivityStopNotifier.kt`, `McpServerStarter.kt` (starts or restarts the server with the saved settings for the "Register with" card, in the app's scope), `BootCompletedReceiver.kt`, `AdbConfigHandler.kt`, `AdbConfigReceiver.kt`, `AdbServiceTrampolineActivity.kt`
   - `services/tunnel/` — `TunnelProvider.kt`, `TunnelManager.kt`, `TunnelListenerHost.kt`, `TunnelClientAddresses.kt`, `TunnelTlsContext.kt`, `CloudflareTunnelProvider.kt`, `CloudflaredBinaryResolver.kt`, `AndroidCloudflareBinaryResolver.kt`, `NgrokTunnelProvider.kt`
@@ -241,7 +242,7 @@ Tool errors are returned as `CallToolResult(isError = true)` with an error messa
 
 ## MCP Tools Specification
 
-The MCP server exposes 98 tools across 19 categories, 97 of them by default (`android_wake_screen` is off until the user turns it on). For the parameters of every tool, usage examples, and implementation notes, see [the tool reference](../tools/overview.md).
+The MCP server exposes 104 tools across 20 categories, 103 of them by default (`android_wake_screen` is off until the user turns it on). For the parameters of every tool, usage examples, and implementation notes, see [the tool reference](../tools/overview.md).
 
 > **Tool Naming Convention**: All tool names are prefixed with `android_` by default (e.g., `android_tap`, `android_find_nodes`). When a device slug is configured (e.g., `pixel7`), the prefix becomes `android_pixel7_` (e.g., `android_pixel7_tap`). See [the tool reference](../tools/overview.md) for details.
 
@@ -516,6 +517,23 @@ The MCP server exposes 98 tools across 19 categories, 97 of them by default (`an
 
 ---
 
+### 20. Learned Action Tools (6 tools)
+
+| Tool | Description | Required Params | Optional Params |
+|------|-------------|-----------------|-----------------|
+| `android_learn_start` | Restart an app at its first screen and record the node, typing and key tool calls that follow, or repair a saved action from a step on | `name` (string) | `description`, `package_id` (string, both required for a new action), `parameters` (object of example values), `from_step` (int) |
+| `android_learn_save` | Save the recording with the node that shows the task worked | `verify_by`, `verify_value` (string) | — |
+| `android_learn_cancel` | Drop the recording | — | — |
+| `android_list_actions` | List the saved actions | — | `package_id` (string) |
+| `android_run_action` | Run a saved action with other values | `name` (string) | `arguments` (object, a value per parameter) |
+| `android_delete_action` | Delete a saved action | `name` (string) | — |
+
+**Model**: `LoggedToolRegistrar` passes every call through `ActionRecorder` and keeps the handlers by name, so `ActionRunner` replays a step through the handler of its tool; a disabled tool has no handler, so its steps fail. A step stores a selector that is unique on screen, never a `node_id`. A step that ran is never repeated; only a `NodeNotFound`, where the tool did nothing, is tried again.
+
+**Errors**: `McpToolException.InvalidParams` for invalid parameters, a node no selector tells apart and tools that cannot be recorded; `McpToolException.ActionFailed` while another action runs; a failed run is an error result naming the step.
+
+---
+
 ## Android-Specific Conventions
 
 ### Service Lifecycle Management
@@ -720,7 +738,7 @@ HomeScreen contains a TopAppBar, then a scrollable layout with: ServerStatusCard
 ### Integration Tests
 
 - **Framework**: Ktor `testApplication`, JUnit 5, MockK
-- **Scope**: Full HTTP stack (authentication, JSON-RPC protocol, tool dispatch) via in-process Ktor test server; all 19 tool categories, error code propagation
+- **Scope**: Full HTTP stack (authentication, JSON-RPC protocol, tool dispatch) via in-process Ktor test server; all 20 tool categories, error code propagation
 - **Mocking**: Mock Android services (`ActionExecutor`, `AccessibilityServiceProvider`, `ScreenCaptureProvider`, `AccessibilityTreeParser`, `ElementFinder`, `TypeInputController`, `StorageLocationProvider`, `FileOperationProvider`, `AppManager`, `CameraProvider`, `LocationProvider`, `ContactsManager`, `CallsManager`, `CalendarManager`, `SmsProvider`) via interfaces; real SDK `Server` behind the production stateless endpoint (`installMcpStatelessTransport`) and `BearerTokenAuth`
 - **Infrastructure**: `McpIntegrationTestHelper` configures `testApplication` with same routing as production `McpServer`; uses SDK `Client` + `StreamableHttpClientTransport` for type-safe MCP communication
 - **Real engine**: `ToolCallCancellationNettyIntegrationTest` serves the endpoint on a real Netty engine, as the in-process test engine has no connection to close, and checks that a client closing its HTTP/1.1 connection or resetting its HTTP/2 (h2c) stream cancels the running tool call and leaves no session behind. `StatelessSessionCleanupIntegrationTest` also runs on it, with bearer authentication on, and checks that every POST reaching the transport leaves no SDK session behind, whether the transport refuses it (each of its refusals, with its status) or answers it, that 150 refused POSTs do not stop a later tool call, that 32 tool calls running at once are all answered and cleaned up, and that requests refused by authentication or as GET or DELETE never open a session

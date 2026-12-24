@@ -43,6 +43,7 @@ This folder holds the documentation of Android Remote Control MCP, which is publ
 - [Calls](tools/calls.md)
 - [SMS](tools/sms.md)
 - [Calendar](tools/calendar.md)
+- [Learned actions](tools/actions.md)
 
 ## More
 

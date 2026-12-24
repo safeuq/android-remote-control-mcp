@@ -2116,4 +2116,18 @@
     <string name="tool_call_action_peek_sms">Peeking at an SMS message</string>
     <!-- Tool call banner: the agent is sending a text message -->
     <string name="tool_call_action_send_sms">Sending an SMS message</string>
+    <!-- Learned actions: only in this fork, so not sent to the translators -->
+    <string name="mcp_tools_category_actions" translatable="false">Learned Actions</string>
+    <string name="mcp_tool_learn_start" translatable="false">Learn Action: Start</string>
+    <string name="tool_call_action_learn_start" translatable="false">Starting to learn an action</string>
+    <string name="mcp_tool_learn_save" translatable="false">Learn Action: Save</string>
+    <string name="tool_call_action_learn_save" translatable="false">Saving a learned action</string>
+    <string name="mcp_tool_learn_cancel" translatable="false">Learn Action: Cancel</string>
+    <string name="tool_call_action_learn_cancel" translatable="false">Dropping the action being learned</string>
+    <string name="mcp_tool_list_actions" translatable="false">List Learned Actions</string>
+    <string name="tool_call_action_list_actions" translatable="false">Listing learned actions</string>
+    <string name="mcp_tool_run_action" translatable="false">Run Learned Action</string>
+    <string name="tool_call_action_run_action" translatable="false">Running a learned action</string>
+    <string name="mcp_tool_delete_action" translatable="false">Delete Learned Action</string>
+    <string name="tool_call_action_delete_action" translatable="false">Deleting a learned action</string>
 </resources>

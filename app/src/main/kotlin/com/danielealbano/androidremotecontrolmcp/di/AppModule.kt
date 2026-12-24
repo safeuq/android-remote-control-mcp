@@ -49,6 +49,7 @@ import com.danielealbano.androidremotecontrolmcp.services.accessibility.ScreenSt
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.ScreenStateSnapshotCacheImpl
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.TypeInputController
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.TypeInputControllerImpl
+import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedActionStore
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManager
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManagerImpl
 import com.danielealbano.androidremotecontrolmcp.services.calendar.AndroidCalendarPlatform
@@ -132,6 +133,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import java.io.File
 import javax.inject.Qualifier
 import javax.inject.Singleton
 
@@ -194,6 +196,15 @@ object AppModule {
     fun providePrivacyModelStore(
         @ApplicationContext context: Context,
     ): PrivacyModelStore = PrivacyModelStore(context.filesDir)
+
+    /**
+     * Provides the store of the learned actions, in their own folder of the app's private files.
+     */
+    @Provides
+    @Singleton
+    fun provideLearnedActionStore(
+        @ApplicationContext context: Context,
+    ): LearnedActionStore = LearnedActionStore(File(context.filesDir, "actions"))
 
     /**
      * Provides what the phone reports about itself to the free E2E tunnel service, read from `Build` once.

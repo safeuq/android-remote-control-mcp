@@ -31,7 +31,10 @@ import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthServerDeps
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.installOAuthRoutes
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.LoggedToolRegistrar
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.McpToolUtils
+import com.danielealbano.androidremotecontrolmcp.mcp.tools.NodeTargetResolver
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.ShellToolContext
+import com.danielealbano.androidremotecontrolmcp.mcp.tools.WaitForIdleTool
+import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerActionTools
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerAppManagementTools
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerCalendarTools
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.registerCallTools
@@ -83,6 +86,10 @@ import com.danielealbano.androidremotecontrolmcp.services.accessibility.ScreenSt
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.ScreenStateSnapshotCacheImpl
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.TypeInputController
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.WebViewNodeMerger
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionNodes
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionRecorder
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionRunner
+import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedActionStore
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManager
 import com.danielealbano.androidremotecontrolmcp.services.calendar.CalendarManager
 import com.danielealbano.androidremotecontrolmcp.services.calls.CallPartyResolver
@@ -91,6 +98,8 @@ import com.danielealbano.androidremotecontrolmcp.services.camera.CameraProvider
 import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsManager
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
 import com.danielealbano.androidremotecontrolmcp.services.location.LocationProvider
+import com.danielealbano.androidremotecontrolmcp.services.mcp.AccessibilityToolDeps
+import com.danielealbano.androidremotecontrolmcp.services.mcp.ActionToolDeps
 import com.danielealbano.androidremotecontrolmcp.services.mcp.CalendarToolDeps
 import com.danielealbano.androidremotecontrolmcp.services.mcp.CallsToolDeps
 import com.danielealbano.androidremotecontrolmcp.services.mcp.ContactsToolDeps
@@ -128,6 +137,8 @@ import io.modelcontextprotocol.kotlin.sdk.types.McpJson
 import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import java.io.File
+import java.util.UUID
 
 /**
  * Integration test helper that configures a Ktor [testApplication] with the same
@@ -308,7 +319,14 @@ object McpIntegrationTestHelper {
         perms: ToolPermissionsConfig = ToolPermissionsConfig(),
     ) {
         val toolNamePrefix = McpToolUtils.buildToolNamePrefix(deviceSlug)
-        val registrar = LoggedToolRegistrar(server, deps.serverLog, inFlightToolCalls = deps.inFlightToolCalls)
+        val actions = actionToolDeps(deps)
+        val registrar =
+            LoggedToolRegistrar(
+                server,
+                deps.serverLog,
+                inFlightToolCalls = deps.inFlightToolCalls,
+                actionRecorder = actions.recorder,
+            )
         registerScreenIntrospectionTools(
             registrar,
             deps.treeParser,
@@ -339,6 +357,33 @@ object McpIntegrationTestHelper {
         registerGestureTools(registrar, deps.actionExecutor, toolNamePrefix, perms)
         registerInteractionToolBundle(registrar, deps, toolNamePrefix, perms)
         registerNonAccessibilityTools(registrar, deps, toolNamePrefix, perms)
+        registerActionTools(registrar, actions, toolNamePrefix, perms)
+    }
+
+    /** The learned action tools' deps over [deps]: everything real but the screen and the app manager. */
+    fun actionToolDeps(deps: MockDependencies): ActionToolDeps {
+        val accessibility =
+            AccessibilityToolDeps(
+                deps.actionExecutor,
+                deps.accessibilityServiceProvider,
+                deps.treeParser,
+                deps.elementFinder,
+                deps.nodeCache,
+                deps.typeInputController,
+            )
+        val actionNodes = ActionNodes(deps.elementFinder)
+        val targetResolver = NodeTargetResolver(deps.elementFinder, deps.privacyToolGate, deps.placeholderSubstitutor)
+        return ActionToolDeps(
+            deps.learnedActionStore,
+            ActionRecorder(accessibility, targetResolver, deps.placeholderSubstitutor, actionNodes),
+            ActionRunner(
+                accessibility,
+                deps.appManager,
+                WaitForIdleTool(deps.accessibilityServiceProvider),
+                actionNodes,
+            ),
+            deps.placeholderSubstitutor,
+        )
     }
 
     private fun registerInteractionToolBundle(
@@ -772,4 +817,5 @@ data class MockDependencies(
     val calendarManager: CalendarManager = mockk(),
     /** A real store, as the contacts tools' keyed writes and place_call run through it in production. */
     val idempotencyStore: IdempotencyStore = IdempotencyStore(Dispatchers.IO),
+    val learnedActionStore: LearnedActionStore = LearnedActionStore(File("build/tmp/actions-${UUID.randomUUID()}")),
 )

@@ -238,7 +238,22 @@ class AppManagerTest {
                 // Assert
                 assertTrue(result.isSuccess)
                 verify { mockIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                verify(exactly = 0) { mockIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK) }
                 verify { mockContext.startActivity(mockIntent) }
+            }
+
+        @Test
+        fun `openApp with restart closes the screens the app was left on`() =
+            runTest {
+                val mockIntent = mockk<Intent>(relaxed = true)
+                every {
+                    mockPackageManager.getLaunchIntentForPackage("com.test.app")
+                } returns mockIntent
+                every { mockContext.startActivity(any()) } just Runs
+
+                assertTrue(appManager.openApp("com.test.app", restart = true).isSuccess)
+
+                verify { mockIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK) }
             }
 
         @Test

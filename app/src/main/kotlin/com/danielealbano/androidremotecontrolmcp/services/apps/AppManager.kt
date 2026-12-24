@@ -23,10 +23,14 @@ interface AppManager {
      * Launches an application by its package ID.
      *
      * @param packageId The application package name (e.g., "com.example.app").
+     * @param restart Opens the app at its first screen, closing the ones it was left on, instead of returning to them.
      * @return [Result.success] if the app was launched, [Result.failure] if not found
      *         or the app has no launchable activity.
      */
-    suspend fun openApp(packageId: String): Result<Unit>
+    suspend fun openApp(
+        packageId: String,
+        restart: Boolean = false,
+    ): Result<Unit>
 
     /**
      * Kills a background application process.

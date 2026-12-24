@@ -65,7 +65,10 @@ class AppManagerImpl
                 .toList()
         }
 
-        override suspend fun openApp(packageId: String): Result<Unit> =
+        override suspend fun openApp(
+            packageId: String,
+            restart: Boolean,
+        ): Result<Unit> =
             try {
                 val intent =
                     context.packageManager.getLaunchIntentForPackage(packageId)
@@ -73,6 +76,7 @@ class AppManagerImpl
                             IllegalArgumentException("No launchable activity found for package '$packageId'"),
                         )
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (restart) intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 context.startActivity(intent)
                 Log.i(TAG, "Launched application: $packageId")
                 Result.success(Unit)

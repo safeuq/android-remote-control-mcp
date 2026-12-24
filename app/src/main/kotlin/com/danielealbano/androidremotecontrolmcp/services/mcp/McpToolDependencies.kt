@@ -12,6 +12,9 @@ import com.danielealbano.androidremotecontrolmcp.services.accessibility.ElementF
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.ScreenStateSnapshotCache
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.TypeInputController
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.WebViewNodeMerger
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionRecorder
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionRunner
+import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedActionStore
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManager
 import com.danielealbano.androidremotecontrolmcp.services.camera.CameraProvider
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
@@ -95,4 +98,14 @@ class ShellToolDeps
         val authorizer: ShellCommandAuthorizer,
         val settingsRepository: SettingsRepository,
         val scratchDirectory: ShellScratchDirectory,
+    )
+
+/** What the learned action tools record with, keep the actions in and run them with. */
+class ActionToolDeps
+    @Inject
+    constructor(
+        val store: LearnedActionStore,
+        val recorder: ActionRecorder,
+        val runner: ActionRunner,
+        val placeholderSubstitutor: PlaceholderSubstitutor,
     )

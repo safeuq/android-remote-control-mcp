@@ -5,6 +5,7 @@ import com.danielealbano.androidremotecontrolmcp.data.model.ServerLogEntry
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepository
 import com.danielealbano.androidremotecontrolmcp.mcp.InFlightToolCalls
 import com.danielealbano.androidremotecontrolmcp.mcp.McpCaller
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionRecorder
 import com.danielealbano.androidremotecontrolmcp.utils.uiText
 import io.modelcontextprotocol.kotlin.sdk.server.Server
 import io.modelcontextprotocol.kotlin.sdk.shared.currentRequestHandlerExtra
@@ -187,6 +188,7 @@ internal fun ToolCallIndicator.forToolCall(
  * from the call's answer, so a cancelled call is logged as cancelled, however it was cancelled.
  * [currentRequestId] reads the JSON-RPC id of the request being handled (see [cancellableToolHandler]).
  * [toolUsageRecorder] is told of every successful call (see [loggedToolHandler]).
+ * [actionRecorder] sees every call, so it can record the steps of a learned action.
  * A class method is used instead of a `Server` extension so the registration signature stays
  * within detekt's default `LongParameterList` function cap (5): `addTool` below has exactly 5
  * value parameters, and swapping `server` → `registrar` keeps every `registerXxxTools` function
@@ -198,6 +200,7 @@ class LoggedToolRegistrar internal constructor(
     private val toolCallIndicator: ToolCallIndicator,
     private val inFlightToolCalls: InFlightToolCalls,
     private val toolUsageRecorder: ToolUsageRecorder,
+    private val actionRecorder: ActionRecorder? = null,
     private val currentRequestId: suspend () -> RequestId?,
 ) {
     constructor(
@@ -206,14 +209,21 @@ class LoggedToolRegistrar internal constructor(
         toolCallIndicator: ToolCallIndicator = ToolCallIndicator.NONE,
         inFlightToolCalls: InFlightToolCalls,
         toolUsageRecorder: ToolUsageRecorder = ToolUsageRecorder.NONE,
+        actionRecorder: ActionRecorder? = null,
     ) : this(
         server,
         serverLog,
         toolCallIndicator,
         inFlightToolCalls,
         toolUsageRecorder,
+        actionRecorder,
         { currentRequestHandlerExtra()?.requestId },
     )
+
+    private val handlers = mutableMapOf<String, suspend (CallToolRequest) -> CallToolResult>()
+
+    /** The handler of the registered tool [toolName] (un-prefixed), or null when it is not registered. */
+    fun handlerOf(toolName: String): (suspend (CallToolRequest) -> CallToolResult)? = handlers[toolName]
 
     /**
      * [Server.addTool] with per-call TOOL_CALL logging, cancellable by `notifications/cancelled` (see
@@ -226,7 +236,10 @@ class LoggedToolRegistrar internal constructor(
         inputSchema: ToolSchema,
         handler: suspend (CallToolRequest) -> CallToolResult,
     ) {
-        val cancellable = cancellableToolHandler(inFlightToolCalls, currentRequestId, handler)
+        handlers[toolName] = handler
+        val recorded: suspend (CallToolRequest) -> CallToolResult =
+            if (actionRecorder == null) handler else { call -> actionRecorder.record(toolName, call, handler) }
+        val cancellable = cancellableToolHandler(inFlightToolCalls, currentRequestId, recorded)
         server.addTool(name = name, description = description, inputSchema = inputSchema) { request ->
             // The caller is bound to this request's session, whether the session runs the call inline or launches it
             val caller = inFlightToolCalls.callerOf(sessionId)
