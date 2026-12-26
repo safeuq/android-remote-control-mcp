@@ -49,6 +49,8 @@ object OAuthApprovalNotifier {
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent)
+                // Otherwise Android folds it into one group with the notification of the running server
+                .setGroup(McpApplication.OAUTH_APPROVAL_CHANNEL_ID)
                 .build()
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
     }
