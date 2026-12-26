@@ -7,7 +7,7 @@ Every setting lives in the app, grouped by screen under Settings, and most of th
 | Setting | Default | Description |
 |---|---|---|
 | Port | `8080` | The port of the HTTP or HTTPS server |
-| Binding Address | `127.0.0.1` | `127.0.0.1` for the phone alone, to use with a tunnel or, for local testing, adb port forwarding, `0.0.0.0` for every network, or one IP address of the phone, as [reaching the server](remote-access.md) explains |
+| Binding Address | Auto-discovery | Auto-discovery to let computers on the same network find the phone and ask for access, `127.0.0.1` for the phone alone, to use with a tunnel or, for local testing, adb port forwarding, `0.0.0.0` for every network, or one IP address of the phone, as [reaching the server](remote-access.md) explains |
 | Bearer Token | On, with a generated UUID | The static token in Settings, Access, accepted on `/mcp` while its switch is on, as the OAuth tokens are while OAuth is on, so a request needs a token of a method that is on, and clearing the value does not turn authentication off |
 | OAuth | On | The OAuth 2.1 server of the app, which Claude.ai, Claude Desktop, ChatGPT, Gemini and Kimi use, in Settings, Access |
 | Public URL override | Empty, so detected from each request | A fixed public host for the OAuth metadata and the links |
@@ -16,7 +16,8 @@ Every setting lives in the app, grouped by screen under Settings, and most of th
 | Auto-stop after inactivity | Off | Stops the server, tunnel included, once no tool call and no shell command has run for the time you set with the slider, from 5 to 45 minutes or from 1 to 24 hours, as described below, from the next start of the server |
 | Show tool-call indicator | On | Shows a banner at the top of the screen with what each tool call does, such as Taking a screenshot or Opening Calculator, and between calls a waiting banner for the time below, from the next start of the server |
 | Banner wait (seconds) | 15 | How long the waiting banner stays up after the last tool call ends, set with a slider from 0 to 60 seconds in steps of 5, where 0 hides the banner as soon as the call ends, from the next start of the server |
-| Device Slug | Empty | Adds an id to the tool names, so `pixel7` turns `android_tap` into `android_pixel7_tap` |
+| Device Name | The model of the phone | With Auto-discovery, the name computers find the phone by, up to 63 bytes |
+| Device Slug | Empty | With the other binding addresses, adds an id to the tool names, so `pixel7` turns `android_tap` into `android_pixel7_tap` |
 | Tool Permissions | Everything on, except `android_wake_screen` | Turns single tools and parameters on and off, in Settings, MCP Tools |
 
 ### Auto-stop after inactivity
@@ -32,7 +33,7 @@ Exempt the app from battery optimization, as the card on the Server screen asks,
 | Remote Access Tunnel | Off | Gives the server a public HTTPS address through the free end-to-end encrypted tunnel, Cloudflare or ngrok |
 | Tunnel Local Port | A random port from 61000 to 65535 | The port Cloudflare and ngrok forward to on the phone |
 
-Cloudflare and ngrok forward to `http://localhost:<port>`, so when the server already serves plain HTTP on `127.0.0.1` on that port, which happens with the binding set to localhost, to the network or to the specific address `127.0.0.1`, the tunnel uses it, while otherwise the server opens a plain HTTP listener of its own on `127.0.0.1` on that port, with the same authentication, so with HTTPS on and one of those bindings the port must differ from the server port. Installs from before this setting existed keep the server port instead of a random one, unless their HTTPS kept their Cloudflare or ngrok tunnel off.
+Cloudflare and ngrok forward to `http://localhost:<port>`. Auto-discovery always serves HTTPS, so there the server opens a plain HTTP listener of its own on `127.0.0.1` on that port, which must differ from the server port. With the other binding addresses, when the server already serves plain HTTP on `127.0.0.1` on that port, which happens with the binding set to localhost, to the network or to the specific address `127.0.0.1`, the tunnel uses it, while otherwise the server opens a plain HTTP listener of its own on `127.0.0.1` on that port, with the same authentication, so with HTTPS on and one of those bindings the port must differ from the server port. Installs from before this setting existed keep the server port instead of a random one, unless their HTTPS kept their Cloudflare or ngrok tunnel off.
 
 ## Files and downloads
 

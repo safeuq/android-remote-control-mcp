@@ -52,7 +52,7 @@ graph TB
 
         subgraph McpServerSvc["McpServerService (Foreground Service)"]
             subgraph Ktor["McpServer (Ktor)"]
-                HTTP["Main listener :8080 (HTTPS optional)\n127.0.0.1, 0.0.0.0 or a specific IP"]
+                HTTP["Main listener :8080 (HTTPS optional, always on with Auto-discovery)\nAuto-discovery, 127.0.0.1, 0.0.0.0 or a specific IP"]
                 StreamHTTP["Streamable HTTP /mcp\n(stateless, POST only; JSON-only, no SSE)"]
                 Auth["BearerTokenAuth (global)"]
                 SDK["SDK Server → Server.addTool()"]
@@ -121,9 +121,9 @@ graph TB
    - `McpServerService.onStartCommand()`:
      a. Calls `startForeground()` with notification (within 5 seconds)
      b. Reads `ServerConfig` from `SettingsRepository`, and refuses the start with `ServerStatus.Error` when `McpListenerRules` refuses its listener settings (Specific IP, tunnel local port), then empties the shell scratch folder and lets the shell process manager and the elevation approvals accept requests (`ShellLifecycle.onServerStart()`), and lets the keyed contacts and calendar writes, `place_call` and `send_sms` in again (`IdempotencyStore.onServerStart()`)
-     c. Gets/creates SSL keystore from `CertificateManager` (only if HTTPS enabled)
+     c. Gets/creates SSL keystore from `CertificateManager` (only if HTTPS enabled, or its own permanent one with Auto-discovery)
      d. Creates `McpServer` with config, keystore, SDK `Server` (MCP Kotlin SDK) and the port of the Cloudflare/ngrok loopback listener when one is needed (`McpListenerRules.tunnelListenerPort`)
-     e. Starts `InactivityTimer` when auto-stop is set, then Ktor: the main listener on the chosen address and port (HTTP by default, HTTPS if enabled) and the Cloudflare/ngrok loopback listener (plain HTTP on `127.0.0.1:<tunnel local port>`), each bind probed first so a taken port fails the start at once
+     e. Starts `InactivityTimer` when auto-stop is set, then Ktor: the main listener on the chosen address and port (HTTP by default, HTTPS if enabled) and the Cloudflare/ngrok loopback listener (plain HTTP on `127.0.0.1:<tunnel local port>`), each bind probed first so a taken port fails the start at once; with Auto-discovery `DeviceAnnouncer` then announces the device
      f. Updates `ServerStatus.Running` via companion-level StateFlow
      g. If tunnel enabled: starts `TunnelManager` with the same `ServerConfig` and the `McpServer` as `TunnelListenerHost` (free E2E tunnel: resumes the saved identity, renews a missing or expired certificate, or a saved chain the once-only check finds incomplete (both shown in the UI through `ArcTunnelRenewals`), opens the loopback TLS listener and the control stream; Cloudflare/ngrok: forward to `http://localhost:<tunnel local port>`)
      h. Tunnel status and URL logged to UI via `serverLogEvents` SharedFlow
@@ -355,7 +355,8 @@ sequenceDiagram
 
 ### Network Binding (Exposure Control)
 
-- Default: `127.0.0.1` (localhost only, requires `adb forward`)
+- Default: Auto-discovery. Binds `0.0.0.0` with HTTPS (a permanent self-signed certificate of its own), announces `_android-mcp._tcp` over mDNS (`DeviceAnnouncer`), and refuses connections that arrive over mobile data (`DeviceNetworks`). Computers get a token each after an approval on the device (`mcp/pairing/`: `Pairing`, `DiscoveryRoutes`, `DiscoveryAccess`; tokens hashed in `PairedComputers`)
+- Optional: `127.0.0.1` (localhost only, requires `adb forward`)
 - Optional: `0.0.0.0` (all interfaces, with security warning)
 - Optional: a specific IP of the device (IPv4 or IPv6, not IPv6 link-local, without a zone index; the main listener listens on that address only, so normally only its network reaches it, while an enabled tunnel adds its own listener on 127.0.0.1; the same warning). `McpListenerRules` checks it against the device's addresses: the UI disables Start with the error on the field, ADB and boot starts fail fast with the same error
 - Cloudflare and ngrok forward to `http://localhost:<tunnel local port>`. The main listener serves them when it already holds 127.0.0.1 on that port with plain HTTP (Localhost, Network, or the specific IP 127.0.0.1); otherwise a plain HTTP listener of its own on `127.0.0.1:<tunnel local port>` does, with the same application and authentication. With HTTPS on, that port must differ from the server port on such a binding (`McpListenerRules`)

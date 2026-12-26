@@ -50,7 +50,7 @@ The application is a **service-based Android app** that exposes an MCP server ov
 - **Type**: Android Foreground Service
 - **Purpose**: Run HTTP server implementing MCP protocol
 - **Lifecycle**: User-controlled via MainActivity (start/stop)
-- **Capabilities**: HTTP/HTTPS server using Ktor, MCP JSON-RPC 2.0 protocol, bearer token authentication, configurable binding address (127.0.0.1, 0.0.0.0 or a specific IP of the device), orchestrates calls to AccessibilityService
+- **Capabilities**: HTTP/HTTPS server using Ktor, MCP JSON-RPC 2.0 protocol, bearer token authentication, configurable binding address (Auto-discovery, 127.0.0.1, 0.0.0.0 or a specific IP of the device), orchestrates calls to AccessibilityService
 - **Implementation**: Foreground service with persistent notification, Kotlin coroutines for async request handling, reads configuration from DataStore, exposes Streamable HTTP endpoint at `/mcp` via MCP Kotlin SDK, graceful shutdown on service stop
 
 #### 3. MainActivity
@@ -861,7 +861,9 @@ Tunnel architecture:
 
 ### Network Security
 
-- **Default binding**: `127.0.0.1` (localhost only, requires `adb forward tcp:8080 tcp:8080`)
+- **Default binding**: Auto-discovery. Listens on every interface with HTTPS and a permanent self-signed certificate, and closes connections that arrive on a mobile data interface. The device announces itself as `_android-mcp._tcp` under the Device Name (its model unless changed); the id in the announcement is the start of the SHA-256 of the certificate
+- **Approving a computer**: `/pair/start` takes the computer's id, name and the hash of its random number and answers with the device's random number; `/pair/confirm` takes the computer's number and opens the approval screen with a 6-digit code made from the certificate and both numbers; `/pair/status` hands out the computer's own token once approved. 10 requests can be open at a time, for 5 minutes. Only the hash of a token is stored; Settings, Access, Approved devices removes one
+- **Localhost**: `127.0.0.1` (requires `adb forward tcp:8080 tcp:8080`)
 - **Network mode**: `0.0.0.0` (all interfaces) — display security warning dialog when selected
 - **Specific IP**: one IP address literal of the device (IPv4 or IPv6, never resolved; IPv6 link-local refused, as binding to it needs an interface name, and so is a zone index such as `%3`, which the URLs shown and shared would carry), saved as typed and checked by `McpListenerRules` against the addresses the device has (`NetworkInterface`): the UI shows the error on the field and disables Start, and every other start (ADB, boot) fails fast with the same error. The main listener then listens on that address only, so normally only the network of that address reaches it (any host that can route to the address can); an enabled tunnel adds its own listener on 127.0.0.1 (the Cloudflare/ngrok loopback listener, or the free E2E tunnel's TLS listener); the same security warning dialog as Network mode. For the Cloudflare/ngrok listener rule above (Tunnel architecture), the address 127.0.0.1 behaves as Localhost
 - The main listener or the Cloudflare/ngrok loopback listener failing to bind fails the start at once with its address in the message, no retries (the free E2E tunnel's own listener keeps its retries and never fails the start); after a failed start Start works again, unless the listener settings themselves block it
@@ -915,7 +917,8 @@ MCP tools return data originating from the Android device (UI element text, cont
 ### Server Defaults
 
 - **Port**: `8080`
-- **Binding Address**: `127.0.0.1` (localhost)
+- **Binding Address**: Auto-discovery
+- **Device Name**: Empty (the model of the device; used only with Auto-discovery)
 - **Specific IP**: Empty (used only when the binding is Specific IP)
 - **Tunnel Local Port**: on installs from before the setting, the server port (their Cloudflare/ngrok tunnels keep working unchanged); on fresh installs, and on installs whose HTTPS kept their Cloudflare/ngrok tunnel off, a random port of 61000-65535 (one-time initialization in `ensureAuthModelMigrated`)
 - **Bearer Token**: Auto-generated UUID once on first launch (persisted, upgrade-safe). Whether bearer auth is enforced is set by `bearer_token_enabled` (default true), not by the value — clearing the value (`--es bearer_token ""`) while enabled fails closed (401), it does NOT disable auth. To disable bearer auth use `--ez bearer_token_enabled false`.

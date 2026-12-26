@@ -8,6 +8,8 @@ Claude Desktop gets the phone through the custom connector you add on [Claude.ai
 
 ## Claude Code and agents with a config file
 
+On the same network as the phone, Claude Code needs no address and no token: install the plugin and approve the computer once on the phone, as [the local network](../guides/remote-access.md#the-local-network) explains. The rest of this section is for connecting from elsewhere and for other agents.
+
 Claude Code and most coding agents read their MCP servers from a config file, such as the `.mcp.json` of Claude Code, where you add the phone with its address and the bearer token, replacing the URL and `YOUR_TOKEN` with the values of the Server tab.
 
 ```json

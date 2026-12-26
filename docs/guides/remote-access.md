@@ -9,7 +9,7 @@ flowchart LR
     end
     C1["Claude.ai, ChatGPT, Gemini or any client on the internet"] -- "HTTPS" --> T["Free tunnel, Cloudflare or ngrok"]
     T -- "relays the connection" --> S
-    C2["Client on your VPN or local network"] -- "specific IP or network binding" --> S
+    C2["Client on your VPN or local network"] -- "Auto-discovery, specific IP or network binding" --> S
 ```
 
 ## The free end-to-end encrypted tunnel
@@ -25,5 +25,16 @@ Choose Cloudflare or ngrok as the provider in Settings, Tunnel, where Cloudflare
 To keep the phone reachable only by your own devices, put it on a VPN such as Tailscale, choose Specific IP as the Binding Address and enter the address of the phone on the VPN, so the server listens on that address alone, plus `127.0.0.1` when a tunnel is on, and clients on the VPN connect to `http://<vpn-address>:8080/mcp` with the bearer token, while the server does not start as long as the phone does not have that address.
 
 ## The local network
+
+With the Binding Address set to Auto-discovery, the default, computers on the same network find the phone by themselves, so there is no address or token to copy. In Claude Code, install the plugin and ask Claude to connect to the phone:
+
+```bash
+claude plugin marketplace add safeuq/ai-tools
+claude plugin install android-mcp@ai-tools
+```
+
+The phone shows a notification that opens the request with a 6-digit code. Approve it only when the computer shows the same code. Each computer is approved once and gets a token of its own, and it finds the phone again when the address of the phone changes. Settings, Access, Approved devices lists the approved computers, and removing one ends its access at once.
+
+Auto-discovery serves HTTPS with a certificate the phone makes for itself, which the plugin remembers when you approve the computer. The server listens on every network of the phone except mobile data, whose connections it refuses, and it announces the phone on Wi-Fi with the Device Name, its model unless you change it. A client that connects through a VPN or a tunnel uses the address and the login or token as before.
 
 With the Binding Address set to `0.0.0.0` the server listens on every network of the phone, so a client on the same WiFi connects to `http://DEVICE_IP:8080/mcp`, with the address shown on the Server tab and the bearer token, although every device on that network can then reach the server too, which is why the app warns you and why this fits only a network you trust.

@@ -177,7 +177,7 @@ Authentication is controlled by `--ez bearer_token_enabled <bool>` and `--ez oau
 | `bearer_token_enabled` | boolean | Accepts the static token, independently of its value, while the OAuth tokens are accepted as long as `oauth_enabled` is true |
 | `oauth_enabled` | boolean | Turns the OAuth 2.1 server on or off |
 | `public_url_override` | string | A fixed public host for the OAuth metadata and the links, where empty means detected from each request |
-| `binding_address` | string | `127.0.0.1`, `0.0.0.0` or an IP address of the phone |
+| `binding_address` | string | `auto_discovery`, `127.0.0.1`, `0.0.0.0` or an IP address of the phone |
 | `port` | int | The server port, from 1 to 65535 |
 | `auto_start_on_boot` | boolean | Starts the server when the phone boots |
 | `auto_stop_after_inactivity_minutes` | int | The minutes without a tool call or a running shell command after which the server [stops by itself](configuration.md#auto-stop-after-inactivity), any whole number and not only the choices of the slider, where 0 turns it off |
