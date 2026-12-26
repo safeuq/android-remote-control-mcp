@@ -1314,16 +1314,16 @@
     <string name="oauth_clients_revoke_cancel">Cancel</string>
 
     <!-- Settings, Access: row that opens the list of computers the user approved for Auto-discovery, and the title of that list -->
-    <string name="approved_computers_title">Approved computers</string>
-    <!-- Settings, Access, Approved computers: shown when the user has not approved any computer yet -->
-    <string name="approved_computers_empty">No approved computers. A computer appears here after you approve its request on this device.</string>
+    <string name="approved_computers_title">Approved devices</string>
+    <!-- Settings, Access, Approved devices: shown when the user has not approved any computer yet -->
+    <string name="approved_computers_empty">No approved devices. A device appears here after you approve its request on this phone or tablet.</string>
     <!-- Spoken by screen readers for the delete button of a computer; %1$s is the computer's name -->
     <string name="approved_computers_remove_named">Remove %1$s</string>
-    <!-- Settings, Access, Approved computers: title of the dialog that asks to confirm; %1$s is the computer's name -->
+    <!-- Settings, Access, Approved devices: title of the dialog that asks to confirm; %1$s is the computer's name -->
     <string name="approved_computers_remove_title">Remove %1$s?</string>
-    <!-- Settings, Access, Approved computers: text of the dialog that asks to confirm -->
-    <string name="approved_computers_remove_body">The computer loses access at once. To connect again, it needs your approval.</string>
-    <!-- Settings, Access, Approved computers: button of the dialog; takes the computer's access away -->
+    <!-- Settings, Access, Approved devices: text of the dialog that asks to confirm -->
+    <string name="approved_computers_remove_body">The device loses access at once. To connect again, it needs your approval.</string>
+    <!-- Settings, Access, Approved devices: button of the dialog; takes the computer's access away -->
     <string name="approved_computers_remove_confirm">Remove</string>
 
     <!-- Connection requests screen: approve or deny an AI client that asks to connect with OAuth -->
@@ -1999,7 +1999,7 @@
     <!-- Server log entry; %1$s is the AI client's name -->
     <string name="log_oauth_client_revoked">OAuth client revoked: %1$s</string>
     <!-- Server log entry; %1$s is the name of the computer, inserted as is -->
-    <string name="log_computer_removed">Approved computer removed: %1$s</string>
+    <string name="log_computer_removed">Approved device removed: %1$s</string>
     <!-- Server log entry; E2E means end-to-end encrypted -->
     <string name="log_arc_tunnel_cert_renewed_installed">Free E2E tunnel certificate renewed and installed</string>
     <!-- Server log entry; E2E means end-to-end encrypted; %1$s is the error as received, often in English -->

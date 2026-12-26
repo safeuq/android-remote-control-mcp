@@ -2,6 +2,7 @@
 
 package com.danielealbano.androidremotecontrolmcp.ui.screens.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -27,7 +29,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -120,17 +121,7 @@ fun AccessSettingsScreen(
             }
 
             if (serverConfig.bindingAddress == BindingAddress.AUTO_DISCOVERY) {
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.approved_computers_title)) },
-                    trailingContent = {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                    },
-                    modifier =
-                        Modifier.clickable(
-                            onClickLabel = stringResource(R.string.a11y_action_open),
-                            onClick = onNavigateComputers,
-                        ),
-                )
+                LinkRow(R.string.approved_computers_title, onNavigateComputers)
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
@@ -160,17 +151,7 @@ fun AccessSettingsScreen(
             }
 
             if (serverConfig.oauthEnabled) {
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.access_connected_clients)) },
-                    trailingContent = {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                    },
-                    modifier =
-                        Modifier.clickable(
-                            onClickLabel = stringResource(R.string.a11y_action_open),
-                            onClick = onNavigateClients,
-                        ),
-                )
+                LinkRow(R.string.access_connected_clients, onNavigateClients)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -290,5 +271,24 @@ private fun WarningCard(
                 )
             }
         }
+    }
+}
+
+/** A row that opens another screen, in line with the other rows of this one. */
+@Composable
+private fun LinkRow(
+    @StringRes label: Int,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = stringResource(R.string.a11y_action_open), onClick = onClick)
+                .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
     }
 }
