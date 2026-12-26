@@ -32,6 +32,8 @@ import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
+import java.net.Socket
+import java.net.SocketException
 import java.security.KeyStore
 
 /** The main listener and the plain HTTP loopback listener a Cloudflare or ngrok tunnel forwards to. */
@@ -78,6 +80,7 @@ class McpServerListenersTest {
         oauth: Boolean = false,
         tunnel: TunnelProviderType? = null,
         network: Boolean = false,
+        accepts: (InetAddress) -> Boolean = { true },
     ): McpServer {
         val config =
             ServerConfig(
@@ -113,6 +116,7 @@ class McpServerListenersTest {
             InFlightToolCalls(),
             activity,
             localhostTunnelPort,
+            accepts,
         ).also { server = it }
     }
 
@@ -348,6 +352,31 @@ class McpServerListenersTest {
         // With several interfaces the kernel may pick another of them as the source.
         val logged = lastAuthFailure().substringAfter("from ")
         assertTrue(logged in addresses, "$logged is not one of $addresses")
+    }
+
+    @Test
+    fun `a connection to an address that is not accepted is closed before anything is read`() {
+        for (https in listOf(false, true)) {
+            val arrivedAt = mutableListOf<InetAddress>()
+            newServer(
+                localhostTunnelPort = null,
+                https = https,
+                accepts = {
+                    arrivedAt += it
+                    false
+                },
+            ).start()
+
+            // Nothing is sent: a listener that reads first would wait for the request or the TLS handshake
+            Socket(LOOPBACK, mainPort).use {
+                it.soTimeout = STOP_TIMEOUT_MS.toInt()
+                val read = runCatching { it.getInputStream().read() }
+                assertTrue(read.getOrNull() == -1 || read.exceptionOrNull() is SocketException, "$read")
+            }
+
+            assertEquals(listOf(InetAddress.getByName(LOOPBACK)), arrivedAt)
+            server?.stop(0, STOP_TIMEOUT_MS)
+        }
     }
 
     /** What ngrok delivers: what the client sent, then the real address on a line of its own. */

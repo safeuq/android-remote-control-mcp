@@ -34,6 +34,7 @@ import io.netty.handler.ssl.SslContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import java.io.IOException
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.security.KeyStore
@@ -67,6 +68,8 @@ class HttpsMaterial(
  * @param localhostTunnelPort The port of the plain HTTP listener on 127.0.0.1 a Cloudflare or ngrok tunnel forwards
  *   to, serving the same application as the main listener; null when none is needed
  *   (see [McpListenerRules.tunnelListenerPort]).
+ * @param acceptsConnectionTo Whether to serve a connection to the main listener that arrived at this address of the
+ *   device; one that is not is closed before anything is read.
  */
 class McpServer(
     private val config: ServerConfig,
@@ -78,6 +81,7 @@ class McpServer(
     private val inFlightToolCalls: InFlightToolCalls,
     private val serverActivity: ServerActivity,
     private val localhostTunnelPort: Int?,
+    acceptsConnectionTo: (InetAddress) -> Boolean,
 ) : TunnelListenerHost {
     @Volatile
     private var server: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
@@ -96,6 +100,7 @@ class McpServer(
     /** Test seam: runs between the bind probes and the start of the listeners. */
     internal var afterBindProbes: () -> Unit = {}
     private val running = AtomicBoolean(false)
+    private val connectionGate = ConnectionGate(acceptsConnectionTo)
 
     private val accessValidator = OAuthAccessValidator(oauth.jwtTokenService, oauth.oauthClientRepository, serverLog)
 
@@ -202,8 +207,13 @@ class McpServer(
     ): EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration> =
         embeddedServer(
             factory = Netty,
-            port = port,
-            host = host,
+            configure = {
+                connector {
+                    this.host = host
+                    this.port = port
+                }
+                configureBootstrap = { handler(connectionGate) }
+            },
             module = { configureApplication(ClientIpSource.of(config)) },
         )
 
@@ -221,6 +231,7 @@ class McpServer(
                     host = config.bindHost
                     port = config.port
                 }
+                configureBootstrap = { handler(connectionGate) }
             },
             // A tunnel never forwards to this listener: Cloudflare and ngrok get their own plain HTTP one.
             module = { configureApplication(ClientIpSource.SOCKET_PEER) },

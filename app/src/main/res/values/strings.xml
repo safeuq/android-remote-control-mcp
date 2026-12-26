@@ -422,6 +422,10 @@
     <!-- Settings, General and Settings, Security: server configuration fields -->
     <!-- The network address the server listens on -->
     <string name="config_binding_address_label">Binding Address</string>
+    <!-- Settings, General: option of the address the server listens on; computers on the same network find the phone by themselves -->
+    <string name="config_binding_auto_discovery">Auto-discovery</string>
+    <!-- Settings, General: text under the Binding Address choice; %1$s is one or more IP addresses of the phone, such as 192.168.0.102 -->
+    <string name="config_binding_reachable_at">Reachable now at %1$s</string>
     <!-- Settings, General: option of the address the server listens on; only this phone can reach it; keep 127.0.0.1 -->
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <!-- Settings, General: option of the address the server listens on; every network of the phone can reach it; keep 0.0.0.0 -->

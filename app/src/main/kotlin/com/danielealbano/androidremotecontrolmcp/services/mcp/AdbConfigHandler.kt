@@ -157,8 +157,9 @@ class AdbConfigHandler(
     }
 
     /**
-     * `127.0.0.1` selects Localhost, `0.0.0.0` All networks, any other IP address literal Specific IP with that
-     * address, as given: the server start checks it, refusing one the device does not have or one with a zone index.
+     * `auto_discovery` selects Auto-discovery, `127.0.0.1` Localhost, `0.0.0.0` All networks, any other IP address
+     * literal Specific IP with that address, as given: the server start checks it, refusing one the device does not
+     * have or one with a zone index.
      */
     private suspend fun applyBindingAddress(intent: Intent) {
         val value = intent.getStringExtra(EXTRA_BINDING_ADDRESS)?.trim() ?: return
@@ -167,6 +168,11 @@ class AdbConfigHandler(
                 val address = BindingAddress.fromAddress(value)
                 settingsRepository.updateBindingAddress(address)
                 Log.i(TAG, "Binding address updated to $address")
+            }
+
+            value.equals(BindingAddress.AUTO_DISCOVERY.name, ignoreCase = true) -> {
+                settingsRepository.updateBindingAddress(BindingAddress.AUTO_DISCOVERY)
+                Log.i(TAG, "Binding address updated to ${BindingAddress.AUTO_DISCOVERY.name}")
             }
 
             // Without its zone index, which the start refuses with a clear error
@@ -180,8 +186,8 @@ class AdbConfigHandler(
                 Log.w(
                     TAG,
                     "Ignoring unrecognized binding_address '$value' " +
-                        "(valid: ${BindingAddress.LOCALHOST.address}, ${BindingAddress.NETWORK.address} " +
-                        "or an IP address of the device)",
+                        "(valid: auto_discovery, ${BindingAddress.LOCALHOST.address}, " +
+                        "${BindingAddress.NETWORK.address} or an IP address of the device)",
                 )
             }
         }

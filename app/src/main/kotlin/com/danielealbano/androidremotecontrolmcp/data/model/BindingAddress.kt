@@ -9,6 +9,12 @@ package com.danielealbano.androidremotecontrolmcp.data.model
 enum class BindingAddress(
     val address: String,
 ) {
+    /**
+     * Bind to all network interfaces like [NETWORK] and announce the device on them, so that a computer finds it and
+     * asks for approval instead of being given an address and a token.
+     */
+    AUTO_DISCOVERY("0.0.0.0"),
+
     /** Bind to localhost only. Requires ADB port forwarding for access. */
     LOCALHOST("127.0.0.1"),
 
@@ -22,10 +28,10 @@ enum class BindingAddress(
     companion object {
         /**
          * Returns the fixed [BindingAddress] matching the given [address] string, or [LOCALHOST] if not found
-         * ([SPECIFIC] has no fixed address and never matches).
+         * ([SPECIFIC] has no fixed address and [AUTO_DISCOVERY] shares that of [NETWORK]: they never match).
          */
         fun fromAddress(address: String): BindingAddress {
-            val fixed = entries.filter { it != SPECIFIC }
+            val fixed = listOf(LOCALHOST, NETWORK)
             return fixed.firstOrNull { it.address == address } ?: LOCALHOST
         }
     }

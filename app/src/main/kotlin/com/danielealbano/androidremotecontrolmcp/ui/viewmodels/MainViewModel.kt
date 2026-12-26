@@ -34,6 +34,7 @@ import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelManager
 import com.danielealbano.androidremotecontrolmcp.utils.AppListPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.CalendarPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.CallsPermissions
+import com.danielealbano.androidremotecontrolmcp.utils.DeviceNetworks
 import com.danielealbano.androidremotecontrolmcp.utils.Logger
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
 import com.danielealbano.androidremotecontrolmcp.utils.SmsPermissions
@@ -65,7 +66,11 @@ class MainViewModel
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
         private val approvalCoordinator: OAuthApprovalCoordinator,
         private val listenerRules: McpListenerRules,
+        deviceNetworks: DeviceNetworks,
     ) : ViewModel() {
+        /** The addresses other devices can reach this one at, the main one first. */
+        val deviceAddresses: StateFlow<List<String>> = deviceNetworks.addresses
+
         private val _serverConfig = MutableStateFlow(ServerConfig())
         val serverConfig: StateFlow<ServerConfig> = _serverConfig.asStateFlow()
 

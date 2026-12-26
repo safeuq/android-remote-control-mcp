@@ -109,7 +109,7 @@ class McpListenerRulesImpl internal constructor(
     // Bound to 127.0.0.1, to every address, or to the Specific IP 127.0.0.1 (which behaves as Localhost)
     private fun mainHoldsLoopback(config: ServerConfig): Boolean =
         when (config.bindingAddress) {
-            BindingAddress.LOCALHOST, BindingAddress.NETWORK -> true
+            BindingAddress.LOCALHOST, BindingAddress.NETWORK, BindingAddress.AUTO_DISCOVERY -> true
             BindingAddress.SPECIFIC -> parseNumericAddress(config.bindHost) == IPV4_LOOPBACK
         }
 

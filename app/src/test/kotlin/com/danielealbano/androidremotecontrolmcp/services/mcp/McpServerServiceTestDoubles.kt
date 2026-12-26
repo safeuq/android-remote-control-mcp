@@ -18,6 +18,7 @@ internal fun relaxedMcpServerService(): McpServerService =
         toolRegistration = mockk(relaxed = true)
         inFlightToolCalls = mockk(relaxed = true)
         listenerRules = mockk(relaxed = true)
+        deviceNetworks = mockk(relaxed = true) { every { addresses } returns MutableStateFlow(emptyList()) }
         screenStateSnapshotCache = mockk(relaxed = true)
         ephemeralFileLinkService = mockk(relaxed = true)
         jwtTokenService = mockk(relaxed = true)

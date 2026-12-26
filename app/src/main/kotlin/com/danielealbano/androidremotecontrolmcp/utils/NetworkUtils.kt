@@ -1,8 +1,5 @@
 package com.danielealbano.androidremotecontrolmcp.utils
 
-import android.content.Context
-import android.net.ConnectivityManager
-import android.net.LinkProperties
 import android.util.Log
 import java.io.IOException
 import java.net.Inet4Address
@@ -17,31 +14,6 @@ import java.net.SocketException
  */
 object NetworkUtils {
     private const val TAG = "MCP:NetworkUtils"
-
-    /**
-     * Returns the device's primary IPv4 address, or `null` if unavailable.
-     *
-     * Uses [ConnectivityManager] to query the active network's link properties.
-     *
-     * @param context Application context for accessing system services.
-     * @return The device's IPv4 address as a string, or `null`.
-     */
-    @Suppress("ReturnCount")
-    fun getDeviceIpAddress(context: Context): String? {
-        val connectivityManager =
-            context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-                ?: return null
-
-        val activeNetwork = connectivityManager.activeNetwork ?: return null
-        val linkProperties: LinkProperties =
-            connectivityManager.getLinkProperties(activeNetwork) ?: return null
-
-        return linkProperties.linkAddresses
-            .map { it.address }
-            .filterIsInstance<Inet4Address>()
-            .firstOrNull { !it.isLoopbackAddress }
-            ?.hostAddress
-    }
 
     /**
      * Checks whether a TCP port is currently available for binding.

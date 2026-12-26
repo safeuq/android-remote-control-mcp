@@ -115,7 +115,7 @@ class SettingsRepositoryImplTest {
                 val config = repository.getServerConfig()
 
                 assertEquals(ServerConfig.DEFAULT_PORT, config.port)
-                assertEquals(BindingAddress.LOCALHOST, config.bindingAddress)
+                assertEquals(BindingAddress.AUTO_DISCOVERY, config.bindingAddress)
                 assertFalse(config.autoStartOnBoot)
                 assertFalse(config.hideFromRecents)
                 assertTrue(config.toolCallIndicatorEnabled)
@@ -383,6 +383,14 @@ class SettingsRepositoryImplTest {
                 }
 
                 assertEquals(ServerConfig.DEFAULT_PORT, repository.getServerConfig().tunnelLocalPort)
+            }
+
+        @Test
+        fun `an existing install that never chose a binding address stays on localhost`() =
+            testScope.runTest {
+                dataStore.edit { it[booleanPreferencesKey("bearer_token_initialized")] = true }
+
+                assertEquals(BindingAddress.LOCALHOST, repository.getServerConfig().bindingAddress)
             }
 
         @Test

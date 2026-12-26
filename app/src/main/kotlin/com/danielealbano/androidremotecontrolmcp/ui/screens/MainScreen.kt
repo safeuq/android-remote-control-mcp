@@ -115,6 +115,7 @@ fun MainScreen(
                         pendingSettingsRoute = SettingsRoute.Privacy.route
                         selectedTabRoute = TopLevelRoute.Settings.route
                     },
+                    onRequestNotificationPermission = onRequestNotificationPermission,
                     modifier = Modifier.padding(paddingValues),
                     viewModel = viewModel,
                     arcTunnelViewModel = arcTunnelViewModel,
@@ -162,6 +163,7 @@ fun MainScreen(
                         pendingSettingsRoute = SettingsRoute.Privacy.route
                         selectedTabRoute = TopLevelRoute.Settings.route
                     },
+                    onRequestNotificationPermission = onRequestNotificationPermission,
                     modifier = Modifier.padding(paddingValues),
                     viewModel = viewModel,
                     arcTunnelViewModel = arcTunnelViewModel,

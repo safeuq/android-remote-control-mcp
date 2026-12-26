@@ -2,13 +2,11 @@ package com.danielealbano.androidremotecontrolmcp.services.mcp
 
 import android.app.Notification
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.os.IBinder
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import androidx.core.app.NotificationCompat
 import com.danielealbano.androidremotecontrolmcp.McpApplication
 import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
@@ -48,6 +46,7 @@ import com.danielealbano.androidremotecontrolmcp.ui.MainActivity
 import com.danielealbano.androidremotecontrolmcp.utils.AppListPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.CalendarPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.CallsPermissions
+import com.danielealbano.androidremotecontrolmcp.utils.DeviceNetworks
 import com.danielealbano.androidremotecontrolmcp.utils.LanguageChangeCallback
 import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
@@ -133,6 +132,8 @@ class McpServerService : Service() {
 
     @Inject lateinit var inactivityTimer: InactivityTimer
 
+    @Inject lateinit var deviceNetworks: DeviceNetworks
+
     /** Config of the currently running server; used to build capability-link base URLs. */
     @Volatile
     private var activeConfig: ServerConfig? = null
@@ -145,6 +146,7 @@ class McpServerService : Service() {
     private var mcpServer: McpServer? = null
     private var tunnelObserverJob: Job? = null
     private var approvalObserverJob: Job? = null
+    private var addressObserverJob: Job? = null
 
     /**
      * Tracks whether the LAST [onStartCommand] action was an explicit stop, or the service stopped itself because
@@ -329,6 +331,7 @@ class McpServerService : Service() {
                     inFlightToolCalls = inFlightToolCalls,
                     serverActivity = inactivityTimer,
                     localhostTunnelPort = listenerRules.tunnelListenerPort(config),
+                    acceptsConnectionTo = deviceNetworks::accepts,
                 )
             // Before the listeners, so the first tool call already counts
             val autoStopMinutes = config.autoStopAfterInactivityMinutes
@@ -349,6 +352,10 @@ class McpServerService : Service() {
             }
 
             updateStatus(runningStatus(config))
+            addressObserverJob =
+                coroutineScope.launch {
+                    deviceNetworks.addresses.collect { mainExecutor.execute(::refreshNotification) }
+                }
 
             // Start tunnel if remote access is enabled. Cloudflare/ngrok forward to http://localhost:<tunnel local
             // port>, served by the main listener or by the server's own plain HTTP loopback listener; the free E2E
@@ -427,7 +434,7 @@ class McpServerService : Service() {
     private val currentBaseUrl: () -> String = {
         val tunnel = tunnelManager.tunnelStatus.value
         val tunnelUrl = (tunnel as? TunnelStatus.Connected)?.endpoints?.firstOrNull { it.valid }?.url
-        tunnelUrl ?: fallbackBaseUrl(activeConfig, NetworkUtils.getDeviceIpAddress(applicationContext))
+        tunnelUrl ?: fallbackBaseUrl(activeConfig, deviceNetworks.reachableAddresses().firstOrNull())
     }
 
     override fun onDestroy() {
@@ -462,6 +469,8 @@ class McpServerService : Service() {
         approvalObserverJob?.cancel()
         approvalObserverJob = null
         OAuthApprovalNotifier.cancel(this)
+        addressObserverJob?.cancel()
+        addressObserverJob = null
         shellLifecycle.onServerStopping()
         idempotencyStore.onServerStopping()
 
@@ -526,22 +535,17 @@ class McpServerService : Service() {
         serverLogRepository.log(ServerLogEntry.Type.SERVER, serverStatusLogMessage(status))
     }
 
-    private fun createNotification(): Notification {
-        val pendingIntent =
-            PendingIntent.getActivity(
-                this,
-                0,
-                Intent(this, MainActivity::class.java),
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
+    private val createNotification: () -> Notification = {
+        mcpServerNotification(this, _serverStatus.value, deviceNetworks.addresses.value.firstOrNull())
+    }
 
-        return NotificationCompat
-            .Builder(this, McpApplication.MCP_SERVER_CHANNEL_ID)
-            .setContentTitle(getString(R.string.notification_mcp_server_title))
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentIntent(pendingIntent)
-            .setOngoing(true)
-            .build()
+    /**
+     * Posts the ongoing notification again, with the address of the running server. On the main thread only, so never
+     * after a stop has removed it.
+     */
+    internal fun refreshNotification() {
+        if (_serverStatus.value !is ServerStatus.Running || lastIntentWasStop) return
+        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, createNotification())
     }
 
     companion object {

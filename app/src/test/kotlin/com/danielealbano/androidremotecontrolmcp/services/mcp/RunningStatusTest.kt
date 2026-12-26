@@ -4,6 +4,7 @@ import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerConfig
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 
@@ -44,5 +45,20 @@ class RunningStatusTest {
         assertEquals(true, status.oauthEnabled)
         assertEquals("", status.publicUrlOverride)
         assertEquals(false, status.httpsEnabled)
+    }
+
+    @Test
+    @DisplayName("the notification shows the address it listens on, or the device's own when it listens on all")
+    fun addressOfTheNotification() {
+        fun shown(
+            host: String,
+            deviceIp: String?,
+        ) = runningAddress(ServerStatus.Running(8080, host, oauthEnabled = true, publicUrlOverride = ""), deviceIp)
+
+        assertEquals("192.168.0.102:8080", shown("0.0.0.0", "192.168.0.102"))
+        assertNull(shown("0.0.0.0", null))
+        assertEquals("127.0.0.1:8080", shown("127.0.0.1", "192.168.0.102"))
+        assertEquals("[2001:db8::20]:8080", shown("2001:db8::20", "192.168.0.102"))
+        assertNull(runningAddress(ServerStatus.Starting, "192.168.0.102"))
     }
 }

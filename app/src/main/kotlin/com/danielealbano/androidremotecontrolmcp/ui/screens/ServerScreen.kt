@@ -75,7 +75,6 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.LogsViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.MainViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.PrivacyViewModel
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.RegisterViewModel
-import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -86,6 +85,7 @@ fun ServerScreen(
     onNavigateToNetworkSettings: () -> Unit,
     onNavigateToTunnelSettings: () -> Unit,
     onOpenPrivacySettings: () -> Unit,
+    onRequestNotificationPermission: () -> Unit,
     registerViewModel: RegisterViewModel,
     modifier: Modifier = Modifier,
     viewModel: MainViewModel = hiltViewModel(),
@@ -121,7 +121,7 @@ fun ServerScreen(
     val tunnelServiceProblem by arcTunnelViewModel.serviceProblem.collectAsStateWithLifecycle()
     val renewal by arcTunnelRenewalViewModel.renewal.collectAsStateWithLifecycle()
 
-    val deviceIp = remember(context) { NetworkUtils.getDeviceIpAddress(context) }
+    val deviceAddresses by viewModel.deviceAddresses.collectAsStateWithLifecycle()
     val copiedToClipboardMessage = stringResource(R.string.copied_to_clipboard)
     val serverDetailsClipLabel = stringResource(R.string.server_details_clip_label)
     var showChannelNotConfiguredDialog by remember { mutableStateOf(false) }
@@ -223,7 +223,12 @@ fun ServerScreen(
                 // Off until the saved configuration is read, and only from then on a state worth announcing
                 channelEnabled = channelEnabled ?: false,
                 channelStatusKnown = channelEnabled != null,
-                onMcpStartClick = { viewModel.startServer(context) },
+                onMcpStartClick = {
+                    // The running server is stopped from its notification, and computers ask for approval in another
+                    // (nothing is shown when it is granted already)
+                    onRequestNotificationPermission()
+                    viewModel.startServer(context)
+                },
                 onMcpStopClick = { viewModel.stopServer(context) },
                 onChannelStartClick = {
                     if (channelConfig.endpointUrl.isBlank()) {
@@ -243,7 +248,7 @@ fun ServerScreen(
             ConnectionInfoCard(
                 bindingAddress = serverConfig.bindingAddress,
                 bindHost = serverConfig.bindHost,
-                ipAddress = deviceIp,
+                ipAddress = deviceAddresses.firstOrNull(),
                 port = serverConfig.port,
                 httpsEnabled = serverConfig.httpsEnabled,
                 bearerToken = serverConfig.bearerToken,

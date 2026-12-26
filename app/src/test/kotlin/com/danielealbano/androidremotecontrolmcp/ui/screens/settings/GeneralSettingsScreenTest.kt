@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test
 class GeneralSettingsScreenTest {
     @Test
     fun `network and a specific IP ask for the exposure warning, localhost does not`() {
+        assertTrue(bindingNeedsExposureWarning(BindingAddress.AUTO_DISCOVERY))
         assertTrue(bindingNeedsExposureWarning(BindingAddress.NETWORK))
         assertTrue(bindingNeedsExposureWarning(BindingAddress.SPECIFIC))
         assertFalse(bindingNeedsExposureWarning(BindingAddress.LOCALHOST))

@@ -364,6 +364,12 @@ class SettingsRepositoryImpl
                 }
                 migrateTunnelProvider(prefs)
                 initTunnelLocalPort(prefs, existingInstall)
+                if (!prefs.contains(BINDING_ADDRESS_KEY)) {
+                    // A fresh install is found by a scan; an existing one that never chose keeps Localhost, so that no
+                    // update makes a phone reachable from its networks
+                    prefs[BINDING_ADDRESS_KEY] =
+                        (if (existingInstall) BindingAddress.LOCALHOST else BindingAddress.AUTO_DISCOVERY).name
+                }
             }
         }
 

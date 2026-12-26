@@ -75,6 +75,7 @@ class McpServerTunnelListenerTest {
                 InFlightToolCalls(),
                 ServerActivity.NONE,
                 null,
+                { true },
             )
     }
 

@@ -237,6 +237,18 @@ class AdbConfigHandlerTest {
             }
 
         @Test
+        @DisplayName("binding_address auto_discovery maps to AUTO_DISCOVERY")
+        fun bindingAddressAutoDiscovery() =
+            runTest {
+                val intent =
+                    createIntent(AdbConfigReceiver.ACTION_CONFIGURE) {
+                        string(AdbConfigHandler.EXTRA_BINDING_ADDRESS, "auto_discovery")
+                    }
+                handler.handle(context, intent)
+                coVerify { settingsRepository.updateBindingAddress(BindingAddress.AUTO_DISCOVERY) }
+            }
+
+        @Test
         @DisplayName("binding_address 0.0.0.0 maps to NETWORK")
         fun bindingAddressNetwork() =
             runTest {

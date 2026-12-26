@@ -40,6 +40,7 @@ import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelManager
 import com.danielealbano.androidremotecontrolmcp.utils.AppListPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.CalendarPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.CallsPermissions
+import com.danielealbano.androidremotecontrolmcp.utils.DeviceNetworks
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
 import com.danielealbano.androidremotecontrolmcp.utils.SmsPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.UiText
@@ -85,6 +86,7 @@ class MainViewModelTest {
     private lateinit var batteryOptimizationManager: BatteryOptimizationManager
     private lateinit var approvalCoordinator: OAuthApprovalCoordinator
     private lateinit var listenerRules: McpListenerRules
+    private val deviceNetworks = mockk<DeviceNetworks> { every { addresses } returns MutableStateFlow(emptyList()) }
     private lateinit var configFlow: MutableStateFlow<ServerConfig>
     private lateinit var tunnelStatusFlow: MutableStateFlow<TunnelStatus>
     private lateinit var pendingApprovalsFlow: MutableStateFlow<List<PendingApproval>>
@@ -152,6 +154,7 @@ class MainViewModelTest {
                 testDispatcher,
                 approvalCoordinator,
                 listenerRules,
+                deviceNetworks,
             )
     }
 
@@ -282,6 +285,7 @@ class MainViewModelTest {
                         testDispatcher,
                         approvalCoordinator,
                         listenerRules,
+                        deviceNetworks,
                     )
                 advanceUntilIdle()
 
@@ -666,6 +670,7 @@ class MainViewModelTest {
                     testDispatcher,
                     approvalCoordinator,
                     listenerRules,
+                    deviceNetworks,
                 )
             advanceUntilIdle()
 
@@ -737,6 +742,7 @@ class MainViewModelTest {
                     testDispatcher,
                     approvalCoordinator,
                     listenerRules,
+                    deviceNetworks,
                 )
             advanceUntilIdle()
 
@@ -757,6 +763,7 @@ class MainViewModelTest {
                     testDispatcher,
                     approvalCoordinator,
                     listenerRules,
+                    deviceNetworks,
                 )
             advanceUntilIdle()
 
@@ -1386,6 +1393,7 @@ class MainViewModelTest {
                     testDispatcher,
                     approvalCoordinator,
                     listenerRules,
+                    deviceNetworks,
                 )
             advanceUntilIdle()
 

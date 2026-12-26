@@ -2,13 +2,12 @@
 
 package com.danielealbano.androidremotecontrolmcp.ui.screens.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,12 +17,13 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -70,6 +70,7 @@ fun GeneralSettingsScreen(
     val portError by viewModel.portError.collectAsStateWithLifecycle()
     val specificBindAddressInput by viewModel.specificBindAddressInput.collectAsStateWithLifecycle()
     val listenerCheck by viewModel.listenerCheck.collectAsStateWithLifecycle()
+    val deviceAddresses by viewModel.deviceAddresses.collectAsStateWithLifecycle()
     val deviceSlugInput by viewModel.deviceSlugInput.collectAsStateWithLifecycle()
     val deviceSlugError by viewModel.deviceSlugError.collectAsStateWithLifecycle()
 
@@ -114,46 +115,18 @@ fun GeneralSettingsScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
         ) {
-            // Binding Address Selector
-            Text(
-                text = stringResource(R.string.config_binding_address_label),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            val options = BindingAddress.entries
-            // Equal heights: some labels wrap on a phone, the others would be shorter
-            SingleChoiceSegmentedButtonRow(
-                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-            ) {
-                options.forEachIndexed { index, address ->
-                    SegmentedButton(
-                        modifier = Modifier.fillMaxHeight(),
-                        selected = address == serverConfig.bindingAddress,
-                        onClick = {
-                            if (bindingNeedsExposureWarning(address)) {
-                                pendingExposedBinding = address
-                            } else {
-                                viewModel.updateBindingAddress(address)
-                            }
-                        },
-                        shape =
-                            SegmentedButtonDefaults.itemShape(
-                                index = index,
-                                count = options.size,
-                            ),
-                        enabled = isEnabled,
-                    ) {
-                        Text(
-                            text =
-                                when (address) {
-                                    BindingAddress.LOCALHOST -> stringResource(R.string.config_binding_localhost)
-                                    BindingAddress.NETWORK -> stringResource(R.string.config_binding_network)
-                                    BindingAddress.SPECIFIC -> stringResource(R.string.config_binding_specific)
-                                },
-                        )
+            BindingAddressDropdown(
+                selected = serverConfig.bindingAddress,
+                deviceAddresses = deviceAddresses,
+                onSelected = { address ->
+                    if (bindingNeedsExposureWarning(address)) {
+                        pendingExposedBinding = address
+                    } else {
+                        viewModel.updateBindingAddress(address)
                     }
-                }
-            }
+                },
+                enabled = isEnabled,
+            )
 
             if (serverConfig.bindingAddress == BindingAddress.SPECIFIC) {
                 Spacer(modifier = Modifier.height(8.dp))
@@ -308,6 +281,60 @@ fun GeneralSettingsScreen(
         }
     }
 }
+
+/** The choice of the address the server listens on, with where that reaches this device right now. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BindingAddressDropdown(
+    selected: BindingAddress,
+    deviceAddresses: List<String>,
+    onSelected: (BindingAddress) -> Unit,
+    enabled: Boolean,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val listensOnAll = selected.address == BindingAddress.NETWORK.address
+    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it && enabled }) {
+        OutlinedTextField(
+            value = stringResource(bindingLabelRes(selected)),
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            enabled = enabled,
+            label = { Text(stringResource(R.string.config_binding_address_label)) },
+            supportingText =
+                if (listensOnAll && deviceAddresses.isNotEmpty()) {
+                    { Text(stringResource(R.string.config_binding_reachable_at, deviceAddresses.joinToString())) }
+                } else {
+                    null
+                },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            BindingAddress.entries.forEach { address ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(bindingLabelRes(address))) },
+                    onClick = {
+                        expanded = false
+                        if (address != selected) onSelected(address)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@StringRes
+private fun bindingLabelRes(address: BindingAddress): Int =
+    when (address) {
+        BindingAddress.AUTO_DISCOVERY -> R.string.config_binding_auto_discovery
+        BindingAddress.LOCALHOST -> R.string.config_binding_localhost
+        BindingAddress.NETWORK -> R.string.config_binding_network
+        BindingAddress.SPECIFIC -> R.string.config_binding_specific
+    }
 
 private const val TOOL_CALL_INDICATOR_SLIDER_STEP_SECONDS = 5
 private const val TOOL_CALL_INDICATOR_SLIDER_STEPS =

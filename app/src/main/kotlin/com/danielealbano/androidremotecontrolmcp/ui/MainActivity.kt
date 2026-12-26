@@ -14,6 +14,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.danielealbano.androidremotecontrolmcp.services.mcp.McpServerService
 import com.danielealbano.androidremotecontrolmcp.services.update.UpdateCheckScheduler
 import com.danielealbano.androidremotecontrolmcp.ui.screens.MainScreen
 import com.danielealbano.androidremotecontrolmcp.ui.theme.AndroidRemoteControlMcpTheme
@@ -58,10 +59,10 @@ class MainActivity : ComponentActivity() {
         }
 
         notificationPermissionLauncher =
-            registerForActivityResult(
-                ActivityResultContracts.RequestPermission(),
-            ) { _ ->
+            registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
                 viewModel.refreshPermissionStatus(this)
+                // Android dropped the one of a server started while the user was asked
+                McpServerService.instance?.refreshNotification()
             }
 
         cameraPermissionLauncher =

@@ -133,7 +133,7 @@ internal fun connectionDisplayAddress(
     specificAddressRefused: Boolean = false,
 ): String? =
     when (bindingAddress) {
-        BindingAddress.NETWORK -> ipAddress
+        BindingAddress.NETWORK, BindingAddress.AUTO_DISCOVERY -> ipAddress
         BindingAddress.SPECIFIC -> if (specificAddressRefused) null else bindHost
         BindingAddress.LOCALHOST -> bindHost
     }
