@@ -66,9 +66,13 @@ class ActionRecorder
                 name
             }
 
-        /** Ends the recording: [store] gets the action, checked by [verify], which must be on screen now. */
+        /**
+         * Ends the recording: [store] gets the action, checked by [verify], which must be on screen now. [options]
+         * holds, by its place, the option of every step that is not always needed.
+         */
         suspend fun save(
             verify: ActionSelector,
+            options: Map<Int, String>,
             store: LearnedActionStore,
         ): LearnedAction =
             mutex.withLock {
@@ -84,13 +88,35 @@ class ActionRecorder
                         description = current.description,
                         packageId = current.packageId,
                         parameters = current.examples.keys.toList(),
-                        steps = current.steps.toList(),
+                        steps =
+                            current.steps.mapIndexed { index, step ->
+                                step.copy(option = options[index] ?: step.option)
+                            },
                         verify = templated(verify.copy(value = realValue), current.examples),
                     )
+                requireUsableOptions(action, options.keys)
                 store.save(action)
                 recording = null
                 action
             }
+
+        private fun requireUsableOptions(
+            action: LearnedAction,
+            marked: Set<Int>,
+        ) {
+            val taken = action.options.firstOrNull { it in action.parameters }
+            val unusable =
+                (marked + action.steps.indices.filter { action.steps[it].option != null }).firstOrNull { index ->
+                    action.steps.getOrNull(index)?.target == null || action.nextWithout(index) == null
+                }
+            if (taken != null) throw McpToolException.InvalidParams("'$taken' is already a parameter")
+            if (unusable != null) {
+                throw McpToolException.InvalidParams(
+                    "Step ${unusable + 1} cannot be optional: it and the step after it must each act on a node, " +
+                        "which tells whether the step is needed",
+                )
+            }
+        }
 
         /** Runs [handler] for [request], adding the call to the recording when there is one and the call succeeds. */
         @Suppress("ReturnCount")

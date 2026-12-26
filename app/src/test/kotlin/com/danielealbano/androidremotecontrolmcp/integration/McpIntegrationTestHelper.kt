@@ -382,6 +382,7 @@ object McpIntegrationTestHelper {
                 deps.appManager,
                 WaitForIdleTool(deps.accessibilityServiceProvider),
                 actionNodes,
+                deps.privacyToolGate,
             ),
             deps.placeholderSubstitutor,
         )

@@ -44,7 +44,19 @@ fun registerActionTools(
             "unsaved edits in it are lost. Stops at the first step that fails and says how to repair the action.",
         schema(listOf(ActionToolHandlers.NAME)) {
             stringProperty(ActionToolHandlers.NAME, "Name of the action")
-            stringMapProperty(ActionToolHandlers.ARGUMENTS, "The value of each parameter of the action, by name")
+            stringMapProperty(
+                ActionToolHandlers.ARGUMENTS,
+                "The value of each parameter of the action, by name, and \"true\" or \"false\" for its options, " +
+                    "which are off when left out",
+            )
+            putJsonObject(ActionToolHandlers.INDEX) {
+                put("type", "integer")
+                put(
+                    "description",
+                    "Which one to act on when several match, counted from 0 down the screen. Leave it out first: " +
+                        "the error then lists the matches",
+                )
+            }
         },
     ) { handlers.runAction(it) }
     add(
@@ -93,6 +105,12 @@ private fun registerLearnTools(
                 put("description", "Selector criteria")
             }
             stringProperty(ActionToolHandlers.VERIFY_VALUE, "Selector value: matches when contained, ignoring case")
+            stringMapProperty(
+                ActionToolHandlers.OPTIONAL_STEPS,
+                "Steps for something the app does not always show, such as a warning: the option that allows each, " +
+                    "by step number (e.g. {\"3\": \"accept\"}). A run skips the step when the app does not show it, " +
+                    "and stops there when it does and the option is not true",
+            )
         },
     ) { handlers.learnSave(it) }
     add(

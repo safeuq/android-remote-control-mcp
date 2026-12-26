@@ -1,6 +1,7 @@
 package com.danielealbano.androidremotecontrolmcp.mcp.tools
 
 import com.danielealbano.androidremotecontrolmcp.mcp.McpToolException
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionInput
 import com.danielealbano.androidremotecontrolmcp.services.actions.ActionSelector
 import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedAction
 import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedActionStore
@@ -27,7 +28,7 @@ internal class ActionToolHandlers(
         val examples = realValues(arguments, PARAMETERS)
         requireUsableExamples(examples)
         val saved = deps.store.find(name)
-        val fromStep = optionalFromStep(arguments)
+        val fromStep = optionalInt(arguments, FROM_STEP)
         return deps.runner.exclusively {
             if (fromStep == null) {
                 recordNew(name, saved, examples, arguments)
@@ -45,7 +46,8 @@ internal class ActionToolHandlers(
     ): CallToolResult {
         if (saved != null) {
             throw McpToolException.InvalidParams(
-                "There is already an action '$name': delete it first, or give $FROM_STEP to repair it",
+                "There is already an action '$name'. Give $FROM_STEP to record it again from that step on, 1 for all " +
+                    "of it: the old version stays until learn_save",
             )
         }
         val packageId = requireNonEmpty(arguments, PACKAGE_ID)
@@ -77,8 +79,24 @@ internal class ActionToolHandlers(
         deps.recorder.start(Recording(name, saved.description, saved.packageId, examples, kept))
         return McpToolUtils.textResult(
             "Recording '$name' again from step $fromStep, with ${kept.size} steps kept. Do the rest of the task from " +
-                "the screen shown now, then call learn_save.",
+                "the screen shown now, then call learn_save." + droppedOptions(saved, fromStep),
         )
+    }
+
+    /** Tells which options the steps to be recorded again had, since a step saved without its option always runs. */
+    private fun droppedOptions(
+        saved: LearnedAction,
+        fromStep: Int,
+    ): String {
+        val dropped =
+            saved.steps.withIndex().drop(fromStep - 1).mapNotNull { (index, step) ->
+                step.option?.let { "${index + 1} (${step.tool}, $it)" }
+            }
+        return if (dropped.isEmpty()) {
+            ""
+        } else {
+            " These steps were optional, so give them in $OPTIONAL_STEPS again: ${dropped.joinToString()}."
+        }
     }
 
     suspend fun learnSave(arguments: JsonObject?): CallToolResult {
@@ -87,10 +105,11 @@ internal class ActionToolHandlers(
             throw McpToolException.InvalidParams("'$VERIFY_BY' must be one of: ${SELECTOR_CRITERIA.joinToString()}")
         }
         val verify = ActionSelector(by, requireNonEmpty(arguments, VERIFY_VALUE), exactMatch = false)
-        val action = deps.recorder.save(verify, deps.store)
+        val action = deps.recorder.save(verify, optionalSteps(arguments), deps.store)
         val steps =
             action.steps.mapIndexed { index, step ->
-                "${index + 1}. ${step.tool}" + step.target?.let { " by ${it.by}" }.orEmpty()
+                "${index + 1}. ${step.tool}" + step.target?.let { " by ${it.by}" }.orEmpty() +
+                    step.option?.let { ", only with $it" }.orEmpty()
             }
         return McpToolUtils.textResult("Saved '${action.name}':\n${steps.joinToString("\n")}")
     }
@@ -111,6 +130,9 @@ internal class ActionToolHandlers(
                             put(DESCRIPTION, action.description)
                             put(PACKAGE_ID, action.packageId)
                             put(PARAMETERS, JsonArray(action.parameters.map(::JsonPrimitive)))
+                            if (action.options.isNotEmpty()) {
+                                put(OPTIONS, JsonArray(action.options.map(::JsonPrimitive)))
+                            }
                         },
                     )
                 }
@@ -123,10 +145,37 @@ internal class ActionToolHandlers(
         val action =
             deps.store.find(name)
                 ?: throw McpToolException.InvalidParams("There is no action '$name': list_actions gives the saved ones")
-        val values = realValues(arguments, ARGUMENTS)
+        val given = realValues(arguments, ARGUMENTS)
+        val values = given - action.options
         requireSameParameters(action, values)
-        return deps.runner.run(action, values, registrar::handlerOf)
+        val switchedOn = action.options.filterTo(HashSet()) { isOn(it, given[it]) }
+        val index = optionalInt(arguments, INDEX)
+        if (index != null && (index < 0 || action.pickingStep < 0)) {
+            throw McpToolException.InvalidParams(
+                "'$INDEX' counts from 0, and only for an action with a parameter that names what to act on",
+            )
+        }
+        return deps.runner.run(action, ActionInput(values, switchedOn, index), registrar::handlerOf)
     }
+
+    private fun isOn(
+        option: String,
+        value: String?,
+    ): Boolean =
+        if (value == null) {
+            false
+        } else {
+            value.toBooleanStrictOrNull() ?: throw McpToolException.InvalidParams("'$option' must be true or false")
+        }
+
+    /** The option of each step given as optional, by the step's place counted from 0. */
+    private fun optionalSteps(arguments: JsonObject?): Map<Int, String> =
+        realValues(arguments, OPTIONAL_STEPS)
+            .onEach { (_, option) -> LearnedActionStore.requireValidName("option name", option) }
+            .mapKeys { (step, _) ->
+                step.toIntOrNull()?.minus(1)
+                    ?: throw McpToolException.InvalidParams("'$step' in $OPTIONAL_STEPS is not the number of a step")
+            }
 
     fun deleteAction(arguments: JsonObject?): CallToolResult {
         val name = McpToolUtils.requireString(arguments, NAME)
@@ -160,14 +209,18 @@ internal class ActionToolHandlers(
     ) {
         if (values.keys != action.parameters.toSet()) {
             val expected = action.parameters.ifEmpty { listOf("none") }.joinToString()
-            throw McpToolException.InvalidParams("'${action.name}' takes exactly these parameters: $expected")
+            val options = if (action.options.isEmpty()) "" else ", and these options: ${action.options.joinToString()}"
+            throw McpToolException.InvalidParams("'${action.name}' takes exactly these parameters: $expected$options")
         }
     }
 
-    private fun optionalFromStep(arguments: JsonObject?): Int? {
-        val element = arguments?.get(FROM_STEP) ?: return null
+    private fun optionalInt(
+        arguments: JsonObject?,
+        key: String,
+    ): Int? {
+        val element = arguments?.get(key) ?: return null
         return (element as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
-            ?: throw McpToolException.InvalidParams("'$FROM_STEP' must be a whole number")
+            ?: throw McpToolException.InvalidParams("'$key' must be a whole number")
     }
 
     private fun requireNonEmpty(
@@ -185,6 +238,9 @@ internal class ActionToolHandlers(
         const val PARAMETERS = "parameters"
         const val ARGUMENTS = "arguments"
         const val FROM_STEP = "from_step"
+        const val OPTIONS = "options"
+        const val OPTIONAL_STEPS = "optional_steps"
+        const val INDEX = "index"
         const val VERIFY_BY = "verify_by"
         const val VERIFY_VALUE = "verify_value"
         val SELECTOR_CRITERIA = listOf("text", "content_desc", "resource_id", "class_name")

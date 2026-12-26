@@ -42,6 +42,18 @@ class ActionNodes
             }
         }
 
+        /** The texts, each with its node's id, that tell the match [nodeId] apart: those of the row [tool] acts on. */
+        fun textsAround(
+            windows: List<WindowData>,
+            nodeId: String,
+            tool: String,
+        ): List<Pair<String, String>> {
+            val row = actedOn(windows, nodeId, tool) ?: return emptyList()
+            return (listOf(row) + descendants(row)).flatMap { node ->
+                listOfNotNull(node.text, node.contentDescription).filter { it.isNotBlank() }.map { it to node.id }
+            }
+        }
+
         /**
          * A selector that finds [node], and only it, for [tool]; null when there is none. A label holding one of the
          * [examples] comes before everything else, even [given] (the caller's own selector): a resource id can be
@@ -100,7 +112,6 @@ class ActionNodes
             const val CLICK_NODE = "click_node"
             const val LONG_CLICK_NODE = "long_click_node"
             const val TAP_NODE = "tap_node"
-            const val SCROLL_TO_NODE = "scroll_to_node"
             val TOOLS_NAMED_BY_LABEL_INSIDE = setOf(CLICK_NODE, LONG_CLICK_NODE, TAP_NODE)
         }
     }

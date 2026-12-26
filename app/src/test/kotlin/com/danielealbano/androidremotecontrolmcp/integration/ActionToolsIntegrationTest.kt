@@ -36,6 +36,12 @@ class ActionToolsIntegrationTest {
     private var flows = listOf("Test flow", "Water plants")
     private val switchedOn = mutableListOf<String>()
     private var switchLabel = "Switch on"
+    private lateinit var shown: AccessibilityNodeData
+    private var warns = false
+    private var looksBeforeWarning = 0
+    private var noteOf: (Int) -> String = { "note $it" }
+    private var done = 0
+    private val opened = mutableListOf<String>()
 
     @BeforeEach
     fun setUp() {
@@ -62,8 +68,11 @@ class ActionToolsIntegrationTest {
 
     private fun click(nodeId: String) {
         when {
-            nodeId.startsWith("row_") -> showFlow(flows[nodeId.removePrefix("row_").toInt()])
+            nodeId.startsWith("row_") -> showFlow(flows[nodeId.removePrefix("row_").toInt()]).also { opened += nodeId }
+            nodeId.startsWith("switch_") && warns -> showWarning(nodeId.removePrefix("switch_"))
             nodeId.startsWith("switch_") -> showFlow(nodeId.removePrefix("switch_").also(switchedOn::add))
+            nodeId == "done" -> done++
+            nodeId.startsWith("yes_") -> showFlow(nodeId.removePrefix("yes_").also(switchedOn::add))
         }
     }
 
@@ -73,7 +82,7 @@ class ActionToolsIntegrationTest {
                 index,
                 flow,
                 ->
-                val title = node("title_$index", text = flow)
+                val title = node("title_$index", text = flow, child = node("note_$index", text = noteOf(index)))
                 node("row_$index", clickable = true, resourceId = "app:id/row", child = title)
             },
         )
@@ -85,12 +94,25 @@ class ActionToolsIntegrationTest {
                 node("state", text = if (flow in switchedOn) "$flow is on" else "Off"),
                 node("switch_$flow", clickable = true, contentDescription = switchLabel),
                 node("plain_a", clickable = true),
+                node("done", clickable = true, contentDescription = "Done"),
             ),
         )
 
+    /** The warning comes up only after the screen before it was read [looksBeforeWarning] times. */
+    private fun showWarning(flow: String) {
+        showFlow(flow)
+        val before = shown
+        show(listOf(node("warning", text = "Really?"), node("yes_$flow", clickable = true, resourceId = "app:id/yes")))
+        val after = shown
+        var looks = 0
+        every { deps.treeParser.parseTree(any(), any(), any()) } answers {
+            if (looks++ < looksBeforeWarning) before else after
+        }
+    }
+
     private fun show(nodes: List<AccessibilityNodeData>) {
-        val root = node("root").copy(children = nodes)
-        McpIntegrationTestHelper.setupMultiWindowMock(deps, root, SCREEN, packageName = PACKAGE)
+        shown = node("root").copy(children = nodes)
+        McpIntegrationTestHelper.setupMultiWindowMock(deps, shown, SCREEN, packageName = PACKAGE)
     }
 
     @Suppress("LongParameterList")
@@ -140,14 +162,17 @@ class ActionToolsIntegrationTest {
         return text
     }
 
-    private suspend fun Client.learnSwitchOn() {
+    private suspend fun Client.startLearning(flow: String) =
         ok(
             "learn_start",
             "name" to "switch_on",
             "description" to "Switch a flow on",
             "package_id" to PACKAGE,
-            "parameters" to mapOf("flow" to "Test flow"),
+            "parameters" to mapOf("flow" to flow),
         )
+
+    private suspend fun Client.learnSwitchOn() {
+        startLearning("Test flow")
         ok("click_node", "node_id" to "row_0")
         ok("click_node", "node_id" to "switch_Test flow")
         ok("learn_save", "verify_by" to "text", "verify_value" to "Test flow is on")
@@ -168,6 +193,103 @@ class ActionToolsIntegrationTest {
                 assertEquals(listOf("Test flow", "Water plants"), switchedOn)
                 assertTrue(client.ok("list_actions", "package_id" to PACKAGE).contains("\"parameters\":[\"flow\"]"))
                 assertEquals("[]", client.ok("list_actions", "package_id" to "com.other"))
+            }
+        }
+
+    @Test
+    fun `an optional step is done when shown and allowed, and skipped when not shown`() =
+        runTest {
+            warns = true
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.startLearning("Test flow")
+                client.ok("click_node", "node_id" to "row_0")
+                client.ok("click_node", "node_id" to "switch_Test flow")
+                client.ok("click_node", "node_id" to "yes_Test flow")
+                val verify = arrayOf("verify_by" to "text", "verify_value" to "Test flow is on")
+                listOf("4" to "accept", "x" to "accept", "3" to "flow").forEach { step ->
+                    client.refused("learn_save", *verify, "optional_steps" to mapOf(step))
+                }
+                client.ok("learn_save", *verify, "optional_steps" to mapOf("3" to "accept"))
+                assertTrue(client.ok("list_actions").contains("\"options\":[\"accept\"]"))
+                switchedOn.clear()
+                val water = mapOf("flow" to "Water plants")
+
+                val text = client.refused("run_action", "name" to "switch_on", "arguments" to water)
+                assertTrue(text.contains("only done with 'accept' set to true"), text)
+                assertEquals(emptyList<String>(), switchedOn)
+
+                client.ok("run_action", "name" to "switch_on", "arguments" to water + ("accept" to "true"))
+                assertEquals(listOf("Water plants"), switchedOn)
+
+                warns = false
+                switchedOn.clear()
+                client.ok("run_action", "name" to "switch_on", "arguments" to water)
+                assertEquals(listOf("Water plants"), switchedOn)
+                client.refused("run_action", "name" to "switch_on", "arguments" to water + ("accept" to "maybe"))
+            }
+        }
+
+    @Test
+    fun `a warning that comes up late stops the run before the next step, which is on both screens`() =
+        runTest {
+            warns = true
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.startLearning("Test flow")
+                client.ok("click_node", "node_id" to "row_0")
+                client.ok("click_node", "node_id" to "switch_Test flow")
+                client.ok("click_node", "node_id" to "yes_Test flow")
+                client.ok("click_node", "node_id" to "done")
+                val verify = arrayOf("verify_by" to "text", "verify_value" to "Test flow")
+                client.ok("learn_save", *verify, "optional_steps" to mapOf("3" to "accept"))
+                looksBeforeWarning = LOOKS_BEFORE_LATE_WARNING
+                done = 0
+                val water = mapOf("flow" to "Water plants")
+
+                val text = client.refused("run_action", "name" to "switch_on", "arguments" to water)
+                assertTrue(text.contains("only done with 'accept' set to true"), text)
+                assertEquals(0, done)
+
+                warns = false
+                client.ok("run_action", "name" to "switch_on", "arguments" to water)
+                assertEquals(1, done)
+
+                val repair = client.ok("learn_start", "name" to "switch_on", "parameters" to water, "from_step" to 2)
+                assertTrue(repair.contains("3 (click_node, accept)"), repair)
+            }
+        }
+
+    @Test
+    fun `a row that matches twice counts once`() =
+        runTest {
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.learnSwitchOn()
+                noteOf = { flows[it] }
+                opened.clear()
+
+                val water = mapOf("flow" to "Water plants")
+                client.ok("run_action", "name" to "switch_on", "arguments" to water)
+
+                assertEquals(listOf("row_1"), opened)
+            }
+        }
+
+    @Test
+    fun `an index picks one of several matches, which are listed without it`() =
+        runTest {
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.learnSwitchOn()
+                flows = listOf("Water plants", "Test flow", "Water plants")
+                opened.clear()
+                val run = arrayOf("name" to "switch_on", "arguments" to mapOf("flow" to "Water plants"))
+
+                val text = client.refused("run_action", *run)
+                assertTrue(text.contains("0: Water plants, note 0\n1: Water plants, note 2"), text)
+                client.refused("run_action", *run, "index" to 2)
+                client.refused("run_action", *run, "index" to -1)
+                assertEquals(emptyList<String>(), opened)
+
+                client.ok("run_action", *run, "index" to 1)
+                assertEquals(listOf("row_2"), opened)
             }
         }
 
@@ -311,6 +433,7 @@ class ActionToolsIntegrationTest {
     private companion object {
         const val PACKAGE = "com.example.app"
         const val CLOCK_STEP_MS = 5_000L
+        const val LOOKS_BEFORE_LATE_WARNING = 4
         val SCREEN = ScreenInfo(width = 1080, height = 2400, densityDpi = 420, orientation = "portrait")
     }
 }
