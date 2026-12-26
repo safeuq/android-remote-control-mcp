@@ -42,4 +42,4 @@
 - [x] Plugin script with `list_devices` and `pair_device`, with tests for a fake phone, a changed address and several phones
 - [x] Full checks and docs, then push both branches and open the plugin's pull request
 - [x] Install on the Redmi. Test approval, Stop, a rename, a changed address and the Automate action
-- [ ] After you merge: update the plugin, switch the Redmi to Auto-discovery for good, then remove the old `android-redmi` entry and the old token
+- [x] After you merge: update the plugin, switch the Redmi to Auto-discovery for good, then remove the old `android-redmi` entry and the old token
