@@ -54,6 +54,7 @@ import com.danielealbano.androidremotecontrolmcp.data.model.toUiText
 import com.danielealbano.androidremotecontrolmcp.ui.components.TopBarBackButton
 import com.danielealbano.androidremotecontrolmcp.ui.components.TopBarTitle
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.MainViewModel
+import com.danielealbano.androidremotecontrolmcp.utils.announcedName
 import com.danielealbano.androidremotecontrolmcp.utils.autoStopText
 import kotlin.math.roundToInt
 
@@ -167,6 +168,7 @@ fun GeneralSettingsScreen(
                     value = deviceNameInput,
                     onValueChange = viewModel::updateDeviceName,
                     label = { Text(stringResource(R.string.config_device_name_label)) },
+                    placeholder = { Text(ServerConfig().announcedName()) },
                     singleLine = true,
                     enabled = isEnabled,
                     modifier = Modifier.fillMaxWidth(),

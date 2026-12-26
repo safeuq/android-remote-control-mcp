@@ -1886,4 +1886,19 @@ class MainViewModelTest {
             advanceUntilIdle()
             coVerify { settingsRepository.updateDeviceName("a".repeat(63)) }
         }
+
+    @Test
+    fun `saving the device name leaves what is being typed alone`() =
+        runTest {
+            coEvery { settingsRepository.updateDeviceName(any()) } answers {
+                configFlow.value = configFlow.value.copy(deviceName = firstArg())
+            }
+            advanceUntilIdle()
+
+            for (typed in listOf("Kitchen", "Kitchen ", "")) {
+                viewModel.updateDeviceName(typed)
+                advanceUntilIdle()
+                assertEquals(typed, viewModel.deviceNameInput.value)
+            }
+        }
 }

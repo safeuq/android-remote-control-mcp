@@ -51,6 +51,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -223,9 +224,13 @@ class MainViewModel
                     _downloadTimeoutInput.value = config.downloadTimeoutSeconds.toString()
                     _downloadTimeoutError.value = null
                     _deviceSlugInput.value = config.deviceSlug
-                    _deviceNameInput.value = config.announcedName()
                     _deviceSlugError.value = null
                 }
+            }
+
+            // Only once: only this field changes the name, and the saved one would replace what is being typed
+            viewModelScope.launch(ioDispatcher) {
+                _deviceNameInput.value = settingsRepository.serverConfig.first().announcedName()
             }
 
             // The only writer of the listener check, so a check of an older config never replaces a newer one
