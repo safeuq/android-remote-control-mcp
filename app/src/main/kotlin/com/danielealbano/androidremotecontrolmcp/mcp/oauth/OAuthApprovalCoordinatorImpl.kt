@@ -43,7 +43,7 @@ class OAuthApprovalCoordinatorImpl
             mutex.withLock {
                 purgeExpiredLocked(nowMs)
                 dropOldestPendingIfAtCapLocked()
-                val matchCode = drawUniqueMatchCodeLocked()
+                val matchCode = request.matchCode ?: drawUniqueMatchCodeLocked()
                 val approval =
                     PendingApproval(
                         id = randomId(),

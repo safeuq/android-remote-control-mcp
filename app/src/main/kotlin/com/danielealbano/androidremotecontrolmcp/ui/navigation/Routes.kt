@@ -21,6 +21,8 @@ sealed class SettingsRoute(
 
     data object OAuthClients : SettingsRoute("settings/access/clients")
 
+    data object ApprovedComputers : SettingsRoute("settings/access/computers")
+
     data object Security : SettingsRoute("settings/security")
 
     data object Privacy : SettingsRoute("settings/privacy")

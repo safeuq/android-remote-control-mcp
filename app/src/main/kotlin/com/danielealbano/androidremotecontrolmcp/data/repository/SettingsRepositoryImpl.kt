@@ -79,6 +79,7 @@ private val TUNNEL_PROVIDER_MIGRATED_KEY = booleanPreferencesKey("tunnel_provide
 private val FILE_SIZE_LIMIT_KEY = intPreferencesKey("file_size_limit_mb")
 private val DOWNLOAD_TIMEOUT_KEY = intPreferencesKey("download_timeout_seconds")
 private val DEVICE_SLUG_KEY = stringPreferencesKey("device_slug")
+private val DEVICE_NAME_KEY = stringPreferencesKey("device_name")
 private val AUTHORIZED_LOCATIONS_KEY = stringPreferencesKey("authorized_storage_locations")
 private val BUILTIN_LOCATION_PERMISSIONS_KEY = stringPreferencesKey("builtin_location_permissions")
 private val EVENT_CHANNEL_CONFIG_KEY = stringPreferencesKey("event_channel_config")
@@ -113,7 +114,8 @@ private val HOSTNAME_PATTERN =
  */
 @Suppress("CyclomaticComplexMethod")
 private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
-    val bindingAddressName = prefs[BINDING_ADDRESS_KEY] ?: BindingAddress.LOCALHOST.name
+    val bindingAddress =
+        BindingAddress.entries.firstOrNull { it.name == prefs[BINDING_ADDRESS_KEY] } ?: BindingAddress.LOCALHOST
     val certificateSourceName = prefs[CERTIFICATE_SOURCE_KEY] ?: CertificateSource.AUTO_GENERATED.name
 
     val tunnelProviderName = prefs[TUNNEL_PROVIDER_KEY] ?: TunnelProviderType.ARC_TUNNEL.name
@@ -122,9 +124,7 @@ private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
 
     return ServerConfig(
         port = prefs[PORT_KEY] ?: ServerConfig.DEFAULT_PORT,
-        bindingAddress =
-            BindingAddress.entries.firstOrNull { it.name == bindingAddressName }
-                ?: BindingAddress.LOCALHOST,
+        bindingAddress = bindingAddress,
         specificBindAddress = prefs[SPECIFIC_BIND_ADDRESS_KEY] ?: "",
         // Set once by ensureAuthModelMigrated; until then the server port, as for an existing install
         tunnelLocalPort = prefs[TUNNEL_LOCAL_PORT_KEY] ?: prefs[PORT_KEY] ?: ServerConfig.DEFAULT_PORT,
@@ -134,7 +134,8 @@ private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
         toolCallIndicatorEnabled = prefs[TOOL_CALL_INDICATOR_ENABLED_KEY] ?: true,
         toolCallIndicatorWaitSeconds =
             prefs[TOOL_CALL_INDICATOR_WAIT_SECONDS_KEY] ?: ServerConfig.DEFAULT_TOOL_CALL_INDICATOR_WAIT_SECONDS,
-        httpsEnabled = prefs[HTTPS_ENABLED_KEY] ?: false,
+        // Always on with Auto-discovery
+        httpsEnabled = bindingAddress == BindingAddress.AUTO_DISCOVERY || (prefs[HTTPS_ENABLED_KEY] ?: false),
         certificateSource =
             CertificateSource.entries.firstOrNull { it.name == certificateSourceName }
                 ?: CertificateSource.AUTO_GENERATED,
@@ -166,6 +167,7 @@ private fun mapPreferencesToServerConfig(prefs: Preferences): ServerConfig {
             prefs[DOWNLOAD_TIMEOUT_KEY]
                 ?: ServerConfig.DEFAULT_DOWNLOAD_TIMEOUT_SECONDS,
         deviceSlug = prefs[DEVICE_SLUG_KEY] ?: "",
+        deviceName = prefs[DEVICE_NAME_KEY] ?: "",
         oauthEnabled = prefs[OAUTH_ENABLED_KEY] ?: true,
         bearerTokenEnabled = prefs[BEARER_TOKEN_ENABLED_KEY] ?: true,
         publicUrlOverride = prefs[PUBLIC_URL_OVERRIDE_KEY] ?: "",
@@ -495,11 +497,7 @@ class SettingsRepositoryImpl
         override suspend fun updateBearerToken(token: String) =
             logSecretChange(BEARER_TOKEN_KEY, "bearer_token", token, R.string.log_bearer_token_changed)
 
-        override suspend fun generateNewBearerToken(): String {
-            val token = generateTokenString()
-            updateBearerToken(token)
-            return token
-        }
+        override suspend fun generateNewBearerToken(): String = generateTokenString().also { updateBearerToken(it) }
 
         override suspend fun updateAutoStartOnBoot(enabled: Boolean) {
             dataStore.edit { prefs ->
@@ -644,6 +642,9 @@ class SettingsRepositoryImpl
 
         override suspend fun updateDeviceSlug(slug: String) =
             logScalarChange(DEVICE_SLUG_KEY, "device_slug", slug, "", changed(R.string.log_device_slug_changed))
+
+        override suspend fun updateDeviceName(name: String) =
+            logScalarChange(DEVICE_NAME_KEY, "device_name", name, "", changed(R.string.log_device_name_changed))
 
         override suspend fun updateToolPermissionsConfig(config: ToolPermissionsConfig) {
             dataStore.edit { prefs ->

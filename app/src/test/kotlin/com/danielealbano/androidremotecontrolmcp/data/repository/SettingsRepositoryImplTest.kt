@@ -119,7 +119,7 @@ class SettingsRepositoryImplTest {
                 assertFalse(config.autoStartOnBoot)
                 assertFalse(config.hideFromRecents)
                 assertTrue(config.toolCallIndicatorEnabled)
-                assertFalse(config.httpsEnabled)
+                assertTrue(config.httpsEnabled)
                 assertEquals(CertificateSource.AUTO_GENERATED, config.certificateSource)
                 assertEquals(ServerConfig.DEFAULT_CERTIFICATE_HOSTNAME, config.certificateHostname)
                 assertFalse(config.tunnelEnabled)
@@ -670,6 +670,7 @@ class SettingsRepositoryImplTest {
         @Test
         fun `disables HTTPS`() =
             testScope.runTest {
+                repository.updateBindingAddress(BindingAddress.LOCALHOST)
                 repository.updateHttpsEnabled(true)
                 repository.updateHttpsEnabled(false)
                 val config = repository.getServerConfig()
@@ -2265,4 +2266,23 @@ class SettingsRepositoryImplTest {
                 assertTrue(repository.privacyModeCardDismissed.first())
             }
     }
+
+    @Test
+    fun `Auto-discovery always uses HTTPS and leaves the setting of the other options alone`() =
+        testScope.runTest {
+            repository.updateHttpsEnabled(false)
+            repository.updateBindingAddress(BindingAddress.AUTO_DISCOVERY)
+            assertTrue(repository.getServerConfig().httpsEnabled)
+
+            repository.updateBindingAddress(BindingAddress.LOCALHOST)
+            assertFalse(repository.getServerConfig().httpsEnabled)
+        }
+
+    @Test
+    fun `the device name is kept`() =
+        testScope.runTest {
+            assertEquals("", repository.getServerConfig().deviceName)
+            repository.updateDeviceName("Kitchen phone")
+            assertEquals("Kitchen phone", repository.getServerConfig().deviceName)
+        }
 }

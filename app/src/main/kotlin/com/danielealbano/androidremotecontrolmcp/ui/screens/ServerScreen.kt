@@ -150,7 +150,7 @@ fun ServerScreen(
                 Spacer(Modifier.height(16.dp))
             }
 
-            if (!serverConfig.oauthEnabled && !serverConfig.bearerTokenEnabled) {
+            if (serverConfig.openToAnyone) {
                 NoAuthWarningCard()
                 Spacer(Modifier.height(16.dp))
             }
@@ -251,7 +251,9 @@ fun ServerScreen(
                 ipAddress = deviceAddresses.firstOrNull(),
                 port = serverConfig.port,
                 httpsEnabled = serverConfig.httpsEnabled,
-                bearerToken = serverConfig.bearerToken,
+                // With Auto-discovery each approved computer has a token of its own
+                bearerToken =
+                    if (serverConfig.bindingAddress == BindingAddress.AUTO_DISCOVERY) "" else serverConfig.bearerToken,
                 tunnelEnabled = serverConfig.tunnelEnabled,
                 serverStatus = serverStatus,
                 tunnelStatus = tunnelStatus,

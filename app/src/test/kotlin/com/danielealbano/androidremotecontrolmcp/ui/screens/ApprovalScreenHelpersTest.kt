@@ -2,6 +2,7 @@ package com.danielealbano.androidremotecontrolmcp.ui.screens
 
 import android.content.res.Resources
 import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.mcp.oauth.PendingApproval
 import io.mockk.every
 import io.mockk.mockk
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -31,5 +32,16 @@ class ApprovalScreenHelpersTest {
         assertEquals("10:00", formatCountdown(600, Locale.ITALY))
         // The digits are those of the locale given
         assertEquals("١:٠٥", formatCountdown(65, Locale.forLanguageTag("it-u-nu-arab")))
+    }
+
+    @Test
+    fun `the code is in the browser, or in Claude when a computer asks`() {
+        val fromBrowser = PendingApproval("id", "Claude", "claude.ai", "12", expiresAtMs = 0L)
+
+        assertEquals(R.string.approval_match_code_label, fromBrowser.matchCodeLabelRes)
+        assertEquals(
+            R.string.approval_match_code_label_computer,
+            fromBrowser.copy(redirectHost = null).matchCodeLabelRes,
+        )
     }
 }

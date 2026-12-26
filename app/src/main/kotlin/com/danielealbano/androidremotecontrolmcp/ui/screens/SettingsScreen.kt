@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.danielealbano.androidremotecontrolmcp.ui.navigation.SettingsRoute
 import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.AccessSettingsScreen
+import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.ApprovedComputersScreen
 import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.CallsMonitorScreen
 import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.ChannelSettingsScreen
 import com.danielealbano.androidremotecontrolmcp.ui.screens.settings.GeneralSettingsScreen
@@ -74,10 +75,14 @@ fun SettingsScreen(
             AccessSettingsScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateClients = { navController.navigate(SettingsRoute.OAuthClients.route) },
+                onNavigateComputers = { navController.navigate(SettingsRoute.ApprovedComputers.route) },
             )
         }
         composable(SettingsRoute.OAuthClients.route) {
             OAuthClientsScreen(onBack = { navController.popBackStack() })
+        }
+        composable(SettingsRoute.ApprovedComputers.route) {
+            ApprovedComputersScreen(onBack = { navController.popBackStack() })
         }
         composable(SettingsRoute.Security.route) {
             SecuritySettingsScreen(onBack = { navController.popBackStack() }, viewModel = viewModel)

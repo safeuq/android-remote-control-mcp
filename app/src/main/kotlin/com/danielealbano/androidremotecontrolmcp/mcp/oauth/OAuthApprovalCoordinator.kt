@@ -11,8 +11,10 @@ enum class ApprovalState { PENDING, APPROVED, DENIED, EXPIRED }
  *
  * @property id High-entropy, unguessable token (the `/authorize/status` poll key).
  * @property clientName Resolved display name (never null).
- * @property redirectHost Host of the client's redirect URI (display).
- * @property matchCode 2-digit confirmation code shown in the browser and the app (unique among pending).
+ * @property redirectHost Host of the client's redirect URI (display); null for a computer asking for access through
+ *   Auto-discovery, which has none.
+ * @property matchCode Confirmation code shown on both sides: 2 digits in the browser and the app (unique among
+ *   pending), 6 for a computer.
  * @property expiresAtMs Approval window deadline.
  * @property iconUrl The icon the approval shows: the client's allowed logo ([OAuthPolicy.displayLogoUri]), else a
  *   favicon ([ClientIconUrl]); null shows initials. Kept with the client when its code is redeemed, so the clients list
@@ -29,7 +31,7 @@ enum class ApprovalState { PENDING, APPROVED, DENIED, EXPIRED }
 data class PendingApproval(
     val id: String,
     val clientName: String,
-    val redirectHost: String,
+    val redirectHost: String?,
     val matchCode: String,
     val expiresAtMs: Long,
     val iconUrl: String? = null,
@@ -39,15 +41,19 @@ data class PendingApproval(
     val otherDomainHost: String? = null,
 )
 
-/** The requesting-client identity captured at `/authorize` and surfaced on the approval. */
+/**
+ * The requesting-client identity captured at `/authorize` (or `/pair/confirm`, for a computer) and surfaced on the
+ * approval. [matchCode] is the code to show; null draws one.
+ */
 data class ApprovalRequest(
     val clientName: String,
-    val redirectHost: String,
+    val redirectHost: String?,
     val iconUrl: String?,
     val clientIp: String?,
     val clientGeo: GeoLocation?,
     val loopbackRedirect: Boolean = false,
     val otherDomainHost: String? = null,
+    val matchCode: String? = null,
 )
 
 /**

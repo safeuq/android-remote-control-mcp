@@ -58,6 +58,9 @@
     <!-- WiFi (Event Channel) -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!-- Auto-discovery: keeps the device findable on Wi-Fi while its screen is off -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
 
     <!-- Foreground service type for Event Channel (location for geofence/WiFi) -->

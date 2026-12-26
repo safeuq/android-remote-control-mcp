@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
 import com.danielealbano.androidremotecontrolmcp.data.model.CertificateSource
 import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
 import com.danielealbano.androidremotecontrolmcp.ui.components.TopBarBackButton
@@ -70,12 +71,13 @@ fun SecuritySettingsScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
         ) {
-            // HTTPS Toggle
+            // HTTPS Toggle: Auto-discovery always uses it, with a certificate of its own
+            val discovery = serverConfig.bindingAddress == BindingAddress.AUTO_DISCOVERY
             Row(
                 modifier =
                     Modifier.fillMaxWidth().toggleable(
                         value = serverConfig.httpsEnabled,
-                        enabled = isEnabled,
+                        enabled = isEnabled && !discovery,
                         role = Role.Switch,
                         onValueChange = viewModel::updateHttpsEnabled,
                     ),
@@ -89,13 +91,13 @@ fun SecuritySettingsScreen(
                 Switch(
                     checked = serverConfig.httpsEnabled,
                     onCheckedChange = null,
-                    enabled = isEnabled,
+                    enabled = isEnabled && !discovery,
                     modifier = Modifier.minimumInteractiveComponentSize(),
                 )
             }
 
             // HTTPS Certificate Section (visible only when HTTPS is enabled)
-            AnimatedVisibility(visible = serverConfig.httpsEnabled) {
+            AnimatedVisibility(visible = serverConfig.httpsEnabled && !discovery) {
                 Column {
                     Spacer(modifier = Modifier.height(16.dp))
 

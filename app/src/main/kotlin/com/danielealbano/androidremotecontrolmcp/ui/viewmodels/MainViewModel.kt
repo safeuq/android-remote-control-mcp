@@ -39,6 +39,8 @@ import com.danielealbano.androidremotecontrolmcp.utils.Logger
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
 import com.danielealbano.androidremotecontrolmcp.utils.SmsPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.UiText
+import com.danielealbano.androidremotecontrolmcp.utils.announcedName
+import com.danielealbano.androidremotecontrolmcp.utils.takeUtf8Bytes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -183,6 +185,9 @@ class MainViewModel
         private val _deviceSlugInput = MutableStateFlow("")
         val deviceSlugInput: StateFlow<String> = _deviceSlugInput.asStateFlow()
 
+        private val _deviceNameInput = MutableStateFlow("")
+        val deviceNameInput: StateFlow<String> = _deviceNameInput.asStateFlow()
+
         private val _deviceSlugError = MutableStateFlow<UiText?>(null)
         val deviceSlugError: StateFlow<UiText?> = _deviceSlugError.asStateFlow()
 
@@ -218,6 +223,7 @@ class MainViewModel
                     _downloadTimeoutInput.value = config.downloadTimeoutSeconds.toString()
                     _downloadTimeoutError.value = null
                     _deviceSlugInput.value = config.deviceSlug
+                    _deviceNameInput.value = config.announcedName()
                     _deviceSlugError.value = null
                 }
             }
@@ -669,6 +675,15 @@ class MainViewModel
             _deviceSlugError.value = null
             viewModelScope.launch(ioDispatcher) {
                 settingsRepository.updateDeviceSlug(slug)
+            }
+        }
+
+        /** Updates the name computers find this device by, cut to what an announcement can hold. */
+        fun updateDeviceName(name: String) {
+            val kept = name.takeUtf8Bytes(ServerConfig.MAX_DEVICE_NAME_BYTES)
+            _deviceNameInput.value = kept
+            viewModelScope.launch(ioDispatcher) {
+                settingsRepository.updateDeviceName(kept.trim())
             }
         }
 

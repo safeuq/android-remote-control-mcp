@@ -243,6 +243,9 @@ interface SettingsRepository :
      */
     suspend fun updateDeviceSlug(slug: String)
 
+    /** Updates the name Auto-discovery announces the device with; an empty one stands for the device's model. */
+    suspend fun updateDeviceName(name: String)
+
     /**
      * Validates a download timeout value.
      *

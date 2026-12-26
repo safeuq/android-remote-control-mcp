@@ -1,12 +1,17 @@
 package com.danielealbano.androidremotecontrolmcp.mcp
 
 import android.content.Context
+import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
+import com.danielealbano.androidremotecontrolmcp.data.model.CertificateSource
+import com.danielealbano.androidremotecontrolmcp.data.model.ServerConfig
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
@@ -172,5 +177,21 @@ class CertificateManagerTest {
 
         val customFile = File(tempDir, CertificateManager.CUSTOM_KEYSTORE_FILENAME)
         assertTrue(customFile.exists())
+    }
+
+    @Test
+    fun `Auto-discovery keeps one certificate of its own whatever the certificate settings are`() {
+        val discovery = ServerConfig(bindingAddress = BindingAddress.AUTO_DISCOVERY)
+        val first = certificateManager.getOrCreateKeyStore(discovery).serverCertificateHash()
+        val other = certificateManager.getOrCreateKeyStore(ServerConfig()).serverCertificateHash()
+
+        val again =
+            CertificateManager(context)
+                .getOrCreateKeyStore(
+                    discovery.copy(certificateHostname = "new.local", certificateSource = CertificateSource.CUSTOM),
+                ).serverCertificateHash()
+
+        assertArrayEquals(first, again)
+        assertFalse(first.contentEquals(other))
     }
 }

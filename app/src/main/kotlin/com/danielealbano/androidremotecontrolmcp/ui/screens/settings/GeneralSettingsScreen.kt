@@ -71,6 +71,7 @@ fun GeneralSettingsScreen(
     val specificBindAddressInput by viewModel.specificBindAddressInput.collectAsStateWithLifecycle()
     val listenerCheck by viewModel.listenerCheck.collectAsStateWithLifecycle()
     val deviceAddresses by viewModel.deviceAddresses.collectAsStateWithLifecycle()
+    val deviceNameInput by viewModel.deviceNameInput.collectAsStateWithLifecycle()
     val deviceSlugInput by viewModel.deviceSlugInput.collectAsStateWithLifecycle()
     val deviceSlugError by viewModel.deviceSlugError.collectAsStateWithLifecycle()
 
@@ -160,18 +161,29 @@ fun GeneralSettingsScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Device Slug Input
-            OutlinedTextField(
-                value = deviceSlugInput,
-                onValueChange = viewModel::updateDeviceSlug,
-                label = { Text(stringResource(R.string.config_device_slug_label)) },
-                placeholder = { Text(stringResource(R.string.config_device_slug_hint)) },
-                isError = deviceSlugError != null,
-                supportingText = deviceSlugError?.let { { Text(it.resolve()) } },
-                singleLine = true,
-                enabled = isEnabled,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            // Auto-discovery names the device in its announcement, the other options in the tool names
+            if (serverConfig.bindingAddress == BindingAddress.AUTO_DISCOVERY) {
+                OutlinedTextField(
+                    value = deviceNameInput,
+                    onValueChange = viewModel::updateDeviceName,
+                    label = { Text(stringResource(R.string.config_device_name_label)) },
+                    singleLine = true,
+                    enabled = isEnabled,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                OutlinedTextField(
+                    value = deviceSlugInput,
+                    onValueChange = viewModel::updateDeviceSlug,
+                    label = { Text(stringResource(R.string.config_device_slug_label)) },
+                    placeholder = { Text(stringResource(R.string.config_device_slug_hint)) },
+                    isError = deviceSlugError != null,
+                    supportingText = deviceSlugError?.let { { Text(it.resolve()) } },
+                    singleLine = true,
+                    enabled = isEnabled,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 

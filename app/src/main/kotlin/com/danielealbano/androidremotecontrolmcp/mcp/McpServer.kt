@@ -10,6 +10,9 @@ import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthAccessValidator
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthRouteDeps
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthServerDeps
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.installOAuthRoutes
+import com.danielealbano.androidremotecontrolmcp.mcp.pairing.DiscoveryAccess
+import com.danielealbano.androidremotecontrolmcp.mcp.pairing.PAIRING_PATHS
+import com.danielealbano.androidremotecontrolmcp.mcp.pairing.installDiscoveryRoutes
 import com.danielealbano.androidremotecontrolmcp.services.sharing.EphemeralFileLinkService
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelClientAddresses
 import com.danielealbano.androidremotecontrolmcp.services.tunnel.TunnelListenerHost
@@ -70,6 +73,8 @@ class HttpsMaterial(
  *   (see [McpListenerRules.tunnelListenerPort]).
  * @param acceptsConnectionTo Whether to serve a connection to the main listener that arrived at this address of the
  *   device; one that is not is closed before anything is read.
+ * @param discovery Set with Auto-discovery only: the main listener then serves the computers the user approved and
+ *   nobody else, neither the bearer token nor OAuth. Tunnel listeners keep those two.
  */
 class McpServer(
     private val config: ServerConfig,
@@ -82,6 +87,7 @@ class McpServer(
     private val serverActivity: ServerActivity,
     private val localhostTunnelPort: Int?,
     acceptsConnectionTo: (InetAddress) -> Boolean,
+    private val discovery: DiscoveryAccess? = null,
 ) : TunnelListenerHost {
     @Volatile
     private var server: EmbeddedServer<NettyApplicationEngine, NettyApplicationEngine.Configuration>? = null
@@ -109,6 +115,9 @@ class McpServer(
      */
     @Suppress("TooGenericExceptionCaught")
     fun start() {
+        check(discovery == null || (config.httpsEnabled && httpsMaterial != null)) {
+            "Auto-discovery needs HTTPS with a certificate"
+        }
         if (!running.compareAndSet(false, true)) {
             Log.w(TAG, "Server is already running, ignoring start request")
             return
@@ -234,7 +243,7 @@ class McpServer(
                 configureBootstrap = { handler(connectionGate) }
             },
             // A tunnel never forwards to this listener: Cloudflare and ngrok get their own plain HTTP one.
-            module = { configureApplication(ClientIpSource.SOCKET_PEER) },
+            module = { configureApplication(ClientIpSource.SOCKET_PEER, discovery) },
         )
     }
 
@@ -314,7 +323,11 @@ class McpServer(
             },
         )
 
-    private fun io.ktor.server.application.Application.configureApplication(clientIpSource: ClientIpSource) {
+    private fun io.ktor.server.application.Application.configureApplication(
+        clientIpSource: ClientIpSource,
+        discovery: DiscoveryAccess? = null,
+    ) {
+        val oauthEnabled = config.oauthEnabled && discovery == null
         captureHttp2Authority()
         markClientIpSource(clientIpSource)
 
@@ -326,14 +339,22 @@ class McpServer(
         // Combined MCP authentication: static bearer OR issued OAuth access token (dual-accept).
         // Excludes /health, the unauthenticated OAuth endpoints, the /.well-known/ namespace, and the
         // /s/ capability route. Exact paths are used for the OAuth endpoints (not prefixes) so sibling
-        // routes are not silently exempted.
+        // routes are not silently exempted. With Auto-discovery the main listener accepts only the tokens of the
+        // computers the user approved, and leaves out the paths they get one through.
         installMcpBasePlugins {
-            bearerTokenEnabled = config.bearerTokenEnabled
+            bearerTokenEnabled = config.bearerTokenEnabled && discovery == null
             expectedToken = config.bearerToken
-            oauthEnabled = config.oauthEnabled
+            this.oauthEnabled = oauthEnabled
+            validatePairedToken =
+                discovery?.let { access -> { token -> access.computers.accepts(token, System.currentTimeMillis()) } }
             baseUrlOf = { effectiveBaseUrl(it, config.publicUrlOverride) }
             validateOAuthToken = { token, resource -> accessValidator.validate(token, resource) }
-            excludedPaths = setOf("/health", "/register", "/token", "/authorize", "/authorize/status")
+            excludedPaths =
+                if (discovery != null) {
+                    PAIRING_PATHS + "/health"
+                } else {
+                    setOf("/health", "/register", "/token", "/authorize", "/authorize/status")
+                }
             excludedPathPrefixes = setOf(EphemeralFileLinkService.PATH_PREFIX, "/.well-known/")
             onAuthFailure = { serverLog.logAuthFailure(it) }
         }
@@ -364,7 +385,8 @@ class McpServer(
 
             // OAuth authorization-server endpoints — mounted only when OAuth is enabled (so the
             // metadata/endpoints are absent otherwise). All are unauthenticated (excluded above).
-            if (config.oauthEnabled) {
+            discovery?.let { installDiscoveryRoutes(it) }
+            if (oauthEnabled) {
                 installOAuthRoutes(
                     OAuthRouteDeps(
                         oauth = oauth,

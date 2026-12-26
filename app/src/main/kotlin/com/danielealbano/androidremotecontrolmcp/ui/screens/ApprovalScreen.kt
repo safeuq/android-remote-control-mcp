@@ -2,6 +2,7 @@
 
 package com.danielealbano.androidremotecontrolmcp.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -169,8 +170,10 @@ private fun ApprovalCard(
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(8.dp))
-            HostChip(host = approval.redirectHost)
+            if (approval.redirectHost != null) {
+                Spacer(Modifier.height(8.dp))
+                HostChip(host = approval.redirectHost)
+            }
             if (approval.clientIp != null) {
                 Spacer(Modifier.height(8.dp))
                 ClientOriginRow(ip = approval.clientIp, geo = approval.clientGeo)
@@ -195,7 +198,7 @@ private fun ApprovalCard(
             }
             Spacer(Modifier.height(24.dp))
             Text(
-                text = stringResource(R.string.approval_match_code_label),
+                text = stringResource(approval.matchCodeLabelRes),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
             )
@@ -208,6 +211,16 @@ private fun ApprovalCard(
         }
     }
 }
+
+/** Where the user finds the other code: a computer that asks for access has no browser page. */
+@get:StringRes
+internal val PendingApproval.matchCodeLabelRes: Int
+    get() =
+        if (redirectHost == null) {
+            R.string.approval_match_code_label_computer
+        } else {
+            R.string.approval_match_code_label
+        }
 
 /** Deny and Approve, spoken with the client's name: several requests can be pending at once. */
 @Composable

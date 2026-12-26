@@ -454,6 +454,8 @@
     <string name="port_error_not_a_number">Port must be a number</string>
     <!-- Error under a port field (Settings, General and Settings, Tunnel); %1$d and %2$d are the port limits, 1 and 65535 -->
     <string name="port_error_out_of_range">Port must be between %1$d and %2$d</string>
+    <!-- Settings, General: label of the field with the name computers find this phone by when the binding address is Auto-discovery; it starts as the phone's model -->
+    <string name="config_device_name_label">Device name</string>
     <!-- A short name for this phone, used in links and connector names -->
     <string name="config_device_slug_label">Device Slug (optional)</string>
     <!-- Examples of device slugs: keep pixel7 and work_phone as they are -->
@@ -1311,12 +1313,27 @@
     <!-- Settings, Access, Connected clients: button of the dialog; keeps the client -->
     <string name="oauth_clients_revoke_cancel">Cancel</string>
 
+    <!-- Settings, Access: row that opens the list of computers the user approved for Auto-discovery, and the title of that list -->
+    <string name="approved_computers_title">Approved computers</string>
+    <!-- Settings, Access, Approved computers: shown when the user has not approved any computer yet -->
+    <string name="approved_computers_empty">No approved computers. A computer appears here after you approve its request on this device.</string>
+    <!-- Spoken by screen readers for the delete button of a computer; %1$s is the computer's name -->
+    <string name="approved_computers_remove_named">Remove %1$s</string>
+    <!-- Settings, Access, Approved computers: title of the dialog that asks to confirm; %1$s is the computer's name -->
+    <string name="approved_computers_remove_title">Remove %1$s?</string>
+    <!-- Settings, Access, Approved computers: text of the dialog that asks to confirm -->
+    <string name="approved_computers_remove_body">The computer loses access at once. To connect again, it needs your approval.</string>
+    <!-- Settings, Access, Approved computers: button of the dialog; takes the computer's access away -->
+    <string name="approved_computers_remove_confirm">Remove</string>
+
     <!-- Connection requests screen: approve or deny an AI client that asks to connect with OAuth -->
     <string name="approval_title">Connection requests</string>
     <!-- Connection requests screen: shown when no AI client is waiting for approval -->
     <string name="approval_empty">No pending requests.</string>
     <!-- Followed by a short code also shown in the browser where the user logs in -->
     <string name="approval_match_code_label">Confirm this code matches the one in your browser:</string>
+    <!-- Connection requests screen: followed by a 6-digit code that the computer asking for access shows too -->
+    <string name="approval_match_code_label_computer">Confirm this code matches the one on the computer:</string>
     <!-- Button -->
     <string name="approval_approve">Approve</string>
     <!-- Button -->
@@ -1730,6 +1747,8 @@
     <string name="log_tool_call_indicator_wait_changed">Banner wait changed: %1$s → %2$s s</string>
     <!-- Server log entry; %1$s is the old value and %2$s the new one, both inserted as is -->
     <string name="log_device_slug_changed">Device slug changed %1$s → %2$s</string>
+    <!-- Server log entry; %1$s is the old value and %2$s the new one, both inserted as is -->
+    <string name="log_device_name_changed">Device name changed %1$s → %2$s</string>
     <!-- Server log entry; %1$s is the description the user gave the location, inserted as is -->
     <string name="log_storage_location_added">Storage location added: %1$s</string>
     <!-- Server log entry; %1$s is the description the user gave the location, inserted as is -->
@@ -1979,6 +1998,8 @@
     <string name="log_oauth_connection_ended_too_many">OAuth connection ended for %1$s: too many connections (limit: %2$d)</string>
     <!-- Server log entry; %1$s is the AI client's name -->
     <string name="log_oauth_client_revoked">OAuth client revoked: %1$s</string>
+    <!-- Server log entry; %1$s is the name of the computer, inserted as is -->
+    <string name="log_computer_removed">Approved computer removed: %1$s</string>
     <!-- Server log entry; E2E means end-to-end encrypted -->
     <string name="log_arc_tunnel_cert_renewed_installed">Free E2E tunnel certificate renewed and installed</string>
     <!-- Server log entry; E2E means end-to-end encrypted; %1$s is the error as received, often in English -->

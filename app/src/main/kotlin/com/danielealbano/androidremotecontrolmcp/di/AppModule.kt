@@ -142,6 +142,11 @@ import javax.inject.Singleton
 @Retention(AnnotationRetention.BINARY)
 annotation class OAuthClientsDataStore
 
+/** Qualifier for the Preferences DataStore of the computers approved for Auto-discovery. */
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class PairedComputersDataStore
+
 /** Extension property for creating the Preferences DataStore on [Context]. */
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",
@@ -150,6 +155,11 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 /** Extension property for the dedicated OAuth-clients Preferences DataStore on [Context]. */
 private val Context.oauthClientsDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "oauth_clients",
+)
+
+/** Extension property for the Preferences DataStore of the approved computers on [Context]. */
+private val Context.pairedComputersDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "paired_computers",
 )
 
 @Module
@@ -173,6 +183,16 @@ object AppModule {
     fun provideOAuthClientsDataStore(
         @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.oauthClientsDataStore
+
+    /**
+     * Provides the application-scoped [DataStore] of the computers approved for Auto-discovery.
+     */
+    @Provides
+    @Singleton
+    @PairedComputersDataStore
+    fun providePairedComputersDataStore(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> = context.pairedComputersDataStore
 
     /**
      * Provides [Dispatchers.IO] for background work.

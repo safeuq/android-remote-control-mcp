@@ -32,14 +32,16 @@ data class AuthErrorResponse(
  * Configuration for the [McpAuthPlugin].
  *
  * Authentication is required iff `bearerTokenEnabled || oauthEnabled`. With both disabled the server is
- * OPEN (explicit, allowed). A request is authorized when the static token matches OR a valid OAuth
- * access token is presented (dual-accept).
+ * OPEN (explicit, allowed), unless [validatePairedToken] is set: then only the tokens it takes are accepted. Otherwise
+ * a request is authorized when the static token matches OR a valid OAuth access token is presented (dual-accept).
  *
  * @property bearerTokenEnabled Whether static bearer-token authentication is active.
  * @property expectedToken The static bearer token (empty + enabled = fail closed; no bearer path).
  * @property oauthEnabled Whether OAuth access tokens are accepted.
  * @property validateOAuthToken Validates an OAuth access token against the canonical resource (null when
  *   OAuth is unavailable).
+ * @property validatePairedToken Whether a token belongs to a computer the user approved (null when the listener has
+ *   no such tokens).
  * @property baseUrlOf Derives the effective public base URL for the discovery header.
  * @property excludedPaths Paths that skip authentication via EXACT match (e.g., "/health").
  * @property excludedPathPrefixes Paths whose (normalized) request path STARTS WITH any of these prefixes
@@ -52,6 +54,7 @@ class McpAuthConfig {
     var expectedToken: String = ""
     var oauthEnabled: Boolean = false
     var validateOAuthToken: (suspend (token: String, canonicalResource: String) -> Boolean)? = null
+    var validatePairedToken: (suspend (token: String) -> Boolean)? = null
     var baseUrlOf: (ApplicationCall) -> String = { deriveBaseUrl(it) }
     var excludedPaths: Set<String> = emptySet()
     var excludedPathPrefixes: Set<String> = emptySet()
@@ -84,6 +87,7 @@ val McpAuthPlugin =
         val expectedToken = pluginConfig.expectedToken
         val oauthEnabled = pluginConfig.oauthEnabled
         val validateOAuthToken = pluginConfig.validateOAuthToken
+        val validatePairedToken = pluginConfig.validatePairedToken
         val baseUrlOf = pluginConfig.baseUrlOf
         val excludedPaths = pluginConfig.excludedPaths
         val excludedPathPrefixes = pluginConfig.excludedPathPrefixes
@@ -97,7 +101,7 @@ val McpAuthPlugin =
 
         application.intercept(authPhase) {
             // Open server: neither method enabled.
-            if (!bearerTokenEnabled && !oauthEnabled) {
+            if (!bearerTokenEnabled && !oauthEnabled && validatePairedToken == null) {
                 return@intercept
             }
 
@@ -134,6 +138,10 @@ val McpAuthPlugin =
             if (oauthEnabled && validateOAuthToken != null &&
                 validateOAuthToken(providedToken, canonicalResource(baseUrlOf(call)))
             ) {
+                return@intercept
+            }
+
+            if (validatePairedToken != null && validatePairedToken(providedToken)) {
                 return@intercept
             }
 

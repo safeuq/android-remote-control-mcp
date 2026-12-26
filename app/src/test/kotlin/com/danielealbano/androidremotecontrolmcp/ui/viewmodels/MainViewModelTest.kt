@@ -1873,4 +1873,17 @@ class MainViewModelTest {
             assertEquals(true, values.last())
             job.cancel()
         }
+
+    @Test
+    fun `the device name is cut to what can be announced and saved without the spaces around it`() =
+        runTest {
+            viewModel.updateDeviceName("Kitchen ")
+            advanceUntilIdle()
+            assertEquals("Kitchen ", viewModel.deviceNameInput.value)
+            coVerify { settingsRepository.updateDeviceName("Kitchen") }
+
+            viewModel.updateDeviceName("a".repeat(64))
+            advanceUntilIdle()
+            coVerify { settingsRepository.updateDeviceName("a".repeat(63)) }
+        }
 }

@@ -35,4 +35,6 @@ internal fun relaxedMcpServerService(): McpServerService =
         shellLifecycle = mockk(relaxed = true)
         idempotencyStore = mockk(relaxed = true)
         inactivityTimer = mockk(relaxed = true)
+        pairedComputers = mockk(relaxed = true)
+        deviceAnnouncer = mockk(relaxed = true)
     }

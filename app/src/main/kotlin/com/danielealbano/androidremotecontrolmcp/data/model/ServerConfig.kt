@@ -44,6 +44,7 @@ package com.danielealbano.androidremotecontrolmcp.data.model
  *   (loopback, unspecified, private LAN, link-local, CGNAT and IPv6 unique-local, including their
  *   IPv4-mapped / IPv4-compatible IPv6 forms). Off by default.
  * @property downloadTimeoutSeconds Download timeout in seconds.
+ * @property deviceName The name Auto-discovery announces the device with; empty means the device's model
  * @property deviceSlug Optional device identifier slug for tool name prefix
  *   (letters, digits, underscores; max 20 chars).
  * @property oauthEnabled Whether the self-contained OAuth 2.1 authorization server is enabled
@@ -87,6 +88,7 @@ data class ServerConfig(
     val blockLocalNetworkDownloads: Boolean = false,
     val downloadTimeoutSeconds: Int = DEFAULT_DOWNLOAD_TIMEOUT_SECONDS,
     val deviceSlug: String = "",
+    val deviceName: String = "",
     val oauthEnabled: Boolean = true,
     val bearerTokenEnabled: Boolean = true,
     val publicUrlOverride: String = "",
@@ -99,7 +101,18 @@ data class ServerConfig(
     val bindHost: String
         get() = if (bindingAddress == BindingAddress.SPECIFIC) specificBindAddress.trim() else bindingAddress.address
 
+    /**
+     * Whether a listener serves everyone who can reach it: no authentication is on, and with Auto-discovery, which
+     * serves only approved computers, a tunnel is.
+     */
+    val openToAnyone: Boolean
+        get() =
+            !oauthEnabled && !bearerTokenEnabled && (bindingAddress != BindingAddress.AUTO_DISCOVERY || tunnelEnabled)
+
     companion object {
+        /** The longest name a device can be announced with, in UTF-8 bytes. */
+        const val MAX_DEVICE_NAME_BYTES = 63
+
         /** Default server port. */
         const val DEFAULT_PORT = 8080
 

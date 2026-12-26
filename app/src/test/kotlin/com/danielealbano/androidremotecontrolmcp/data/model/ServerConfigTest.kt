@@ -244,4 +244,15 @@ class ServerConfigTest {
             assertEquals(CertificateSource.AUTO_GENERATED, CertificateSource.fromName("INVALID"))
         }
     }
+
+    @Test
+    fun `without authentication everyone gets in, except with Auto-discovery and no tunnel`() {
+        val open = ServerConfig(oauthEnabled = false, bearerTokenEnabled = false)
+        val discovery = open.copy(bindingAddress = BindingAddress.AUTO_DISCOVERY)
+
+        assertTrue(open.openToAnyone)
+        assertFalse(discovery.openToAnyone)
+        assertTrue(discovery.copy(tunnelEnabled = true).openToAnyone)
+        assertFalse(open.copy(oauthEnabled = true).openToAnyone)
+    }
 }

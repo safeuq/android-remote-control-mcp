@@ -30,7 +30,7 @@ suspend fun ApplicationCall.respondConsentPage(
             approvalId = approval.id,
             matchCode = approval.matchCode,
             clientName = displayName,
-            host = approval.redirectHost,
+            host = approval.redirectHost.orEmpty(),
             expiresInSeconds = (approval.expiresAtMs - nowMs) / MILLIS_PER_SECOND,
             iconUrl = iconUrl,
             loopbackWarning = approval.loopbackRedirect,

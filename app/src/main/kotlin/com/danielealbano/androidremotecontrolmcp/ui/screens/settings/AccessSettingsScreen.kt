@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielealbano.androidremotecontrolmcp.R
+import com.danielealbano.androidremotecontrolmcp.data.model.BindingAddress
 import com.danielealbano.androidremotecontrolmcp.ui.components.TopBarBackButton
 import com.danielealbano.androidremotecontrolmcp.ui.components.TopBarTitle
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.AccessViewModel
@@ -60,6 +61,7 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.AccessViewModel
 fun AccessSettingsScreen(
     onBack: () -> Unit,
     onNavigateClients: () -> Unit,
+    onNavigateComputers: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AccessViewModel = hiltViewModel(),
 ) {
@@ -102,7 +104,7 @@ fun AccessSettingsScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
         ) {
-            if (!serverConfig.oauthEnabled && !serverConfig.bearerTokenEnabled) {
+            if (serverConfig.openToAnyone) {
                 WarningCard(
                     title = stringResource(R.string.access_no_auth_warning_title),
                     body = stringResource(R.string.access_no_auth_warning_body),
@@ -115,6 +117,21 @@ fun AccessSettingsScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
+            }
+
+            if (serverConfig.bindingAddress == BindingAddress.AUTO_DISCOVERY) {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.approved_computers_title)) },
+                    trailingContent = {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    },
+                    modifier =
+                        Modifier.clickable(
+                            onClickLabel = stringResource(R.string.a11y_action_open),
+                            onClick = onNavigateComputers,
+                        ),
+                )
+                Spacer(modifier = Modifier.height(16.dp))
             }
 
             // OAuth toggle

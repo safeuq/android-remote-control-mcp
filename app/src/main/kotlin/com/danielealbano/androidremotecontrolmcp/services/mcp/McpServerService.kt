@@ -18,6 +18,7 @@ import com.danielealbano.androidremotecontrolmcp.data.model.ServerStatus
 import com.danielealbano.androidremotecontrolmcp.data.model.TunnelStatus
 import com.danielealbano.androidremotecontrolmcp.data.model.toSettingErrorText
 import com.danielealbano.androidremotecontrolmcp.data.repository.OAuthClientRepository
+import com.danielealbano.androidremotecontrolmcp.data.repository.PairedComputers
 import com.danielealbano.androidremotecontrolmcp.data.repository.ServerLogRepository
 import com.danielealbano.androidremotecontrolmcp.data.repository.SettingsRepository
 import com.danielealbano.androidremotecontrolmcp.geo.GeoIpResolver
@@ -32,6 +33,9 @@ import com.danielealbano.androidremotecontrolmcp.mcp.oauth.JwtTokenService
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthApprovalCoordinator
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthHttpFetcher
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthServerDeps
+import com.danielealbano.androidremotecontrolmcp.mcp.pairing.DiscoveryAccess
+import com.danielealbano.androidremotecontrolmcp.mcp.pairing.Pairing
+import com.danielealbano.androidremotecontrolmcp.mcp.serverCertificateHash
 import com.danielealbano.androidremotecontrolmcp.mcp.tools.McpToolUtils
 import com.danielealbano.androidremotecontrolmcp.privacy.PrivacyModeManager
 import com.danielealbano.androidremotecontrolmcp.privacy.PrivacyModeStatus
@@ -52,6 +56,7 @@ import com.danielealbano.androidremotecontrolmcp.utils.NetworkUtils
 import com.danielealbano.androidremotecontrolmcp.utils.PermissionUtils
 import com.danielealbano.androidremotecontrolmcp.utils.SmsPermissions
 import com.danielealbano.androidremotecontrolmcp.utils.UiText
+import com.danielealbano.androidremotecontrolmcp.utils.announcedName
 import com.danielealbano.androidremotecontrolmcp.utils.autoStopText
 import com.danielealbano.androidremotecontrolmcp.utils.uiText
 import dagger.hilt.android.AndroidEntryPoint
@@ -133,6 +138,10 @@ class McpServerService : Service() {
     @Inject lateinit var inactivityTimer: InactivityTimer
 
     @Inject lateinit var deviceNetworks: DeviceNetworks
+
+    @Inject lateinit var pairedComputers: PairedComputers
+
+    @Inject lateinit var deviceAnnouncer: DeviceAnnouncer
 
     /** Config of the currently running server; used to build capability-link base URLs. */
     @Volatile
@@ -238,7 +247,7 @@ class McpServerService : Service() {
             listenerRules.check(config).startProblem?.let { throw InvalidSettingException(it) }
             shellLifecycle.onServerStart()
             idempotencyStore.onServerStart()
-            val toolNamePrefix = McpToolUtils.buildToolNamePrefix(config.deviceSlug)
+            val toolNamePrefix = toolNamePrefixOf(config)
             Log.i(
                 TAG,
                 "Starting MCP server with config: port=${config.port}, " +
@@ -258,6 +267,8 @@ class McpServerService : Service() {
                 } else {
                     null
                 }
+
+            val discovery = discoveryAccess(config, keyStore, approvalCoordinator, pairedComputers, deviceNetworks)
 
             // Create SDK Server instance and register all tools
             val sdkServer =
@@ -332,11 +343,13 @@ class McpServerService : Service() {
                     serverActivity = inactivityTimer,
                     localhostTunnelPort = listenerRules.tunnelListenerPort(config),
                     acceptsConnectionTo = deviceNetworks::accepts,
+                    discovery = discovery,
                 )
             // Before the listeners, so the first tool call already counts
             val autoStopMinutes = config.autoStopAfterInactivityMinutes
             inactivityTimer.start(autoStopMinutes) { mainExecutor.execute { stopAfterInactivity(autoStopMinutes) } }
             mcpServer?.start()
+            discovery?.let { deviceAnnouncer.start(it.deviceName, it.deviceId, config.port) }
 
             // Warm the geolocation DB off the request path so the first /authorize doesn't pay the
             // one-time gzip-inflate + mmap cost. Best-effort; a failure just leaves it lazy.
@@ -417,6 +430,7 @@ class McpServerService : Service() {
             currentCoroutineContext().ensureActive()
             Log.e(TAG, "Failed to start MCP server", e)
             inactivityTimer.stop()
+            deviceAnnouncer.stop()
             // No server runs, so the indicator's window must not stay attached. Before the start slot is freed: a
             // new start replaces the registration's indicator, and a later release would turn its window off
             toolRegistration.releaseToolCallIndicator()
@@ -471,6 +485,7 @@ class McpServerService : Service() {
         OAuthApprovalNotifier.cancel(this)
         addressObserverJob?.cancel()
         addressObserverJob = null
+        deviceAnnouncer.stop()
         shellLifecycle.onServerStopping()
         idempotencyStore.onServerStopping()
 
@@ -571,6 +586,35 @@ class McpServerService : Service() {
             private set
     }
 }
+
+/** The start of every tool's name: none with Auto-discovery, where the computer names the device itself. */
+internal fun toolNamePrefixOf(config: ServerConfig): String =
+    if (config.bindingAddress == BindingAddress.AUTO_DISCOVERY) {
+        ""
+    } else {
+        McpToolUtils.buildToolNamePrefix(config.deviceSlug)
+    }
+
+/** What the main listener needs to serve approved computers. The device's permanent ID comes from its certificate. */
+private fun discoveryAccess(
+    config: ServerConfig,
+    keyStore: KeyStore?,
+    approvals: OAuthApprovalCoordinator,
+    computers: PairedComputers,
+    networks: DeviceNetworks,
+): DiscoveryAccess? {
+    if (config.bindingAddress != BindingAddress.AUTO_DISCOVERY) return null
+    val certificateHash = requireNotNull(keyStore) { "Auto-discovery needs a certificate" }.serverCertificateHash()
+    return DiscoveryAccess(
+        deviceId = certificateHash.toHexString().take(DEVICE_ID_LENGTH),
+        deviceName = config.announcedName(),
+        pairing = Pairing(certificateHash, approvals, computers),
+        computers = computers,
+        addresses = networks::reachableAddresses,
+    )
+}
+
+private const val DEVICE_ID_LENGTH = 32
 
 /** Builds the HTTPS [HttpsMaterial] when both the keystore and its password are present, else null. */
 private fun buildHttpsMaterial(
