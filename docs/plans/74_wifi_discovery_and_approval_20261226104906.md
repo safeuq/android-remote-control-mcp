@@ -15,6 +15,7 @@
 - The app's internet tunnels keep working.
 - **Announcement** (Auto-discovery only): the phone announces its device name, a permanent ID and its port, only while the server runs.
 - **Device name:** you can rename the device in Settings → General. It starts as the phone's model. The new name shows up in scans, and approvals stay valid because they are tied to the permanent ID, not the name.
+- **Device Slug** is hidden with Auto-discovery, because the plugin drops it from the tool names. It stays for the other three options, where it still sets them, e.g. `android_redmi_tap`.
 - **HTTPS** is always on with Auto-discovery, with the app's own certificate. The other options keep today's HTTPS switch.
 - **Approval:** the phone shows the computer's name and a 6-digit code, with Allow and Deny. The code comes from the certificate and random numbers from both sides, so a fake phone can't prepare a match. It reuses the app's existing approval screen, opened from a notification or from the pending requests card on the Server screen.
 - Each approved computer gets its own token. They are listed under Settings → Access, where you can remove them. Today's shared token and OAuth stay for the other options.
