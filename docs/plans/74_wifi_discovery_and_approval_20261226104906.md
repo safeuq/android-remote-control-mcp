@@ -40,6 +40,6 @@
 - [x] App: dropdown, refuse mobile data (with tests for each kind of network), notification with Stop
 - [x] App: announcement, device name, HTTPS, approval
 - [x] Plugin script with `list_devices` and `pair_device`, with tests for a fake phone, a changed address and several phones
-- [ ] Full checks and docs, then push both branches and open the plugin's pull request
+- [x] Full checks and docs, then push both branches and open the plugin's pull request
 - [x] Install on the Redmi. Test approval, Stop, a rename, a changed address and the Automate action
 - [ ] After you merge: update the plugin, switch the Redmi to Auto-discovery for good, then remove the old `android-redmi` entry and the old token
