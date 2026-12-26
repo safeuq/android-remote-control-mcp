@@ -173,7 +173,7 @@ Authentication is controlled by `--ez bearer_token_enabled <bool>` and `--ez oau
 
 | Extra | Type | Description |
 |---|---|---|
-| `bearer_token` | string | The value of the static token |
+| `bearer_token` | string | The value of the static token. A new install starts with Auto-discovery, which does not accept it: set `binding_address` too, for example to `127.0.0.1` for `adb forward` |
 | `bearer_token_enabled` | boolean | Accepts the static token, independently of its value, while the OAuth tokens are accepted as long as `oauth_enabled` is true |
 | `oauth_enabled` | boolean | Turns the OAuth 2.1 server on or off |
 | `public_url_override` | string | A fixed public host for the OAuth metadata and the links, where empty means detected from each request |

@@ -348,8 +348,10 @@ class McpServerService : Service() {
             // Before the listeners, so the first tool call already counts
             val autoStopMinutes = config.autoStopAfterInactivityMinutes
             inactivityTimer.start(autoStopMinutes) { mainExecutor.execute { stopAfterInactivity(autoStopMinutes) } }
-            mcpServer?.start()
+            discovery?.pairing?.denyLeftover()
+            // Before the server: when Android refuses it, no server stays open behind the Error
             discovery?.let { deviceAnnouncer.start(it.deviceName, it.deviceId, config.port) }
+            mcpServer?.start()
 
             // Warm the geolocation DB off the request path so the first /authorize doesn't pay the
             // one-time gzip-inflate + mmap cost. Best-effort; a failure just leaves it lazy.

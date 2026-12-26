@@ -17,7 +17,8 @@ import java.security.SecureRandom
  * The code comes from this device's certificate and a random number of each side. The computer first sends only the
  * hash of its number ([start]) and shows it after it has this device's ([confirm]), so nothing between the two can
  * choose a number that makes both screens show the same code: a guess is right once in a million. A guess can still be
- * repeated, so only [MAX_OPEN] requests fit in the time one is open.
+ * repeated, so only [MAX_OPEN] requests fit in the time one is open, and [MAX_OPEN_PER_ADDRESS] of one address, so that
+ * a single device on the network cannot keep the others from asking.
  *
  * @param certificateHash SHA-256 of the certificate this device serves.
  */
@@ -31,6 +32,7 @@ class Pairing(
     private class Request(
         val computerId: String,
         val computerName: String,
+        val clientIp: String?,
         val commitment: ByteArray,
         val deviceNonce: ByteArray,
         var expiresAtMs: Long,
@@ -54,12 +56,13 @@ class Pairing(
 
     /**
      * Opens a request of a computer, which sent [commitment], the hash of its random number. Null when too many are
-     * open. Throws [IllegalArgumentException] for values that are not as they should be.
+     * open, in all or of [clientIp]. Throws [IllegalArgumentException] for values that are not as they should be.
      */
     suspend fun start(
         computerId: String,
         computerName: String,
         commitment: String,
+        clientIp: String?,
     ): Started? {
         require(COMPUTER_ID.matches(computerId)) { "computerId must be 16 to 64 hexadecimal digits" }
         val shownName = loggable(computerName).trim()
@@ -68,11 +71,19 @@ class Pairing(
         return mutex.withLock {
             val now = nowMs()
             requests.values.removeIf { now >= it.expiresAtMs }
-            if (requests.size >= MAX_OPEN) return null
+            val openOfAddress = requests.values.count { it.clientIp == clientIp }
+            if (requests.size >= MAX_OPEN || openOfAddress >= MAX_OPEN_PER_ADDRESS) return null
             val deviceNonce = randomBytes()
             val pairingId = randomBytes().toHexString()
             requests[pairingId] =
-                Request(computerId, shownName, commitmentBytes, deviceNonce, now + OAuthPolicy.APPROVAL_WINDOW_MS)
+                Request(
+                    computerId = computerId,
+                    computerName = shownName,
+                    clientIp = clientIp,
+                    commitment = commitmentBytes,
+                    deviceNonce = deviceNonce,
+                    expiresAtMs = now + OAuthPolicy.APPROVAL_WINDOW_MS,
+                )
             Started(pairingId, deviceNonce.toHexString())
         }
     }
@@ -84,7 +95,6 @@ class Pairing(
     suspend fun confirm(
         pairingId: String,
         computerNonce: String,
-        clientIp: String?,
     ): Boolean {
         val nonce = nonceFromHex(computerNonce)
         return mutex.withLock {
@@ -96,7 +106,7 @@ class Pairing(
                         clientName = request.computerName,
                         redirectHost = null,
                         iconUrl = null,
-                        clientIp = clientIp,
+                        clientIp = request.clientIp,
                         clientGeo = null,
                         matchCode = codeOf(certificateHash, nonce, request.deviceNonce),
                     ),
@@ -121,11 +131,18 @@ class Pairing(
             Status(state, request.token)
         }
 
+    /** Takes back what computers asked an earlier run of the server: nothing would come of approving it now. */
+    suspend fun denyLeftover() {
+        val fromComputers = approvals.observePending().value.filter { it.redirectHost == null } // a browser has one
+        fromComputers.forEach { approvals.deny(it.id) }
+    }
+
     private fun randomBytes(): ByteArray = ByteArray(NONCE_BYTES).also(secureRandom::nextBytes)
 
     companion object {
         /** How many requests can be open at a time: each is one guess at a code. */
         internal const val MAX_OPEN = 10
+        internal const val MAX_OPEN_PER_ADDRESS = 3
         private const val NONCE_BYTES = 32
         private const val CODE_BYTES = 8
         private const val CODE_MODULO = 1_000_000L

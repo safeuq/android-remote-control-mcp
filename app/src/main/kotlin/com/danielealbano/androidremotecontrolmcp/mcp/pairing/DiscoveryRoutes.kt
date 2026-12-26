@@ -26,8 +26,10 @@ internal val PAIRING_PATHS = setOf("/pair/start", "/pair/confirm", "/pair/status
 /** The routes a computer gets approved through, and `/device`: who this is and every address it has right now. */
 internal fun Route.installDiscoveryRoutes(access: DiscoveryAccess) {
     post("/pair/start") {
+        val clientIp = call.clientIp()
         call.answerPairing { body ->
-            val started = access.pairing.start(body.text("computerId"), body.text("name"), body.text("commitment"))
+            val started =
+                access.pairing.start(body.text("computerId"), body.text("name"), body.text("commitment"), clientIp)
             if (started == null) {
                 HttpStatusCode.TooManyRequests to error("Too many requests for approval, try again in a few minutes")
             } else {
@@ -42,9 +44,8 @@ internal fun Route.installDiscoveryRoutes(access: DiscoveryAccess) {
         }
     }
     post("/pair/confirm") {
-        val clientIp = call.clientIp()
         call.answerPairing { body ->
-            if (access.pairing.confirm(body.text("pairingId"), body.text("computerNonce"), clientIp)) {
+            if (access.pairing.confirm(body.text("pairingId"), body.text("computerNonce"))) {
                 HttpStatusCode.OK to state(ApprovalState.PENDING)
             } else {
                 HttpStatusCode.Conflict to error("This request for approval is not open")

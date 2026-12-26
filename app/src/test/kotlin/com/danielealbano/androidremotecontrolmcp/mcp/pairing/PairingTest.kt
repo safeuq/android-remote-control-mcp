@@ -1,6 +1,7 @@
 package com.danielealbano.androidremotecontrolmcp.mcp.pairing
 
 import com.danielealbano.androidremotecontrolmcp.data.repository.PairedComputers
+import com.danielealbano.androidremotecontrolmcp.mcp.oauth.ApprovalRequest
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.ApprovalState
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthApprovalCoordinatorImpl
 import com.danielealbano.androidremotecontrolmcp.mcp.oauth.OAuthPolicy
@@ -26,11 +27,11 @@ class PairingTest {
     private var now = 0L
     private val pairing = Pairing(CERTIFICATE_HASH, approvals, computers) { now }
 
-    private suspend fun start(name: String = "Laptop") = requireNotNull(pairing.start(COMPUTER_ID, name, COMMITMENT))
+    private suspend fun start() = requireNotNull(pairing.start(COMPUTER_ID, "Laptop", COMMITMENT, ADDRESS))
 
     private suspend fun ask(): String {
         val started = start()
-        assertTrue(pairing.confirm(started.pairingId, NONCE.toHexString(), "192.168.0.5"))
+        assertTrue(pairing.confirm(started.pairingId, NONCE.toHexString()))
         return started.pairingId
     }
 
@@ -46,7 +47,7 @@ class PairingTest {
     fun `the user sees the code that comes from the certificate and both numbers`() =
         runTest {
             val started = start()
-            pairing.confirm(started.pairingId, NONCE.toHexString(), "192.168.0.5")
+            pairing.confirm(started.pairingId, NONCE.toHexString())
 
             val approval = approvals.observePending().value.single()
             assertEquals(
@@ -54,7 +55,7 @@ class PairingTest {
                 approval.matchCode,
             )
             assertEquals("Laptop", approval.clientName)
-            assertEquals("192.168.0.5", approval.clientIp)
+            assertEquals(ADDRESS, approval.clientIp)
             assertNull(approval.redirectHost)
         }
 
@@ -99,23 +100,51 @@ class PairingTest {
     fun `the user is not asked for a number other than the committed one, nor twice`() =
         runTest {
             val started = start()
-            assertFalse(pairing.confirm(started.pairingId, OTHER_NONCE.toHexString(), null))
-            assertFalse(pairing.confirm("unknown", NONCE.toHexString(), null))
+            assertFalse(pairing.confirm(started.pairingId, OTHER_NONCE.toHexString()))
+            assertFalse(pairing.confirm("unknown", NONCE.toHexString()))
             assertTrue(approvals.observePending().value.isEmpty())
 
-            assertTrue(pairing.confirm(started.pairingId, NONCE.toHexString(), null))
-            assertFalse(pairing.confirm(started.pairingId, NONCE.toHexString(), null))
+            assertTrue(pairing.confirm(started.pairingId, NONCE.toHexString()))
+            assertFalse(pairing.confirm(started.pairingId, NONCE.toHexString()))
             assertEquals(1, approvals.observePending().value.size)
         }
 
     @Test
     fun `only so many requests are open at a time, so the code cannot be guessed by trying`() =
         runTest {
-            repeat(Pairing.MAX_OPEN) { start() }
-            assertNull(pairing.start(COMPUTER_ID, "Laptop", COMMITMENT))
+            suspend fun startFrom(address: String) = pairing.start(COMPUTER_ID, "Laptop", COMMITMENT, address)
+            repeat(Pairing.MAX_OPEN) { assertNotNull(startFrom("192.168.0.$it")) }
+            assertNull(startFrom(ADDRESS + "0"))
 
             now = OAuthPolicy.APPROVAL_WINDOW_MS
-            assertNotNull(pairing.start(COMPUTER_ID, "Laptop", COMMITMENT))
+            assertNotNull(startFrom(ADDRESS + "0"))
+        }
+
+    @Test
+    fun `one address cannot keep the others from asking`() =
+        runTest {
+            repeat(Pairing.MAX_OPEN_PER_ADDRESS) { start() }
+
+            assertNull(pairing.start(COMPUTER_ID, "Laptop", COMMITMENT, ADDRESS))
+            assertNotNull(pairing.start(COMPUTER_ID, "Laptop", COMMITMENT, "192.168.0.6"))
+        }
+
+    @Test
+    fun `what computers asked an earlier run is taken back, a browser's request stays`() =
+        runTest {
+            ask()
+            approvals.createPending(ApprovalRequest("Browser", "example.com", null, null, null), now)
+
+            pairing.denyLeftover()
+
+            assertEquals(
+                "Browser",
+                approvals
+                    .observePending()
+                    .value
+                    .single()
+                    .clientName,
+            )
         }
 
     @Test
@@ -130,13 +159,14 @@ class PairingTest {
     @Test
     fun `values that are not as they should be are refused`() =
         runTest {
-            assertThrows<IllegalArgumentException> { pairing.start("../x", "Laptop", COMMITMENT) }
-            assertThrows<IllegalArgumentException> { pairing.start(COMPUTER_ID, "\n", COMMITMENT) }
-            assertThrows<IllegalArgumentException> { pairing.start(COMPUTER_ID, "Laptop", "ab") }
-            assertThrows<IllegalArgumentException> { pairing.confirm("x", "z".repeat(64), null) }
+            assertThrows<IllegalArgumentException> { pairing.start("../x", "Laptop", COMMITMENT, ADDRESS) }
+            assertThrows<IllegalArgumentException> { pairing.start(COMPUTER_ID, "\n", COMMITMENT, ADDRESS) }
+            assertThrows<IllegalArgumentException> { pairing.start(COMPUTER_ID, "Laptop", "ab", ADDRESS) }
+            assertThrows<IllegalArgumentException> { pairing.confirm("x", "z".repeat(64)) }
         }
 
     private companion object {
+        const val ADDRESS = "192.168.0.5"
         const val COMPUTER_ID = "0123456789abcdef"
         val CERTIFICATE_HASH = ByteArray(32) { 9 }
         val NONCE = ByteArray(32) { 7 }
