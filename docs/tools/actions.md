@@ -23,11 +23,45 @@ A step never keeps a `node_id` or a position, since both change with the screen:
 
 Coordinate gestures, intents, links, opening or closing apps, the home and recents buttons, clipboard writes, opening a notification, shell commands, SMS and calls are refused while recording, and reading tools work as usual without becoming steps. There is one recording at a time and it takes in the calls of every connected client, while a wrong turn that succeeded is a step too, so drop it with `android_learn_cancel` and start again.
 
+### Steps that are not always needed
+
+An app may show something only at times, such as a warning that asks to accept before it goes on. Learn the action while the app shows it, and name that step in `optional_steps` of `android_learn_save`, by its number, with the option that allows it:
+
+```json
+{
+  "verify_by": "text",
+  "verify_value": "is running",
+  "optional_steps": { "4": "accept" }
+}
+```
+
+`android_list_actions` then gives `accept` in the `options` of the action, and a run does one of three things at that step:
+
+| What the app shows | `accept` | What happens |
+|---|---|---|
+| The warning | `"true"` | The step is done |
+| The warning | Left out or `"false"` | The run stops with an error and the warning stays untouched |
+| The screen of the next step | Any | The step is skipped |
+
+The run tells the two screens apart by their nodes, and skips the step only after the node of the next one has been there for about a second without the warning, so a warning that comes up later than that is missed and the following step fails or acts without it. Therefore an optional step and the step after it must each act on a node, and when the optional step is the last one the `verify` node takes the place of the next. Choose an option for a warning only after reading what the warning says.
+
 ## Running an action
 
 `android_run_action` restarts the app at its first screen, so unsaved edits in it are lost, then for each step it waits until the screen is still and exactly one node matches, for up to 10 seconds, and calls the tool that was recorded. It stops at the first step that fails, telling its number and leaving the app on that screen, and it never repeats a step that ran. When all the steps ran but the result is not on screen, read the screen before running it again, because the task may have been done.
 
-To repair an action after the app changed, call `android_learn_start` with the same `name`, values for all its `parameters` and `from_step`, the number of the step that failed, then do the rest of the task from the screen shown and save it again.
+### When several nodes match
+
+Two rows of a list may have the same name. The first step whose node is named by a parameter then stops before it touches anything, with an error that lists the matches from the top of the screen down, each row once, with its texts:
+
+```text
+2 match, and nothing was touched. [...]
+0: Charge alarm, 2 running fibers
+1: Charge alarm
+```
+
+Run the action again with `index` set to the one you mean, `1` for the second. Only what is on screen is counted, since a run does not scroll, so a match further down the list is not in the error and has no index, and with a single match on screen the run just uses it. A step that scrolls to a node or is optional takes no `index`. The order can change, for example after a row is deleted, so run without `index` again before the next one.
+
+To repair an action after the app changed, call `android_learn_start` with the same `name`, values for all its `parameters` and `from_step`, the number of the step that failed, then do the rest of the task from the screen shown and save it again. With `from_step` 1 the whole action is recorded again, and the old version stays until it is saved. Steps that are kept also keep their option, while the ones recorded again lose it, and `android_learn_start` names them so that you can give them in `optional_steps` again.
 
 A step works only while its tool is turned on in Settings, MCP Tools, and an action never does what the tools it is made of could not do.
 
@@ -36,10 +70,10 @@ A step works only while its tool is turned on in Settings, MCP Tools, and an act
 | Tool | Parameters | Result |
 |---|---|---|
 | `android_learn_start` | `name`, of lowercase letters, digits and underscores, `description` and `package_id` for a new action, `parameters`, optional, an object of example values, `from_step`, optional, to repair a saved action | A confirmation |
-| `android_learn_save` | `verify_by`, one of `text`, `content_desc`, `resource_id` and `class_name`, `verify_value`, matched when contained, ignoring case | The recorded steps, by tool and selector criteria |
+| `android_learn_save` | `verify_by`, one of `text`, `content_desc`, `resource_id` and `class_name`, `verify_value`, matched when contained, ignoring case, `optional_steps`, optional, an object with the option of each step that is not always needed | The recorded steps, by tool and selector criteria |
 | `android_learn_cancel` | | A confirmation |
-| `android_list_actions` | `package_id`, optional | A JSON array of actions with `name`, `description`, `package_id` and `parameters` |
-| `android_run_action` | `name`, `arguments`, an object with a value for each parameter | A confirmation, or the step that failed and why |
+| `android_list_actions` | `package_id`, optional | A JSON array of actions with `name`, `description`, `package_id`, `parameters` and, when it has some, `options` |
+| `android_run_action` | `name`, `arguments`, an object with a value for each parameter and `"true"` or `"false"` for the options, `index`, optional, which one of several matches to act on, counted from 0 | A confirmation, or the step that failed and why |
 | `android_delete_action` | `name` | A confirmation |
 
 ## What is stored
