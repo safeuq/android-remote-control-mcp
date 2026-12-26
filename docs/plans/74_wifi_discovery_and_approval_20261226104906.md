@@ -6,9 +6,10 @@
 - Does the Redmi answer a Wi-Fi scan with its screen off for 30 minutes?
 
 **Phone app** (your fork, new branch on top of `feat/learned-actions`)
-- **Wi-Fi only:** the server uses the phone's current Wi-Fi address. It restarts when the address changes and waits when there is no Wi-Fi.
-- **Settings:** Localhost, Network and Specific IP are removed. "Binding address" only shows `Wi-Fi only (192.168.0.102)`. The adb setting for it goes too.
-- This also ends access over a VPN such as Tailscale. The internet tunnels keep working. Automated tests keep a test-only override.
+- **Networks:** connections that arrive over mobile data are always refused, before anything is read. Everything else is allowed: Wi-Fi, hotspot, tethering, VPN such as Tailscale.
+- The server listens all the time and isn't tied to one address, so a changed address or a Wi-Fi drop doesn't stop it.
+- **Settings:** Localhost, Network and Specific IP are removed. "Binding address" only shows where the phone can be reached now, e.g. `192.168.0.102`. The adb setting for it goes too.
+- The app's internet tunnels keep working.
 - **Announcement:** the phone announces its device name, a permanent ID and its port, only while the server runs.
 - **Device name:** you can rename the device in Settings → General. It starts as the phone's model. The new name shows up in scans, and approvals stay valid because they are tied to the permanent ID, not the name.
 - **HTTPS always on**, with the app's own certificate.
@@ -21,12 +22,12 @@
 - A Python script without extra packages scans, connects and passes the tools through. It replaces the address and token settings.
 - One phone: connects by itself. Several: Claude lists them, you choose, and it remembers.
 - It checks the phone's certificate before sending the token. If that changed, it sends nothing and asks for approval again.
-- If the phone doesn't answer the scan, it tries the last address that worked.
+- If the phone doesn't answer the scan, it tries the last address that worked, then the phone's VPN address. The phone tells the plugin that address while connected, so Tailscale works away from home without typing anything.
 - Tool names no longer contain the device name: `run_action`, not `android_redmi_run_action`.
 
 **Checklist**
 - [ ] Screen-off scan test
-- [ ] App: Wi-Fi only, settings, notification with Stop
+- [ ] App: refuse mobile data (with tests for each kind of network), settings, notification with Stop
 - [ ] App: announcement, device name, HTTPS, approval
 - [ ] Plugin script, with tests for a fake phone, a changed address and several phones
 - [ ] Full checks and docs, then push both branches and open the plugin's pull request
