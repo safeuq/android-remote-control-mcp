@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP-сервер работает</string>
     <string name="notification_auto_stop_title">MCP-сервер остановлен</string>
     <string name="notification_auto_stop_body">Он не использовался в течение заданного вами времени (%1$s). Нажмите, чтобы открыть приложение.</string>
+    <string name="notification_all_files_access_title">Нужен доступ ко всем файлам</string>
+    <string name="notification_all_files_access_body">ИИ-агент хочет открыть файл в другом приложении. Нажмите, чтобы предоставить доступ.</string>
     <string name="notification_event_channel_title">Канал событий работает</string>
     <string name="tab_server">Сервер</string>
     <string name="tab_settings">Настройки</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Сохранить фото</string>
     <string name="mcp_tool_send_intent">Отправить интент</string>
     <string name="mcp_tool_open_uri">Открыть URI</string>
+    <string name="mcp_tool_open_file">Открыть файл в приложении</string>
     <string name="mcp_tool_notification_list">Список уведомлений</string>
     <string name="mcp_tool_notification_open">Открыть уведомление</string>
     <string name="mcp_tool_notification_dismiss">Скрыть уведомление</string>
@@ -296,6 +299,7 @@
     <string name="tool_call_action_save_camera_video">Запись видео</string>
     <string name="tool_call_action_send_intent">Отправка интента Android</string>
     <string name="tool_call_action_open_uri">Открытие ссылки</string>
+    <string name="tool_call_action_open_file">Открытие файла в приложении</string>
     <string name="tool_call_action_notification_list">Список уведомлений</string>
     <string name="tool_call_action_notification_open">Открытие уведомления</string>
     <string name="tool_call_action_notification_dismiss">Скрытие уведомления</string>

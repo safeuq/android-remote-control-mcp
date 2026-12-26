@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP 伺服器執行中</string>
     <string name="notification_auto_stop_title">MCP 伺服器已停止</string>
     <string name="notification_auto_stop_body">伺服器在你設定的時間（%1$s）內未被使用。輕觸即可開啟應用程式。</string>
+    <string name="notification_all_files_access_title">需要「所有檔案存取權」</string>
+    <string name="notification_all_files_access_body">AI 代理想在其他應用程式中開啟檔案。輕觸即可授予存取權。</string>
     <string name="notification_event_channel_title">事件通道執行中</string>
     <string name="tab_server">伺服器</string>
     <string name="tab_settings">設定</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">儲存相機相片</string>
     <string name="mcp_tool_send_intent">傳送 Intent</string>
     <string name="mcp_tool_open_uri">開啟 URI</string>
+    <string name="mcp_tool_open_file">在應用程式中開啟檔案</string>
     <string name="mcp_tool_notification_list">列出通知</string>
     <string name="mcp_tool_notification_open">開啟單則通知</string>
     <string name="mcp_tool_notification_dismiss">關閉通知</string>
@@ -290,6 +293,7 @@
     <string name="tool_call_action_save_camera_video">正在錄影</string>
     <string name="tool_call_action_send_intent">正在傳送 Android intent</string>
     <string name="tool_call_action_open_uri">正在開啟連結</string>
+    <string name="tool_call_action_open_file">正在應用程式中開啟檔案</string>
     <string name="tool_call_action_notification_list">正在列出通知</string>
     <string name="tool_call_action_notification_open">正在開啟一則通知</string>
     <string name="tool_call_action_notification_dismiss">正在關閉通知</string>

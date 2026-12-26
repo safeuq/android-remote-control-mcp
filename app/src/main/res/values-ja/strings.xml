@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP サーバー実行中</string>
     <string name="notification_auto_stop_title">MCP サーバー停止</string>
     <string name="notification_auto_stop_body">設定した時間（%1$s）の間、使用されませんでした。タップしてアプリを開いてください。</string>
+    <string name="notification_all_files_access_title">すべてのファイルへのアクセスが必要です</string>
+    <string name="notification_all_files_access_body">AI エージェントが別のアプリでファイルを開こうとしています。タップしてアクセスを許可してください。</string>
     <string name="notification_event_channel_title">イベント チャンネル実行中</string>
     <string name="tab_server">サーバー</string>
     <string name="tab_settings">設定</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">カメラの写真を保存</string>
     <string name="mcp_tool_send_intent">インテントを送信</string>
     <string name="mcp_tool_open_uri">URI を開く</string>
+    <string name="mcp_tool_open_file">アプリでファイルを開く</string>
     <string name="mcp_tool_notification_list">通知を一覧表示</string>
     <string name="mcp_tool_notification_open">通知を開く</string>
     <string name="mcp_tool_notification_dismiss">通知を閉じる</string>
@@ -290,6 +293,7 @@
     <string name="tool_call_action_save_camera_video">動画を録画中</string>
     <string name="tool_call_action_send_intent">Android インテントを送信中</string>
     <string name="tool_call_action_open_uri">リンクを開いています</string>
+    <string name="tool_call_action_open_file">アプリでファイルを開いています</string>
     <string name="tool_call_action_notification_list">通知を一覧表示中</string>
     <string name="tool_call_action_notification_open">通知を開いています</string>
     <string name="tool_call_action_notification_dismiss">通知を閉じています</string>

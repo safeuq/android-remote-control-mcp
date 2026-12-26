@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP சேவையகம் இயங்குகிறது</string>
     <string name="notification_auto_stop_title">MCP சேவையகம் நிறுத்தப்பட்டது</string>
     <string name="notification_auto_stop_body">நீங்கள் அமைத்த நேரத்திற்கு (%1$s) இது பயன்படுத்தப்படவில்லை. ஆப்ஸைத் திறக்கத் தட்டவும்.</string>
+    <string name="notification_all_files_access_title">எல்லா ஃபைல்களுக்கான அணுகல் தேவை</string>
+    <string name="notification_all_files_access_body">AI ஏஜென்ட் வேறொரு ஆப்ஸில் ஒரு ஃபைலைத் திறக்க விரும்புகிறது. அணுகலை வழங்கத் தட்டவும்.</string>
     <string name="notification_event_channel_title">நிகழ்வுச் சேனல் இயங்குகிறது</string>
     <string name="tab_server">சேவையகம்</string>
     <string name="tab_settings">அமைப்புகள்</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">கேமரா படத்தைச் சேமி</string>
     <string name="mcp_tool_send_intent">இன்டென்ட் அனுப்பு</string>
     <string name="mcp_tool_open_uri">URI ஐத் திற</string>
+    <string name="mcp_tool_open_file">ஆப்ஸில் ஃபைலைத் திற</string>
     <string name="mcp_tool_notification_list">அறிவிப்புப் பட்டியல்</string>
     <string name="mcp_tool_notification_open">அறிவிப்பைத் திற</string>
     <string name="mcp_tool_notification_dismiss">அறிவிப்பை நிராகரி</string>
@@ -292,6 +295,7 @@
     <string name="tool_call_action_save_camera_video">வீடியோவைப் பதிவு செய்கிறது</string>
     <string name="tool_call_action_send_intent">Android intent அனுப்புகிறது</string>
     <string name="tool_call_action_open_uri">இணைப்பைத் திறக்கிறது</string>
+    <string name="tool_call_action_open_file">ஆப்ஸில் ஃபைலைத் திறக்கிறது</string>
     <string name="tool_call_action_notification_list">அறிவிப்புகளைப் பட்டியலிடுகிறது</string>
     <string name="tool_call_action_notification_open">அறிவிப்பைத் திறக்கிறது</string>
     <string name="tool_call_action_notification_dismiss">அறிவிப்பை நிராகரிக்கிறது</string>

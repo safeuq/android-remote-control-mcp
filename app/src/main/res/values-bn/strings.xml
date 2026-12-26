@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP সার্ভার চলছে</string>
     <string name="notification_auto_stop_title">MCP সার্ভার বন্ধ হয়েছে</string>
     <string name="notification_auto_stop_body">আপনার সেট করা সময় (%1$s) ধরে এটি ব্যবহার করা হয়নি। অ্যাপ খুলতে ট্যাপ করুন।</string>
+    <string name="notification_all_files_access_title">সব ফাইলের অ্যাক্সেস প্রয়োজন</string>
+    <string name="notification_all_files_access_body">একটি AI এজেন্ট অন্য অ্যাপে একটি ফাইল খুলতে চায়। অ্যাক্সেস দিতে ট্যাপ করুন।</string>
     <string name="notification_event_channel_title">ইভেন্ট চ্যানেল চলছে</string>
     <string name="tab_server">সার্ভার</string>
     <string name="tab_settings">সেটিংস</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">ক্যামেরার ফটো সেভ</string>
     <string name="mcp_tool_send_intent">ইনটেন্ট পাঠান</string>
     <string name="mcp_tool_open_uri">URI খুলুন</string>
+    <string name="mcp_tool_open_file">অ্যাপে ফাইল খুলুন</string>
     <string name="mcp_tool_notification_list">বিজ্ঞপ্তির তালিকা</string>
     <string name="mcp_tool_notification_open">বিজ্ঞপ্তি খোলা</string>
     <string name="mcp_tool_notification_dismiss">বিজ্ঞপ্তি খারিজ</string>
@@ -292,6 +295,7 @@
     <string name="tool_call_action_save_camera_video">ভিডিও রেকর্ড করা হচ্ছে</string>
     <string name="tool_call_action_send_intent">Android ইনটেন্ট পাঠানো হচ্ছে</string>
     <string name="tool_call_action_open_uri">লিঙ্ক খোলা হচ্ছে</string>
+    <string name="tool_call_action_open_file">অ্যাপে ফাইল খোলা হচ্ছে</string>
     <string name="tool_call_action_notification_list">বিজ্ঞপ্তি তালিকাভুক্ত করা হচ্ছে</string>
     <string name="tool_call_action_notification_open">একটি বিজ্ঞপ্তি খোলা হচ্ছে</string>
     <string name="tool_call_action_notification_dismiss">বিজ্ঞপ্তি খারিজ করা হচ্ছে</string>

@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">Servidor MCP en ejecución</string>
     <string name="notification_auto_stop_title">Servidor MCP detenido</string>
     <string name="notification_auto_stop_body">No se ha usado durante el tiempo que has definido (%1$s). Toca para abrir la app.</string>
+    <string name="notification_all_files_access_title">Se necesita acceso a todos los archivos</string>
+    <string name="notification_all_files_access_body">Un agente de IA quiere abrir un archivo en otra app. Toca para dar acceso.</string>
     <string name="notification_event_channel_title">Canal de eventos en ejecución</string>
     <string name="tab_server">Servidor</string>
     <string name="tab_settings">Ajustes</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Guardar foto de cámara</string>
     <string name="mcp_tool_send_intent">Enviar intent</string>
     <string name="mcp_tool_open_uri">Abrir URI</string>
+    <string name="mcp_tool_open_file">Abrir archivo en app</string>
     <string name="mcp_tool_notification_list">Listar notificaciones</string>
     <string name="mcp_tool_notification_open">Abrir notificación</string>
     <string name="mcp_tool_notification_dismiss">Descartar notificación</string>
@@ -294,6 +297,7 @@
     <string name="tool_call_action_save_camera_video">Grabando un vídeo</string>
     <string name="tool_call_action_send_intent">Enviando un intent de Android</string>
     <string name="tool_call_action_open_uri">Abriendo un enlace</string>
+    <string name="tool_call_action_open_file">Abriendo un archivo en una app</string>
     <string name="tool_call_action_notification_list">Listando notificaciones</string>
     <string name="tool_call_action_notification_open">Abriendo una notificación</string>
     <string name="tool_call_action_notification_dismiss">Descartando una notificación</string>

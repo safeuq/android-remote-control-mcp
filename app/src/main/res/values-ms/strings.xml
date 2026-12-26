@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">Pelayan MCP Berjalan</string>
     <string name="notification_auto_stop_title">Pelayan MCP Dihentikan</string>
     <string name="notification_auto_stop_body">Pelayan tidak digunakan selama masa yang anda tetapkan (%1$s). Ketik untuk membuka apl.</string>
+    <string name="notification_all_files_access_title">Akses semua fail diperlukan</string>
+    <string name="notification_all_files_access_body">Ejen AI mahu membuka fail dalam apl lain. Ketik untuk memberikan akses.</string>
     <string name="notification_event_channel_title">Saluran Peristiwa Berjalan</string>
     <string name="tab_server">Pelayan</string>
     <string name="tab_settings">Tetapan</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Simpan Foto Kamera</string>
     <string name="mcp_tool_send_intent">Hantar Intent</string>
     <string name="mcp_tool_open_uri">Buka URI</string>
+    <string name="mcp_tool_open_file">Buka Fail dalam Apl</string>
     <string name="mcp_tool_notification_list">Senaraikan Pemberitahuan</string>
     <string name="mcp_tool_notification_open">Buka Pemberitahuan</string>
     <string name="mcp_tool_notification_dismiss">Ketepikan Pemberitahuan</string>
@@ -290,6 +293,7 @@
     <string name="tool_call_action_save_camera_video">Merakam video</string>
     <string name="tool_call_action_send_intent">Menghantar intent Android</string>
     <string name="tool_call_action_open_uri">Membuka pautan</string>
+    <string name="tool_call_action_open_file">Membuka fail dalam apl</string>
     <string name="tool_call_action_notification_list">Menyenaraikan pemberitahuan</string>
     <string name="tool_call_action_notification_open">Membuka satu pemberitahuan</string>
     <string name="tool_call_action_notification_dismiss">Mengetepikan pemberitahuan</string>

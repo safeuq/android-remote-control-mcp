@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP సర్వర్ రన్ అవుతోంది</string>
     <string name="notification_auto_stop_title">MCP సర్వర్ ఆపివేయబడింది</string>
     <string name="notification_auto_stop_body">మీరు సెట్ చేసిన సమయం (%1$s) పాటు దీనిని ఉపయోగించలేదు. యాప్‌ను తెరవడానికి ట్యాప్ చేయండి.</string>
+    <string name="notification_all_files_access_title">అన్ని ఫైల్స్ యాక్సెస్ అవసరం</string>
+    <string name="notification_all_files_access_body">AI ఏజెంట్ మరొక యాప్‌లో ఫైల్‌ను తెరవాలనుకుంటోంది. యాక్సెస్ ఇవ్వడానికి ట్యాప్ చేయండి.</string>
     <string name="notification_event_channel_title">ఈవెంట్ ఛానెల్ రన్ అవుతోంది</string>
     <string name="tab_server">సర్వర్</string>
     <string name="tab_settings">సెట్టింగ్‌లు</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">కెమెరా ఫోటో సేవ్ చేయి</string>
     <string name="mcp_tool_send_intent">ఇంటెంట్ పంపు</string>
     <string name="mcp_tool_open_uri">URI తెరువు</string>
+    <string name="mcp_tool_open_file">యాప్‌లో ఫైల్ తెరువు</string>
     <string name="mcp_tool_notification_list">నోటిఫికేషన్ లిస్ట్</string>
     <string name="mcp_tool_notification_open">నోటిఫికేషన్ తెరువు</string>
     <string name="mcp_tool_notification_dismiss">నోటిఫికేషన్ విస్మరించు</string>
@@ -292,6 +295,7 @@
     <string name="tool_call_action_save_camera_video">వీడియోను రికార్డ్ చేస్తోంది</string>
     <string name="tool_call_action_send_intent">Android ఇంటెంట్‌ను పంపుతోంది</string>
     <string name="tool_call_action_open_uri">లింక్‌ను తెరుస్తోంది</string>
+    <string name="tool_call_action_open_file">యాప్‌లో ఫైల్‌ను తెరుస్తోంది</string>
     <string name="tool_call_action_notification_list">నోటిఫికేషన్‌లను లిస్ట్ చేస్తోంది</string>
     <string name="tool_call_action_notification_open">నోటిఫికేషన్‌ను తెరుస్తోంది</string>
     <string name="tool_call_action_notification_dismiss">నోటిఫికేషన్‌ను విస్మరిస్తోంది</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notification_auto_stop_body">Il n\'a pas été utilisé pendant la durée que vous avez définie (%1$s). Touchez pour ouvrir l\'application.</string>
+    <string name="notification_all_files_access_body">Un agent IA veut ouvrir un fichier dans une autre application. Touchez pour donner l\'accès.</string>
     <string name="settings_mcp_tools_missing_permission">Autorisation non accordée : ces outils sont masqués pour les clients. Touchez pour l\'accorder.</string>
     <string name="settings_mcp_tools_tool_missing_permission">Autorisation non accordée : cet outil est masqué pour les clients. Touchez pour l\'accorder.</string>
     <string name="settings_mcp_tools_param_missing_permission">Autorisation non accordée : cette option n\'est pas disponible. Touchez pour l\'accorder.</string>
@@ -11,6 +12,7 @@
     <string name="tool_call_action_open_app">Ouverture d\'une application</string>
     <string name="tool_call_action_list_apps">Liste des applications</string>
     <string name="tool_call_action_close_app">Fermeture d\'une application</string>
+    <string name="tool_call_action_open_file">Ouverture d\'un fichier dans une application</string>
     <string name="permission_accessibility_rationale">Lire l\'écran, toucher, balayer et saisir du texte.</string>
     <string name="permission_calendar_rationale">Lire et modifier les calendriers et les événements, et répondre aux invitations.</string>
     <string name="permission_app_list">Liste des applications installées</string>

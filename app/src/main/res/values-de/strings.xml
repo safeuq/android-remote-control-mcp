@@ -6,6 +6,8 @@
     <string name="notification_mcp_server_title">MCP-Server aktiv</string>
     <string name="notification_auto_stop_title">MCP-Server beendet</string>
     <string name="notification_auto_stop_body">Er wurde während der von dir festgelegten Zeit (%1$s) nicht verwendet. Tippe, um die App zu öffnen.</string>
+    <string name="notification_all_files_access_title">Zugriff auf alle Dateien erforderlich</string>
+    <string name="notification_all_files_access_body">Ein KI-Agent möchte eine Datei in einer anderen App öffnen. Tippe, um den Zugriff zu erlauben.</string>
     <string name="notification_event_channel_title">Event Channel aktiv</string>
     <string name="tab_server">Server</string>
     <string name="tab_settings">Einstellungen</string>
@@ -100,6 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Foto speichern</string>
     <string name="mcp_tool_send_intent">Intent senden</string>
     <string name="mcp_tool_open_uri">URI öffnen</string>
+    <string name="mcp_tool_open_file">Datei in App öffnen</string>
     <string name="mcp_tool_notification_list">Benachrichtigungsliste</string>
     <string name="mcp_tool_notification_open">Benachrichtigung öffnen</string>
     <string name="mcp_tool_notification_dismiss">Benachrichtigung schließen</string>
@@ -292,6 +295,7 @@
     <string name="tool_call_action_save_camera_video">Video wird aufgenommen</string>
     <string name="tool_call_action_send_intent">Android-Intent wird gesendet</string>
     <string name="tool_call_action_open_uri">Link wird geöffnet</string>
+    <string name="tool_call_action_open_file">Datei wird in einer App geöffnet</string>
     <string name="tool_call_action_notification_list">Benachrichtigungen werden aufgelistet</string>
     <string name="tool_call_action_notification_open">Benachrichtigung wird geöffnet</string>
     <string name="tool_call_action_notification_dismiss">Benachrichtigung wird geschlossen</string>
