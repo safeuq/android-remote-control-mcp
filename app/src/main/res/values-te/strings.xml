@@ -197,6 +197,8 @@
     <string name="server_action_start">ప్రారంభించు</string>
     <string name="server_action_stop">ఆపు</string>
     <string name="config_binding_address_label">బైండింగ్ అడ్రస్</string>
+    <string name="config_binding_auto_discovery">ఆటో-డిస్కవరీ</string>
+    <string name="config_binding_reachable_at">ఇప్పుడు %1$s వద్ద అందుబాటులో ఉంది</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">నెట్‌వర్క్ (0.0.0.0)</string>
     <string name="config_binding_specific">నిర్దిష్ట IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">పోర్ట్ అవసరం</string>
     <string name="port_error_not_a_number">పోర్ట్ తప్పనిసరిగా సంఖ్య అయి ఉండాలి</string>
     <string name="port_error_out_of_range">పోర్ట్ తప్పనిసరిగా %1$d, %2$d మధ్య ఉండాలి</string>
+    <string name="config_device_name_label">పరికరం పేరు</string>
     <string name="config_device_slug_label">పరికర స్లగ్ (ఆప్షనల్)</string>
     <string name="config_device_slug_hint">ఉదా., pixel7, work_phone</string>
     <string name="device_slug_error_too_long">పరికర స్లగ్‌లో గరిష్ఠంగా %1$d అక్షరాలు మాత్రమే ఉండాలి</string>
@@ -632,9 +635,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">ఉపసంహరిస్తే ఈ యాప్‌కు చెందిన ప్రతి కనెక్షన్ వెంటనే ముగుస్తుంది. మళ్లీ కనెక్ట్ కావడానికి ప్రతి ఒక్కటి తిరిగి ప్రామాణీకరణ పొందాలి.</string>
     <string name="oauth_clients_revoke_confirm">ఉపసంహరించు</string>
     <string name="oauth_clients_revoke_cancel">రద్దు చేయి</string>
+    <string name="approved_computers_title">ఆమోదించిన పరికరాలు</string>
+    <string name="approved_computers_empty">ఆమోదించిన పరికరాలు లేవు. ఈ ఫోన్ లేదా టాబ్లెట్‌లో మీరు పరికరం రిక్వెస్ట్‌ను ఆమోదించిన తర్వాత అది ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="approved_computers_remove_named">%1$sను తీసివేయండి</string>
+    <string name="approved_computers_remove_title">%1$sను తీసివేయాలా?</string>
+    <string name="approved_computers_remove_body">పరికరం వెంటనే యాక్సెస్‌ను కోల్పోతుంది. మళ్లీ కనెక్ట్ కావడానికి దానికి మీ ఆమోదం అవసరం.</string>
+    <string name="approved_computers_remove_confirm">తీసివేయండి</string>
     <string name="approval_title">కనెక్షన్ రిక్వెస్ట్‌లు</string>
     <string name="approval_empty">పెండింగ్‌లో రిక్వెస్ట్‌లు లేవు.</string>
     <string name="approval_match_code_label">ఈ కోడ్ మీ బ్రౌజర్‌లోని కోడ్‌తో సరిపోలుతోందని నిర్ధారించండి:</string>
+    <string name="approval_match_code_label_computer">ఈ కోడ్ కంప్యూటర్‌లోని కోడ్‌తో సరిపోలుతోందని నిర్ధారించండి:</string>
     <string name="approval_approve">ఆమోదించు</string>
     <string name="approval_deny">తిరస్కరించు</string>
     <string name="approval_deny_named">%1$sను తిరస్కరించు</string>
@@ -832,6 +842,7 @@
     <string name="log_auto_stop_changed">నిష్క్రియంగా ఉంటే ఆటో-స్టాప్ మార్చబడింది: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">బ్యానర్ నిరీక్షణ మారింది: %1$s → %2$s సె.</string>
     <string name="log_device_slug_changed">పరికర స్లగ్ మార్చబడింది %1$s → %2$s</string>
+    <string name="log_device_name_changed">పరికరం పేరు మార్చబడింది %1$s → %2$s</string>
     <string name="log_storage_location_added">స్టోరేజ్ లొకేషన్ జోడించబడింది: %1$s</string>
     <string name="log_storage_location_removed">స్టోరేజ్ లొకేషన్ తీసివేయబడింది: %1$s</string>
     <string name="log_storage_location_renamed">స్టోరేజ్ లొకేషన్ పేరు మార్చబడింది %1$s → %2$s</string>
@@ -963,6 +974,7 @@
     <string name="log_oauth_authorization_denied">%1$s కోసం OAuth ప్రామాణీకరణ నిరాకరించబడింది</string>
     <string name="log_oauth_connection_ended_too_many">%1$s కోసం OAuth కనెక్షన్ ముగించబడింది: చాలా ఎక్కువ కనెక్షన్‌లు ఉన్నాయి (పరిమితి: %2$d)</string>
     <string name="log_oauth_client_revoked">OAuth క్లయింట్ ఉపసంహరించబడింది: %1$s</string>
+    <string name="log_computer_removed">ఆమోదించిన పరికరం తీసివేయబడింది: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">ఉచిత E2E టన్నెల్ సర్టిఫికెట్ పునరుద్ధరించబడి, ఇన్‌స్టాల్ చేయబడింది</string>
     <string name="log_arc_tunnel_renewal_failed">ఉచిత E2E టన్నెల్ పునరుద్ధరణ విఫలమైంది: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">ప్రారంభ సమయంలో ఉచిత E2E టన్నెల్ సర్టిఫికెట్ పునరుద్ధరించబడింది</string>

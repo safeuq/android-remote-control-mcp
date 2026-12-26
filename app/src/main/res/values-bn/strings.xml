@@ -197,6 +197,8 @@
     <string name="server_action_start">চালু করুন</string>
     <string name="server_action_stop">বন্ধ করুন</string>
     <string name="config_binding_address_label">বাইন্ডিং অ্যাড্রেস</string>
+    <string name="config_binding_auto_discovery">অটো-ডিসকভারি</string>
+    <string name="config_binding_reachable_at">এখন %1$s-এ পাওয়া যাচ্ছে</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">নেটওয়ার্ক (0.0.0.0)</string>
     <string name="config_binding_specific">নির্দিষ্ট IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">পোর্ট দেওয়া আবশ্যক</string>
     <string name="port_error_not_a_number">পোর্ট অবশ্যই একটি সংখ্যা হতে হবে</string>
     <string name="port_error_out_of_range">পোর্ট অবশ্যই %1$d থেকে %2$d-এর মধ্যে হতে হবে</string>
+    <string name="config_device_name_label">ডিভাইসের নাম</string>
     <string name="config_device_slug_label">ডিভাইস স্লাগ (ঐচ্ছিক)</string>
     <string name="config_device_slug_hint">যেমন, pixel7, work_phone</string>
     <string name="device_slug_error_too_long">ডিভাইস স্লাগে সর্বাধিক %1$dটি অক্ষর থাকতে পারে</string>
@@ -632,9 +635,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">প্রত্যাহার করলে এই অ্যাপের সব কানেকশন সঙ্গে সঙ্গে শেষ হয়ে যায়। আবার কানেক্ট করতে প্রতিটিকে নতুন করে অনুমোদন নিতে হবে।</string>
     <string name="oauth_clients_revoke_confirm">প্রত্যাহার</string>
     <string name="oauth_clients_revoke_cancel">বাতিল করুন</string>
+    <string name="approved_computers_title">অনুমোদিত ডিভাইস</string>
+    <string name="approved_computers_empty">কোনো অনুমোদিত ডিভাইস নেই। এই ফোন বা ট্যাবলেটে কোনো ডিভাইসের অনুরোধ অনুমোদন করলে সেটি এখানে দেখা যাবে।</string>
+    <string name="approved_computers_remove_named">%1$s সরান</string>
+    <string name="approved_computers_remove_title">%1$s সরাবেন?</string>
+    <string name="approved_computers_remove_body">ডিভাইসটি সঙ্গে সঙ্গে অ্যাক্সেস হারাবে। আবার কানেক্ট করতে আপনার অনুমোদন লাগবে।</string>
+    <string name="approved_computers_remove_confirm">সরান</string>
     <string name="approval_title">কানেকশনের অনুরোধ</string>
     <string name="approval_empty">কোনও অনুরোধ বাকি নেই।</string>
     <string name="approval_match_code_label">এই কোডটি আপনার ব্রাউজারের কোডের সাথে মেলে কিনা নিশ্চিত করুন:</string>
+    <string name="approval_match_code_label_computer">এই কোডটি কম্পিউটারের কোডের সাথে মেলে কিনা নিশ্চিত করুন:</string>
     <string name="approval_approve">অনুমোদন করুন</string>
     <string name="approval_deny">বাতিল করুন</string>
     <string name="approval_deny_named">%1$s প্রত্যাখ্যান করুন</string>
@@ -832,6 +842,7 @@
     <string name="log_auto_stop_changed">নিষ্ক্রিয় থাকলে অটো-স্টপ পরিবর্তন করা হয়েছে: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">ব্যানার অপেক্ষা বদলেছে: %1$s → %2$s সে.</string>
     <string name="log_device_slug_changed">ডিভাইস স্লাগ পরিবর্তন হয়েছে %1$s → %2$s</string>
+    <string name="log_device_name_changed">ডিভাইসের নাম পরিবর্তন হয়েছে %1$s → %2$s</string>
     <string name="log_storage_location_added">স্টোরেজ লোকেশন যোগ করা হয়েছে: %1$s</string>
     <string name="log_storage_location_removed">স্টোরেজ লোকেশন সরানো হয়েছে: %1$s</string>
     <string name="log_storage_location_renamed">স্টোরেজ লোকেশনের নাম পরিবর্তন হয়েছে %1$s → %2$s</string>
@@ -963,6 +974,7 @@
     <string name="log_oauth_authorization_denied">%1$s-এর জন্য OAuth অনুমোদন অস্বীকার করা হয়েছে</string>
     <string name="log_oauth_connection_ended_too_many">%1$s-এর OAuth কানেকশন বন্ধ করা হয়েছে: অনেক বেশি কানেকশন (সীমা: %2$d)</string>
     <string name="log_oauth_client_revoked">OAuth ক্লায়েন্ট প্রত্যাহার করা হয়েছে: %1$s</string>
+    <string name="log_computer_removed">অনুমোদিত ডিভাইস সরানো হয়েছে: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">বিনামূল্যের E2E টানেলের সার্টিফিকেট রিনিউ ও ইনস্টল করা হয়েছে</string>
     <string name="log_arc_tunnel_renewal_failed">বিনামূল্যের E2E টানেল রিনিউ করা যায়নি: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">চালু হওয়ার সময় বিনামূল্যের E2E টানেলের সার্টিফিকেট রিনিউ করা হয়েছে</string>

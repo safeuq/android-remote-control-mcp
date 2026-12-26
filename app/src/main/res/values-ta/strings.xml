@@ -197,6 +197,8 @@
     <string name="server_action_start">தொடங்கு</string>
     <string name="server_action_stop">நிறுத்து</string>
     <string name="config_binding_address_label">பிணைப்பு முகவரி</string>
+    <string name="config_binding_auto_discovery">தானியங்கு கண்டறிதல்</string>
+    <string name="config_binding_reachable_at">இப்போது %1$s இல் அணுகலாம்</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">நெட்வொர்க் (0.0.0.0)</string>
     <string name="config_binding_specific">குறிப்பிட்ட IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">போர்ட் தேவை</string>
     <string name="port_error_not_a_number">போர்ட் ஓர் எண்ணாக இருக்க வேண்டும்</string>
     <string name="port_error_out_of_range">போர்ட் %1$d மற்றும் %2$d இடையே இருக்க வேண்டும்</string>
+    <string name="config_device_name_label">சாதனத்தின் பெயர்</string>
     <string name="config_device_slug_label">சாதனக் குறும்பெயர் (விருப்பம்)</string>
     <string name="config_device_slug_hint">எ.கா., pixel7, work_phone</string>
     <string name="device_slug_error_too_long">சாதனக் குறும்பெயர் அதிகபட்சம் %1$d எழுத்துக்குறிகள் இருக்கலாம்</string>
@@ -632,9 +635,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">அணுகலை ரத்துசெய்தால் இந்த ஆப்ஸின் எல்லா இணைப்புகளும் உடனே துண்டிக்கப்படும். மீண்டும் இணைய, ஒவ்வொன்றும் மறுபடியும் அங்கீகாரம் பெற வேண்டும்.</string>
     <string name="oauth_clients_revoke_confirm">நீக்கு</string>
     <string name="oauth_clients_revoke_cancel">ரத்துசெய்</string>
+    <string name="approved_computers_title">அங்கீகரிக்கப்பட்ட சாதனங்கள்</string>
+    <string name="approved_computers_empty">அங்கீகரிக்கப்பட்ட சாதனங்கள் இல்லை. இந்த மொபைலில் அல்லது டேப்லெட்டில் ஒரு சாதனத்தின் கோரிக்கையை நீங்கள் அங்கீகரித்த பிறகு அது இங்கே தோன்றும்.</string>
+    <string name="approved_computers_remove_named">%1$s ஐ அகற்று</string>
+    <string name="approved_computers_remove_title">%1$s ஐ அகற்றவா?</string>
+    <string name="approved_computers_remove_body">சாதனம் உடனடியாக அணுகலை இழக்கும். மீண்டும் இணைக்க, அதற்கு உங்கள் அங்கீகாரம் தேவை.</string>
+    <string name="approved_computers_remove_confirm">அகற்று</string>
     <string name="approval_title">இணைப்புக் கோரிக்கைகள்</string>
     <string name="approval_empty">நிலுவையில் கோரிக்கைகள் இல்லை.</string>
     <string name="approval_match_code_label">இந்தக் குறியீடு உங்கள் உலாவியில் உள்ளதுடன் பொருந்துகிறதா என உறுதிப்படுத்தவும்:</string>
+    <string name="approval_match_code_label_computer">இந்தக் குறியீடு கணினியில் உள்ளதுடன் பொருந்துகிறதா என உறுதிப்படுத்தவும்:</string>
     <string name="approval_approve">அங்கீகரி</string>
     <string name="approval_deny">நிராகரி</string>
     <string name="approval_deny_named">%1$s ஐ நிராகரி</string>
@@ -832,6 +842,7 @@
     <string name="log_auto_stop_changed">செயலற்ற நிலையில் தானாக நிறுத்து அமைப்பு மாற்றப்பட்டது: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">பேனர் காத்திருப்பு மாற்றப்பட்டது: %1$s → %2$s வி</string>
     <string name="log_device_slug_changed">சாதனக் குறும்பெயர் மாற்றப்பட்டது %1$s → %2$s</string>
+    <string name="log_device_name_changed">சாதனத்தின் பெயர் மாற்றப்பட்டது %1$s → %2$s</string>
     <string name="log_storage_location_added">சேமிப்பக இடம் சேர்க்கப்பட்டது: %1$s</string>
     <string name="log_storage_location_removed">சேமிப்பக இடம் அகற்றப்பட்டது: %1$s</string>
     <string name="log_storage_location_renamed">சேமிப்பக இடத்தின் பெயர் மாற்றப்பட்டது %1$s → %2$s</string>
@@ -963,6 +974,7 @@
     <string name="log_oauth_authorization_denied">%1$s க்கான OAuth அங்கீகாரம் மறுக்கப்பட்டது</string>
     <string name="log_oauth_connection_ended_too_many">%1$s க்கான OAuth இணைப்பு துண்டிக்கப்பட்டது: மிக அதிக இணைப்புகள் (வரம்பு: %2$d)</string>
     <string name="log_oauth_client_revoked">OAuth கிளையன்ட்டின் அணுகல் ரத்துசெய்யப்பட்டது: %1$s</string>
+    <string name="log_computer_removed">அங்கீகரிக்கப்பட்ட சாதனம் அகற்றப்பட்டது: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">இலவச E2E டன்னல் சான்றிதழ் புதுப்பிக்கப்பட்டு நிறுவப்பட்டது</string>
     <string name="log_arc_tunnel_renewal_failed">இலவச E2E டன்னலைப் புதுப்பிக்க முடியவில்லை: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">தொடக்கத்தின்போது இலவச E2E டன்னல் சான்றிதழ் புதுப்பிக்கப்பட்டது</string>

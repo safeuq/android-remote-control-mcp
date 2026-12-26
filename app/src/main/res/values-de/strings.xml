@@ -197,6 +197,8 @@
     <string name="server_action_start">Starten</string>
     <string name="server_action_stop">Beenden</string>
     <string name="config_binding_address_label">Bindungsadresse</string>
+    <string name="config_binding_auto_discovery">Automatische Erkennung</string>
+    <string name="config_binding_reachable_at">Jetzt erreichbar unter %1$s</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">Netzwerk (0.0.0.0)</string>
     <string name="config_binding_specific">Bestimmte IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">Port ist erforderlich</string>
     <string name="port_error_not_a_number">Port muss eine Zahl sein</string>
     <string name="port_error_out_of_range">Port muss zwischen %1$d und %2$d liegen</string>
+    <string name="config_device_name_label">Gerätename</string>
     <string name="config_device_slug_label">Gerätekürzel (optional)</string>
     <string name="config_device_slug_hint">z. B. pixel7, work_phone</string>
     <string name="device_slug_error_too_long">Das Gerätekürzel darf höchstens %1$d Zeichen lang sein</string>
@@ -632,9 +635,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">Durch das Widerrufen wird jede Verbindung dieser App sofort beendet. Jede muss neu autorisiert werden, um wieder verbunden zu werden.</string>
     <string name="oauth_clients_revoke_confirm">Widerrufen</string>
     <string name="oauth_clients_revoke_cancel">Abbrechen</string>
+    <string name="approved_computers_title">Genehmigte Geräte</string>
+    <string name="approved_computers_empty">Keine genehmigten Geräte. Ein Gerät erscheint hier, nachdem du seine Anfrage auf diesem Smartphone oder Tablet genehmigt hast.</string>
+    <string name="approved_computers_remove_named">%1$s entfernen</string>
+    <string name="approved_computers_remove_title">%1$s entfernen?</string>
+    <string name="approved_computers_remove_body">Das Gerät verliert den Zugriff sofort. Um sich wieder zu verbinden, braucht es deine Genehmigung.</string>
+    <string name="approved_computers_remove_confirm">Entfernen</string>
     <string name="approval_title">Verbindungsanfragen</string>
     <string name="approval_empty">Keine ausstehenden Anfragen.</string>
     <string name="approval_match_code_label">Prüfe, ob dieser Code mit dem in deinem Browser übereinstimmt:</string>
+    <string name="approval_match_code_label_computer">Prüfe, ob dieser Code mit dem auf dem Computer übereinstimmt:</string>
     <string name="approval_approve">Genehmigen</string>
     <string name="approval_deny">Ablehnen</string>
     <string name="approval_deny_named">%1$s ablehnen</string>
@@ -832,6 +842,7 @@
     <string name="log_auto_stop_changed">Auto-Stopp bei Inaktivität geändert: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">Banner-Wartezeit geändert: %1$s → %2$s s</string>
     <string name="log_device_slug_changed">Gerätekürzel geändert: %1$s → %2$s</string>
+    <string name="log_device_name_changed">Gerätename geändert: %1$s → %2$s</string>
     <string name="log_storage_location_added">Speicherort hinzugefügt: %1$s</string>
     <string name="log_storage_location_removed">Speicherort entfernt: %1$s</string>
     <string name="log_storage_location_renamed">Speicherort umbenannt: %1$s → %2$s</string>
@@ -963,6 +974,7 @@
     <string name="log_oauth_authorization_denied">OAuth-Autorisierung für %1$s abgelehnt</string>
     <string name="log_oauth_connection_ended_too_many">OAuth-Verbindung für %1$s beendet: zu viele Verbindungen (Limit: %2$d)</string>
     <string name="log_oauth_client_revoked">OAuth-Client widerrufen: %1$s</string>
+    <string name="log_computer_removed">Genehmigtes Gerät entfernt: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">Zertifikat des kostenlosen E2E-Tunnels erneuert und installiert</string>
     <string name="log_arc_tunnel_renewal_failed">Erneuerung des kostenlosen E2E-Tunnels fehlgeschlagen: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">Zertifikat des kostenlosen E2E-Tunnels beim Start erneuert</string>

@@ -197,6 +197,8 @@
     <string name="server_action_start">啟動</string>
     <string name="server_action_stop">停止</string>
     <string name="config_binding_address_label">繫結位址</string>
+    <string name="config_binding_auto_discovery">自動探索</string>
+    <string name="config_binding_reachable_at">目前可透過 %1$s 連線</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">網路 (0.0.0.0)</string>
     <string name="config_binding_specific">指定 IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">必須填寫通訊埠</string>
     <string name="port_error_not_a_number">通訊埠必須是數字</string>
     <string name="port_error_out_of_range">通訊埠必須介於 %1$d 到 %2$d 之間</string>
+    <string name="config_device_name_label">裝置名稱</string>
     <string name="config_device_slug_label">裝置代稱（選填）</string>
     <string name="config_device_slug_hint">例如 pixel7、work_phone</string>
     <string name="device_slug_error_too_long">裝置代稱最多只能有 %1$d 個字元</string>
@@ -627,9 +630,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">撤銷後，這個應用程式的所有連線會立即終止。每個連線都必須重新授權才能再次連線。</string>
     <string name="oauth_clients_revoke_confirm">撤銷</string>
     <string name="oauth_clients_revoke_cancel">取消</string>
+    <string name="approved_computers_title">已核准的裝置</string>
+    <string name="approved_computers_empty">沒有已核准的裝置。你在這部手機或平板電腦上核准裝置的要求後，該裝置就會顯示在這裡。</string>
+    <string name="approved_computers_remove_named">移除「%1$s」</string>
+    <string name="approved_computers_remove_title">要移除「%1$s」嗎？</string>
+    <string name="approved_computers_remove_body">該裝置會立即失去存取權。如要再次連線，需要你核准。</string>
+    <string name="approved_computers_remove_confirm">移除</string>
     <string name="approval_title">連線要求</string>
     <string name="approval_empty">沒有待處理的要求。</string>
     <string name="approval_match_code_label">請確認這組代碼與瀏覽器中顯示的相符：</string>
+    <string name="approval_match_code_label_computer">請確認這組代碼與電腦上顯示的相符：</string>
     <string name="approval_approve">核准</string>
     <string name="approval_deny">拒絕</string>
     <string name="approval_deny_named">拒絕 %1$s</string>
@@ -826,6 +836,7 @@
     <string name="log_auto_stop_changed">「閒置後自動停止」設定已變更：%1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">橫幅等待時間已變更：%1$s → %2$s 秒</string>
     <string name="log_device_slug_changed">裝置代稱已變更：%1$s → %2$s</string>
+    <string name="log_device_name_changed">裝置名稱已變更：%1$s → %2$s</string>
     <string name="log_storage_location_added">已新增儲存位置：%1$s</string>
     <string name="log_storage_location_removed">已移除儲存位置：%1$s</string>
     <string name="log_storage_location_renamed">儲存位置已重新命名：%1$s → %2$s</string>
@@ -952,6 +963,7 @@
     <string name="log_oauth_authorization_denied">已拒絕 %1$s 的 OAuth 授權</string>
     <string name="log_oauth_connection_ended_too_many">已結束 %1$s 的 OAuth 連線：連線數過多（上限：%2$d）</string>
     <string name="log_oauth_client_revoked">已撤銷 OAuth 用戶端：%1$s</string>
+    <string name="log_computer_removed">已移除核准的裝置：%1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">免費 E2E 通道憑證已更新並安裝</string>
     <string name="log_arc_tunnel_renewal_failed">免費 E2E 通道更新失敗：%1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">免費 E2E 通道憑證已在啟動時更新</string>

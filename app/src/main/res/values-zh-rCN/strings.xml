@@ -197,6 +197,8 @@
     <string name="server_action_start">启动</string>
     <string name="server_action_stop">停止</string>
     <string name="config_binding_address_label">绑定地址</string>
+    <string name="config_binding_auto_discovery">自动发现</string>
+    <string name="config_binding_reachable_at">当前可通过 %1$s 访问</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">网络 (0.0.0.0)</string>
     <string name="config_binding_specific">指定 IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">必须填写端口</string>
     <string name="port_error_not_a_number">端口必须是数字</string>
     <string name="port_error_out_of_range">端口必须介于 %1$d 和 %2$d 之间</string>
+    <string name="config_device_name_label">设备名称</string>
     <string name="config_device_slug_label">设备短名称（可选）</string>
     <string name="config_device_slug_hint">例如 pixel7、work_phone</string>
     <string name="device_slug_error_too_long">设备短名称最多只能包含 %1$d 个字符</string>
@@ -627,9 +630,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">撤消授权会立即终止此应用的所有连接。每个连接都必须重新授权才能重新连接。</string>
     <string name="oauth_clients_revoke_confirm">撤消授权</string>
     <string name="oauth_clients_revoke_cancel">取消</string>
+    <string name="approved_computers_title">已批准的设备</string>
+    <string name="approved_computers_empty">没有已批准的设备。您在这部手机或平板电脑上批准设备的请求后，该设备会显示在此处。</string>
+    <string name="approved_computers_remove_named">移除“%1$s”</string>
+    <string name="approved_computers_remove_title">要移除“%1$s”吗？</string>
+    <string name="approved_computers_remove_body">该设备会立即失去访问权限。如需再次连接，需要您批准。</string>
+    <string name="approved_computers_remove_confirm">移除</string>
     <string name="approval_title">连接请求</string>
     <string name="approval_empty">没有待处理的请求。</string>
     <string name="approval_match_code_label">请确认下方的配对码与浏览器中显示的一致：</string>
+    <string name="approval_match_code_label_computer">请确认下方的配对码与计算机上显示的一致：</string>
     <string name="approval_approve">批准</string>
     <string name="approval_deny">拒绝</string>
     <string name="approval_deny_named">拒绝 %1$s</string>
@@ -826,6 +836,7 @@
     <string name="log_auto_stop_changed">“闲置后自动停止”已更改：%1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">横幅等待时间已更改：%1$s → %2$s 秒</string>
     <string name="log_device_slug_changed">设备短名称已更改：%1$s → %2$s</string>
+    <string name="log_device_name_changed">设备名称已更改：%1$s → %2$s</string>
     <string name="log_storage_location_added">已添加存储位置：%1$s</string>
     <string name="log_storage_location_removed">已移除存储位置：%1$s</string>
     <string name="log_storage_location_renamed">存储位置已重命名：%1$s → %2$s</string>
@@ -952,6 +963,7 @@
     <string name="log_oauth_authorization_denied">已拒绝 %1$s 的 OAuth 授权</string>
     <string name="log_oauth_connection_ended_too_many">%1$s 的 OAuth 连接已终止：连接数过多（上限：%2$d）</string>
     <string name="log_oauth_client_revoked">已撤消 OAuth 客户端的授权：%1$s</string>
+    <string name="log_computer_removed">已移除批准的设备：%1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">免费 E2E 隧道证书已续期并安装</string>
     <string name="log_arc_tunnel_renewal_failed">免费 E2E 隧道续期失败：%1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">免费 E2E 隧道证书已在启动时续期</string>

@@ -197,6 +197,8 @@
     <string name="server_action_start">Iniciar</string>
     <string name="server_action_stop">Detener</string>
     <string name="config_binding_address_label">Dirección de enlace</string>
+    <string name="config_binding_auto_discovery">Detección automática</string>
+    <string name="config_binding_reachable_at">Disponible ahora en %1$s</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">Red (0.0.0.0)</string>
     <string name="config_binding_specific">IP específica</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">El puerto es obligatorio</string>
     <string name="port_error_not_a_number">El puerto debe ser un número</string>
     <string name="port_error_out_of_range">El puerto debe estar entre %1$d y %2$d</string>
+    <string name="config_device_name_label">Nombre del dispositivo</string>
     <string name="config_device_slug_label">ID del dispositivo (opcional)</string>
     <string name="config_device_slug_hint">p. ej., pixel7, work_phone</string>
     <string name="device_slug_error_too_long">El identificador del dispositivo debe tener %1$d caracteres como máximo</string>
@@ -637,9 +640,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">La revocación finaliza de inmediato todas las conexiones de esta app. Cada una deberá volver a autorizarse para reconectarse.</string>
     <string name="oauth_clients_revoke_confirm">Revocar</string>
     <string name="oauth_clients_revoke_cancel">Cancelar</string>
+    <string name="approved_computers_title">Dispositivos aprobados</string>
+    <string name="approved_computers_empty">No hay dispositivos aprobados. Un dispositivo aparece aquí después de que apruebes su solicitud en este teléfono o tablet.</string>
+    <string name="approved_computers_remove_named">Quitar %1$s</string>
+    <string name="approved_computers_remove_title">¿Quitar %1$s?</string>
+    <string name="approved_computers_remove_body">El dispositivo pierde el acceso de inmediato. Para volver a conectarse, necesita tu aprobación.</string>
+    <string name="approved_computers_remove_confirm">Quitar</string>
     <string name="approval_title">Solicitudes de conexión</string>
     <string name="approval_empty">No hay solicitudes pendientes.</string>
     <string name="approval_match_code_label">Confirma que este código coincida con el de tu navegador:</string>
+    <string name="approval_match_code_label_computer">Confirma que este código coincida con el de la computadora:</string>
     <string name="approval_approve">Aprobar</string>
     <string name="approval_deny">Rechazar</string>
     <string name="approval_deny_named">Rechazar %1$s</string>
@@ -838,6 +848,7 @@
     <string name="log_auto_stop_changed">Se cambió la detención automática por inactividad: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">Espera del banner cambiada: %1$s → %2$s s</string>
     <string name="log_device_slug_changed">Cambió el identificador del dispositivo: %1$s → %2$s</string>
+    <string name="log_device_name_changed">Cambió el nombre del dispositivo: %1$s → %2$s</string>
     <string name="log_storage_location_added">Se agregó la ubicación de almacenamiento: %1$s</string>
     <string name="log_storage_location_removed">Se quitó la ubicación de almacenamiento: %1$s</string>
     <string name="log_storage_location_renamed">Se cambió el nombre de la ubicación de almacenamiento: %1$s → %2$s</string>
@@ -974,6 +985,7 @@
     <string name="log_oauth_authorization_denied">Autorización OAuth denegada para %1$s</string>
     <string name="log_oauth_connection_ended_too_many">Conexión OAuth finalizada para %1$s: demasiadas conexiones (límite: %2$d)</string>
     <string name="log_oauth_client_revoked">Cliente OAuth revocado: %1$s</string>
+    <string name="log_computer_removed">Dispositivo aprobado quitado: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">Certificado del túnel E2E gratuito renovado e instalado</string>
     <string name="log_arc_tunnel_renewal_failed">Falló la renovación del túnel E2E gratuito: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">Certificado del túnel E2E gratuito renovado al iniciar</string>

@@ -56,6 +56,9 @@
     <string name="access_oauth_supporting">需要啟用中的通道（HTTPS、可從公開網絡連線）</string>
     <string name="access_internet_exposure_warning_title">可透過互聯網連線</string>
     <string name="access_internet_exposure_warning_body">通道已啟用且驗證功能已關閉，因此任何人都能透過互聯網存取 Android Remote Control MCP，不必經過任何檢查——只要知道網址，就能完全控制這部裝置。請啟用 OAuth 或不記名權杖。</string>
+    <string name="approved_computers_title">已批准的裝置</string>
+    <string name="approved_computers_empty">沒有已批准的裝置。你在這部手機或平板電腦上批准裝置的要求後，該裝置就會顯示在這裡。</string>
+    <string name="approved_computers_remove_body">該裝置會立即失去存取權。如要再次連線，需要你批准。</string>
     <string name="approval_approve">批准</string>
     <string name="approval_approve_named">批准 %1$s</string>
     <string name="approval_other_domain_warning">這個應用程式用來識別自身的網域是 %1$s，與原本的網域不同。只有在你預期會如此時才批准。</string>
@@ -96,6 +99,7 @@
     <string name="log_subject_local_network_downloads">從區域網絡位址下載</string>
     <string name="log_oauth_tokens_issued">已簽發 OAuth 權杖給 %1$s</string>
     <string name="log_oauth_authorization_approved">已批准 %1$s 的 OAuth 授權</string>
+    <string name="log_computer_removed">已移除批准的裝置：%1$s</string>
     <string name="log_shell_grant_approved">已由用戶批准</string>
     <string name="log_shell_refusal_no_notifications">應用程式的通知已關閉，因此無法要求用戶批准這個提權指令。</string>
     <plurals name="log_shell_refusal_timed_out">

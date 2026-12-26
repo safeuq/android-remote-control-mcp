@@ -197,6 +197,8 @@
     <string name="server_action_start">Запустить</string>
     <string name="server_action_stop">Остановить</string>
     <string name="config_binding_address_label">Адрес привязки</string>
+    <string name="config_binding_auto_discovery">Автообнаружение</string>
+    <string name="config_binding_reachable_at">Сейчас доступно по адресу %1$s</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">Сеть (0.0.0.0)</string>
     <string name="config_binding_specific">Конкретный IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">Укажите порт</string>
     <string name="port_error_not_a_number">Порт должен быть числом</string>
     <string name="port_error_out_of_range">Порт должен быть в диапазоне от %1$d до %2$d</string>
+    <string name="config_device_name_label">Имя устройства</string>
     <string name="config_device_slug_label">Короткое имя (по желанию)</string>
     <string name="config_device_slug_hint">например, pixel7, work_phone</string>
     <string name="device_slug_error_too_long">Максимальная длина короткого имени устройства в символах: %1$d</string>
@@ -642,9 +645,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">Отзыв немедленно завершает все подключения этого приложения. Для повторного подключения каждому из них потребуется заново пройти авторизацию.</string>
     <string name="oauth_clients_revoke_confirm">Отозвать</string>
     <string name="oauth_clients_revoke_cancel">Отмена</string>
+    <string name="approved_computers_title">Одобренные устройства</string>
+    <string name="approved_computers_empty">Нет одобренных устройств. Устройство появится здесь, когда вы одобрите его запрос на этом телефоне или планшете.</string>
+    <string name="approved_computers_remove_named">Удалить %1$s</string>
+    <string name="approved_computers_remove_title">Удалить %1$s?</string>
+    <string name="approved_computers_remove_body">Устройство сразу потеряет доступ. Чтобы подключиться снова, ему понадобится ваше одобрение.</string>
+    <string name="approved_computers_remove_confirm">Удалить</string>
     <string name="approval_title">Запросы на подключение</string>
     <string name="approval_empty">Нет ожидающих запросов.</string>
     <string name="approval_match_code_label">Убедитесь, что этот код совпадает с кодом в браузере:</string>
+    <string name="approval_match_code_label_computer">Убедитесь, что этот код совпадает с кодом на компьютере:</string>
     <string name="approval_approve">Одобрить</string>
     <string name="approval_deny">Отклонить</string>
     <string name="approval_deny_named">Отклонить запрос %1$s</string>
@@ -844,6 +854,7 @@
     <string name="log_auto_stop_changed">Изменен параметр «Автоостановка при бездействии»: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">Ожидание баннера изменено: %1$s → %2$s с</string>
     <string name="log_device_slug_changed">Короткое имя устройства изменено: %1$s → %2$s</string>
+    <string name="log_device_name_changed">Имя устройства изменено: %1$s → %2$s</string>
     <string name="log_storage_location_added">Добавлена папка хранилища: %1$s</string>
     <string name="log_storage_location_removed">Удалена папка хранилища: %1$s</string>
     <string name="log_storage_location_renamed">Папка хранилища переименована: %1$s → %2$s</string>
@@ -985,6 +996,7 @@
     <string name="log_oauth_authorization_denied">В OAuth-авторизации отказано для %1$s</string>
     <string name="log_oauth_connection_ended_too_many">OAuth-подключение для %1$s завершено: слишком много подключений (лимит: %2$d)</string>
     <string name="log_oauth_client_revoked">Доступ OAuth-клиента отозван: %1$s</string>
+    <string name="log_computer_removed">Одобренное устройство удалено: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">Сертификат бесплатного E2E-туннеля обновлен и установлен</string>
     <string name="log_arc_tunnel_renewal_failed">Не удалось продлить бесплатный E2E-туннель: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">Сертификат бесплатного E2E-туннеля обновлен при запуске</string>

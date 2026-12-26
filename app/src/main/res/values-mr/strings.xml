@@ -197,6 +197,8 @@
     <string name="server_action_start">सुरू करा</string>
     <string name="server_action_stop">थांबवा</string>
     <string name="config_binding_address_label">बाइंडिंग अ‍ॅड्रेस</string>
+    <string name="config_binding_auto_discovery">ऑटो-डिस्कव्हरी</string>
+    <string name="config_binding_reachable_at">आता %1$s वर उपलब्ध</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">नेटवर्क (0.0.0.0)</string>
     <string name="config_binding_specific">विशिष्ट IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">पोर्ट आवश्यक आहे</string>
     <string name="port_error_not_a_number">पोर्ट ही संख्या असणे आवश्यक आहे</string>
     <string name="port_error_out_of_range">पोर्ट %1$d आणि %2$d च्या दरम्यान असणे आवश्यक आहे</string>
+    <string name="config_device_name_label">डिव्हाइसचे नाव</string>
     <string name="config_device_slug_label">डिव्हाइस स्लग (पर्यायी)</string>
     <string name="config_device_slug_hint">उदा., pixel7, work_phone</string>
     <string name="device_slug_error_too_long">डिव्हाइस स्लगमध्ये कमाल %1$d वर्ण असू शकतात</string>
@@ -632,9 +635,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">रद्द केल्याने या अ‍ॅपचे प्रत्येक कनेक्शन तत्काळ बंद होते. पुन्हा कनेक्ट होण्यासाठी प्रत्येकाला पुन्हा अधिकृतता घ्यावी लागेल.</string>
     <string name="oauth_clients_revoke_confirm">रद्द करा</string>
     <string name="oauth_clients_revoke_cancel">रद्द करा</string>
+    <string name="approved_computers_title">मंजूर केलेली डिव्हाइस</string>
+    <string name="approved_computers_empty">मंजूर केलेली डिव्हाइस नाहीत. या फोनवर किंवा टॅबलेटवर डिव्हाइसची विनंती मंजूर केल्यावर ते येथे दिसते.</string>
+    <string name="approved_computers_remove_named">%1$s काढून टाका</string>
+    <string name="approved_computers_remove_title">%1$s काढून टाकायचे का?</string>
+    <string name="approved_computers_remove_body">डिव्हाइसचा अ‍ॅक्सेस लगेच बंद होतो. पुन्हा कनेक्ट करण्यासाठी त्याला तुमची मंजुरी लागेल.</string>
+    <string name="approved_computers_remove_confirm">काढून टाका</string>
     <string name="approval_title">कनेक्शन विनंत्या</string>
     <string name="approval_empty">कोणत्याही विनंत्या प्रलंबित नाहीत.</string>
     <string name="approval_match_code_label">हा कोड तुमच्या ब्राउझरमधील कोडशी जुळत असल्याची खात्री करा:</string>
+    <string name="approval_match_code_label_computer">हा कोड काँप्युटरवरील कोडशी जुळत असल्याची खात्री करा:</string>
     <string name="approval_approve">मंजूर करा</string>
     <string name="approval_deny">नकार द्या</string>
     <string name="approval_deny_named">%1$s ला नकार द्या</string>
@@ -832,6 +842,7 @@
     <string name="log_auto_stop_changed">निष्क्रियतेनंतर आपोआप थांबवा सेटिंग बदलले: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">बॅनर प्रतीक्षा बदलली: %1$s → %2$s से</string>
     <string name="log_device_slug_changed">डिव्हाइस स्लग बदलला %1$s → %2$s</string>
+    <string name="log_device_name_changed">डिव्हाइसचे नाव बदलले %1$s → %2$s</string>
     <string name="log_storage_location_added">स्टोरेज स्थान जोडले: %1$s</string>
     <string name="log_storage_location_removed">स्टोरेज स्थान काढून टाकले: %1$s</string>
     <string name="log_storage_location_renamed">स्टोरेज स्थानाचे नाव बदलले %1$s → %2$s</string>
@@ -963,6 +974,7 @@
     <string name="log_oauth_authorization_denied">%1$s साठी OAuth अधिकृतता नाकारली</string>
     <string name="log_oauth_connection_ended_too_many">%1$s साठीचे OAuth कनेक्शन बंद केले: खूप जास्त कनेक्शन (मर्यादा: %2$d)</string>
     <string name="log_oauth_client_revoked">OAuth क्लायंट रद्द केला: %1$s</string>
+    <string name="log_computer_removed">मंजूर केलेले डिव्हाइस काढून टाकले: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">मोफत E2E टनेल प्रमाणपत्राचे नूतनीकरण करून ते इंस्टॉल केले</string>
     <string name="log_arc_tunnel_renewal_failed">मोफत E2E टनेलचे नूतनीकरण अयशस्वी झाले: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">सुरू होताना मोफत E2E टनेल प्रमाणपत्राचे नूतनीकरण झाले</string>

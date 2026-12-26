@@ -197,6 +197,8 @@
     <string name="server_action_start">शुरू करें</string>
     <string name="server_action_stop">रोकें</string>
     <string name="config_binding_address_label">बाइंडिंग पता</string>
+    <string name="config_binding_auto_discovery">अपने-आप खोज</string>
+    <string name="config_binding_reachable_at">अभी %1$s पर उपलब्ध है</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">नेटवर्क (0.0.0.0)</string>
     <string name="config_binding_specific">खास IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">पोर्ट डालना ज़रूरी है</string>
     <string name="port_error_not_a_number">पोर्ट कोई संख्या होनी चाहिए</string>
     <string name="port_error_out_of_range">पोर्ट %1$d और %2$d के बीच होना चाहिए</string>
+    <string name="config_device_name_label">डिवाइस का नाम</string>
     <string name="config_device_slug_label">डिवाइस स्लग (ज़रूरी नहीं)</string>
     <string name="config_device_slug_hint">जैसे, pixel7, work_phone</string>
     <string name="device_slug_error_too_long">डिवाइस स्लग में ज़्यादा से ज़्यादा %1$d वर्ण हो सकते हैं</string>
@@ -632,9 +635,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">ऐक्सेस हटाने पर इस ऐप्लिकेशन का हर कनेक्शन तुरंत खत्म हो जाता है. फिर से कनेक्ट करने के लिए हर एक को दोबारा अनुमति लेनी होगी.</string>
     <string name="oauth_clients_revoke_confirm">ऐक्सेस हटाएं</string>
     <string name="oauth_clients_revoke_cancel">रद्द करें</string>
+    <string name="approved_computers_title">मंज़ूर किए गए डिवाइस</string>
+    <string name="approved_computers_empty">कोई मंज़ूर किया गया डिवाइस नहीं है. इस फ़ोन या टैबलेट पर किसी डिवाइस का अनुरोध मंज़ूर करने के बाद, वह यहां दिखता है.</string>
+    <string name="approved_computers_remove_named">%1$s को हटाएं</string>
+    <string name="approved_computers_remove_title">%1$s को हटाना है?</string>
+    <string name="approved_computers_remove_body">डिवाइस का ऐक्सेस तुरंत खत्म हो जाता है. फिर से कनेक्ट करने के लिए, उसे आपकी मंज़ूरी चाहिए.</string>
+    <string name="approved_computers_remove_confirm">हटाएं</string>
     <string name="approval_title">कनेक्शन के अनुरोध</string>
     <string name="approval_empty">कोई अनुरोध बाकी नहीं है.</string>
     <string name="approval_match_code_label">पुष्टि करें कि यह कोड आपके ब्राउज़र में दिख रहे कोड से मेल खाता है:</string>
+    <string name="approval_match_code_label_computer">पुष्टि करें कि यह कोड कंप्यूटर पर दिख रहे कोड से मेल खाता है:</string>
     <string name="approval_approve">मंज़ूरी दें</string>
     <string name="approval_deny">मना करें</string>
     <string name="approval_deny_named">%1$s को मना करें</string>
@@ -832,6 +842,7 @@
     <string name="log_auto_stop_changed">इस्तेमाल न होने पर अपने-आप बंद होने की सेटिंग बदली गई: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">बैनर प्रतीक्षा समय बदला गया: %1$s → %2$s सेकंड</string>
     <string name="log_device_slug_changed">डिवाइस स्लग बदला गया %1$s → %2$s</string>
+    <string name="log_device_name_changed">डिवाइस का नाम बदला गया %1$s → %2$s</string>
     <string name="log_storage_location_added">स्टोरेज की जगह जोड़ी गई: %1$s</string>
     <string name="log_storage_location_removed">स्टोरेज की जगह हटाई गई: %1$s</string>
     <string name="log_storage_location_renamed">स्टोरेज की जगह का नाम बदला गया %1$s → %2$s</string>
@@ -963,6 +974,7 @@
     <string name="log_oauth_authorization_denied">%1$s के लिए OAuth ऑथराइज़ेशन अस्वीकार किया गया</string>
     <string name="log_oauth_connection_ended_too_many">%1$s का OAuth कनेक्शन खत्म किया गया: बहुत ज़्यादा कनेक्शन (सीमा: %2$d)</string>
     <string name="log_oauth_client_revoked">OAuth क्लाइंट का ऐक्सेस हटाया गया: %1$s</string>
+    <string name="log_computer_removed">मंज़ूर किया गया डिवाइस हटाया गया: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">मुफ़्त E2E टनल का सर्टिफ़िकेट रिन्यू करके इंस्टॉल किया गया</string>
     <string name="log_arc_tunnel_renewal_failed">मुफ़्त E2E टनल रिन्यू नहीं हो सका: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">शुरू होते समय मुफ़्त E2E टनल का सर्टिफ़िकेट रिन्यू किया गया</string>

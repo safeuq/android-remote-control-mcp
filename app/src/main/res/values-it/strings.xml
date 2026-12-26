@@ -197,6 +197,8 @@
     <string name="server_action_start">Avvia</string>
     <string name="server_action_stop">Arresta</string>
     <string name="config_binding_address_label">Indirizzo di binding</string>
+    <string name="config_binding_auto_discovery">Rilevamento automatico</string>
+    <string name="config_binding_reachable_at">Raggiungibile ora all\'indirizzo %1$s</string>
     <string name="config_binding_localhost">Localhost (127.0.0.1)</string>
     <string name="config_binding_network">Rete (0.0.0.0)</string>
     <string name="config_binding_specific">IP specifico</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">La porta è obbligatoria</string>
     <string name="port_error_not_a_number">La porta deve essere un numero</string>
     <string name="port_error_out_of_range">La porta deve essere compresa tra %1$d e %2$d</string>
+    <string name="config_device_name_label">Nome dispositivo</string>
     <string name="config_device_slug_label">Slug dispositivo (facoltativo)</string>
     <string name="config_device_slug_hint">ad es. pixel7, work_phone</string>
     <string name="device_slug_error_too_long">Lo slug del dispositivo può avere al massimo %1$d caratteri</string>
@@ -637,9 +640,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">La revoca termina immediatamente tutte le connessioni di questa app. Per riconnettersi, ognuna dovrà ripetere l\'autorizzazione.</string>
     <string name="oauth_clients_revoke_confirm">Revoca</string>
     <string name="oauth_clients_revoke_cancel">Annulla</string>
+    <string name="approved_computers_title">Dispositivi approvati</string>
+    <string name="approved_computers_empty">Nessun dispositivo approvato. Un dispositivo compare qui dopo che ne approvi la richiesta su questo telefono o tablet.</string>
+    <string name="approved_computers_remove_named">Rimuovi %1$s</string>
+    <string name="approved_computers_remove_title">Rimuovere %1$s?</string>
+    <string name="approved_computers_remove_body">Il dispositivo perde subito l\'accesso. Per connettersi di nuovo ha bisogno della tua approvazione.</string>
+    <string name="approved_computers_remove_confirm">Rimuovi</string>
     <string name="approval_title">Richieste di connessione</string>
     <string name="approval_empty">Nessuna richiesta in attesa.</string>
     <string name="approval_match_code_label">Verifica che questo codice corrisponda a quello nel browser:</string>
+    <string name="approval_match_code_label_computer">Verifica che questo codice corrisponda a quello sul computer:</string>
     <string name="approval_approve">Approva</string>
     <string name="approval_deny">Rifiuta</string>
     <string name="approval_deny_named">Rifiuta %1$s</string>
@@ -838,6 +848,7 @@
     <string name="log_auto_stop_changed">Arresto automatico per inattività modificato: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">Attesa banner modificata: %1$s → %2$s s</string>
     <string name="log_device_slug_changed">Slug del dispositivo modificato %1$s → %2$s</string>
+    <string name="log_device_name_changed">Nome del dispositivo modificato %1$s → %2$s</string>
     <string name="log_storage_location_added">Posizione di archiviazione aggiunta: %1$s</string>
     <string name="log_storage_location_removed">Posizione di archiviazione rimossa: %1$s</string>
     <string name="log_storage_location_renamed">Posizione di archiviazione rinominata %1$s → %2$s</string>
@@ -974,6 +985,7 @@
     <string name="log_oauth_authorization_denied">Autorizzazione OAuth negata per %1$s</string>
     <string name="log_oauth_connection_ended_too_many">Connessione OAuth terminata per %1$s: troppe connessioni (limite: %2$d)</string>
     <string name="log_oauth_client_revoked">Client OAuth revocato: %1$s</string>
+    <string name="log_computer_removed">Dispositivo approvato rimosso: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">Certificato del tunnel E2E gratuito rinnovato e installato</string>
     <string name="log_arc_tunnel_renewal_failed">Rinnovo del tunnel E2E gratuito non riuscito: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">Certificato del tunnel E2E gratuito rinnovato all\'avvio</string>

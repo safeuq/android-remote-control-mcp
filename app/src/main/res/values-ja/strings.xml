@@ -197,6 +197,8 @@
     <string name="server_action_start">開始</string>
     <string name="server_action_stop">停止</string>
     <string name="config_binding_address_label">バインド アドレス</string>
+    <string name="config_binding_auto_discovery">自動検出</string>
+    <string name="config_binding_reachable_at">現在のアドレス: %1$s</string>
     <string name="config_binding_localhost">Localhost（127.0.0.1）</string>
     <string name="config_binding_network">ネットワーク（0.0.0.0）</string>
     <string name="config_binding_specific">特定の IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">ポートは必須です</string>
     <string name="port_error_not_a_number">ポートは数値で指定してください</string>
     <string name="port_error_out_of_range">ポートは %1$d～%2$d の範囲で指定してください</string>
+    <string name="config_device_name_label">デバイス名</string>
     <string name="config_device_slug_label">デバイス スラッグ（省略可）</string>
     <string name="config_device_slug_hint">例: pixel7、work_phone</string>
     <string name="device_slug_error_too_long">デバイス スラッグは %1$d 文字以内にしてください</string>
@@ -627,9 +630,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">取り消すと、このアプリのすべての接続が直ちに終了します。再接続するには、それぞれ再度承認が必要です。</string>
     <string name="oauth_clients_revoke_confirm">取り消す</string>
     <string name="oauth_clients_revoke_cancel">キャンセル</string>
+    <string name="approved_computers_title">承認済みデバイス</string>
+    <string name="approved_computers_empty">承認済みのデバイスはありません。このスマートフォンまたはタブレットでリクエストを承認すると、そのデバイスがここに表示されます。</string>
+    <string name="approved_computers_remove_named">%1$s を削除</string>
+    <string name="approved_computers_remove_title">%1$s を削除しますか？</string>
+    <string name="approved_computers_remove_body">デバイスはすぐにアクセスできなくなります。再び接続するには、承認が必要です。</string>
+    <string name="approved_computers_remove_confirm">削除</string>
     <string name="approval_title">接続リクエスト</string>
     <string name="approval_empty">保留中のリクエストはありません。</string>
     <string name="approval_match_code_label">このコードがブラウザに表示されているコードと一致することを確認してください:</string>
+    <string name="approval_match_code_label_computer">このコードがパソコンに表示されているコードと一致することを確認してください:</string>
     <string name="approval_approve">承認</string>
     <string name="approval_deny">拒否</string>
     <string name="approval_deny_named">%1$s を拒否</string>
@@ -826,6 +836,7 @@
     <string name="log_auto_stop_changed">非アクティブ時の自動停止を変更しました: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">バナーの待機時間を変更しました: %1$s → %2$s 秒</string>
     <string name="log_device_slug_changed">デバイス スラッグを変更しました: %1$s → %2$s</string>
+    <string name="log_device_name_changed">デバイス名を変更しました: %1$s → %2$s</string>
     <string name="log_storage_location_added">保存場所を追加しました: %1$s</string>
     <string name="log_storage_location_removed">保存場所を削除しました: %1$s</string>
     <string name="log_storage_location_renamed">保存場所の名前を変更しました: %1$s → %2$s</string>
@@ -952,6 +963,7 @@
     <string name="log_oauth_authorization_denied">%1$s の OAuth 認可が拒否されました</string>
     <string name="log_oauth_connection_ended_too_many">%1$s の OAuth 接続が終了しました: 接続が多すぎます（上限: %2$d）</string>
     <string name="log_oauth_client_revoked">OAuth クライアントが取り消されました: %1$s</string>
+    <string name="log_computer_removed">承認済みデバイスを削除しました: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">無料の E2E トンネルの証明書を更新してインストールしました</string>
     <string name="log_arc_tunnel_renewal_failed">無料の E2E トンネルの更新に失敗しました: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">開始時に無料の E2E トンネルの証明書を更新しました</string>

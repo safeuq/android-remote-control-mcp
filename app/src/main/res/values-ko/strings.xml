@@ -197,6 +197,8 @@
     <string name="server_action_start">시작</string>
     <string name="server_action_stop">중지</string>
     <string name="config_binding_address_label">바인딩 주소</string>
+    <string name="config_binding_auto_discovery">자동 검색</string>
+    <string name="config_binding_reachable_at">현재 연결 가능한 주소: %1$s</string>
     <string name="config_binding_localhost">Localhost(127.0.0.1)</string>
     <string name="config_binding_network">네트워크(0.0.0.0)</string>
     <string name="config_binding_specific">특정 IP</string>
@@ -210,6 +212,7 @@
     <string name="port_error_required">포트를 입력해야 합니다</string>
     <string name="port_error_not_a_number">포트는 숫자여야 합니다</string>
     <string name="port_error_out_of_range">포트는 %1$d~%2$d 사이여야 합니다</string>
+    <string name="config_device_name_label">기기 이름</string>
     <string name="config_device_slug_label">기기 슬러그(선택사항)</string>
     <string name="config_device_slug_hint">예: pixel7, work_phone</string>
     <string name="device_slug_error_too_long">기기 슬러그는 %1$d자 이하여야 합니다</string>
@@ -627,9 +630,16 @@
     <string name="oauth_clients_revoke_dialog_body_app">취소하면 이 앱의 모든 연결이 즉시 종료됩니다. 각 연결은 다시 연결하려면 재승인을 받아야 합니다.</string>
     <string name="oauth_clients_revoke_confirm">취소</string>
     <string name="oauth_clients_revoke_cancel">닫기</string>
+    <string name="approved_computers_title">승인된 기기</string>
+    <string name="approved_computers_empty">승인된 기기가 없습니다. 이 휴대전화 또는 태블릿에서 기기의 요청을 승인하면 여기에 표시됩니다.</string>
+    <string name="approved_computers_remove_named">%1$s 삭제</string>
+    <string name="approved_computers_remove_title">%1$s 기기를 삭제할까요?</string>
+    <string name="approved_computers_remove_body">기기의 액세스 권한이 즉시 사라집니다. 다시 연결하려면 승인이 필요합니다.</string>
+    <string name="approved_computers_remove_confirm">삭제</string>
     <string name="approval_title">연결 요청</string>
     <string name="approval_empty">대기 중인 요청이 없습니다.</string>
     <string name="approval_match_code_label">이 코드가 브라우저에 표시된 코드와 일치하는지 확인하세요.</string>
+    <string name="approval_match_code_label_computer">이 코드가 컴퓨터에 표시된 코드와 일치하는지 확인하세요.</string>
     <string name="approval_approve">승인</string>
     <string name="approval_deny">거부</string>
     <string name="approval_deny_named">%1$s 거부</string>
@@ -826,6 +836,7 @@
     <string name="log_auto_stop_changed">미사용 시 자동 중지 변경됨: %1$s → %2$s</string>
     <string name="log_tool_call_indicator_wait_changed">배너 대기 시간 변경됨: %1$s → %2$s초</string>
     <string name="log_device_slug_changed">기기 슬러그 변경됨: %1$s → %2$s</string>
+    <string name="log_device_name_changed">기기 이름 변경됨: %1$s → %2$s</string>
     <string name="log_storage_location_added">저장 위치 추가됨: %1$s</string>
     <string name="log_storage_location_removed">저장 위치 삭제됨: %1$s</string>
     <string name="log_storage_location_renamed">저장 위치 이름 변경됨: %1$s → %2$s</string>
@@ -952,6 +963,7 @@
     <string name="log_oauth_authorization_denied">%1$s의 OAuth 승인 요청이 거부됨</string>
     <string name="log_oauth_connection_ended_too_many">%1$s의 OAuth 연결이 종료됨: 연결이 너무 많음(한도: %2$d개)</string>
     <string name="log_oauth_client_revoked">OAuth 클라이언트 취소됨: %1$s</string>
+    <string name="log_computer_removed">승인된 기기 삭제됨: %1$s</string>
     <string name="log_arc_tunnel_cert_renewed_installed">무료 E2E 터널 인증서가 갱신 및 설치됨</string>
     <string name="log_arc_tunnel_renewal_failed">무료 E2E 터널 갱신 실패: %1$s</string>
     <string name="log_arc_tunnel_renewed_at_start">시작 시 무료 E2E 터널 인증서가 갱신됨</string>
