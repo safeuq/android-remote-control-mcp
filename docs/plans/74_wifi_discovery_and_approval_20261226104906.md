@@ -4,6 +4,7 @@
 
 **Test first (I stop and tell you if it fails)**
 - Does the Redmi answer a Wi-Fi scan with its screen off for 30 minutes?
+- Result: asking the whole network at once was answered in 4 of 17 rounds, asking each address directly in 17 of 17. The plugin does both.
 
 **Phone app** (your fork, new branch on top of `feat/learned-actions`)
 - **Mobile data:** connections that arrive over it are refused in every option, before anything is read. Wi-Fi, hotspot, tethering and VPN such as Tailscale are allowed.
@@ -18,9 +19,12 @@
 - **Device Slug** is hidden with Auto-discovery, because the plugin drops it from the tool names. It stays for the other three options, where it still sets them, e.g. `android_redmi_tap`.
 - **HTTPS** is always on with Auto-discovery, with the app's own certificate. The other options keep today's HTTPS switch.
 - **Approval:** the phone shows the computer's name and a 6-digit code, with Allow and Deny. The code comes from the certificate and random numbers from both sides, so a fake phone can't prepare a match. It reuses the app's existing approval screen, opened from a notification or from the pending requests card on the Server screen.
-- Each approved computer gets its own token. They are listed under Settings → Access, where you can remove them. Today's shared token and OAuth stay for the other options.
+- Each approved computer gets its own token. They are listed under Settings → Access → **Approved devices**, where you can remove them. Today's shared token and OAuth stay for the other options.
 - **Notification:** shown while the server runs, with the address and a **Stop** button. After Stop, the server stays off until you start it.
-- The app isn't allowed to show notifications on the Redmi yet, so I would allow that over adb.
+- The approval request is a notification of its own, not grouped with the running server.
+- When the server is started from the app, Android asks to allow notifications.
+- With Auto-discovery the shared token is hidden in Connection Info on the Server screen, because approved computers don't use it.
+- Switching to Auto-discovery shows today's network warning.
 
 **Plugin** (`ai-tools`, new pull request)
 - A Python script without extra packages scans, connects and passes the tools through. It replaces the address and token settings.
@@ -31,10 +35,10 @@
 - Tool names no longer contain the device name: `run_action`, not `android_redmi_run_action`.
 
 **Checklist**
-- [ ] Screen-off scan test
-- [ ] App: dropdown, refuse mobile data (with tests for each kind of network), notification with Stop
-- [ ] App: announcement, device name, HTTPS, approval
-- [ ] Plugin script with `list_devices` and `pair_device`, with tests for a fake phone, a changed address and several phones
+- [x] Screen-off scan test
+- [x] App: dropdown, refuse mobile data (with tests for each kind of network), notification with Stop
+- [x] App: announcement, device name, HTTPS, approval
+- [x] Plugin script with `list_devices` and `pair_device`, with tests for a fake phone, a changed address and several phones
 - [ ] Full checks and docs, then push both branches and open the plugin's pull request
-- [ ] Install on the Redmi and switch it to Auto-discovery. Test approval, Stop, a rename, a changed address and the Automate action
-- [ ] After you merge: update the plugin, then remove the old `android-redmi` entry and the old token
+- [x] Install on the Redmi. Test approval, Stop, a rename, a changed address and the Automate action
+- [ ] After you merge: update the plugin, switch the Redmi to Auto-discovery for good, then remove the old `android-redmi` entry and the old token
