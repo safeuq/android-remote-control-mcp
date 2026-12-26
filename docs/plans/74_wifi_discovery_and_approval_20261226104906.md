@@ -19,6 +19,7 @@
 - **Device Slug** is hidden with Auto-discovery, because the plugin drops it from the tool names. It stays for the other three options, where it still sets them, e.g. `android_redmi_tap`.
 - **HTTPS** is always on with Auto-discovery, with the app's own certificate. The other options keep today's HTTPS switch.
 - **Approval:** the phone shows the computer's name and a 6-digit code, with Allow and Deny. The code comes from the certificate and random numbers from both sides, so a fake phone can't prepare a match. It reuses the app's existing approval screen, opened from a notification or from the pending requests card on the Server screen.
+- One address on the network can have 3 open requests, so a single device can't block the others.
 - Each approved computer gets its own token. They are listed under Settings → Access → **Approved devices**, where you can remove them. Today's shared token and OAuth stay for the other options.
 - **Notification:** shown while the server runs, with the address and a **Stop** button. After Stop, the server stays off until you start it.
 - The approval request is a notification of its own, not grouped with the running server.
@@ -28,7 +29,7 @@
 
 **Plugin** (`ai-tools`, new pull request)
 - A Python script without extra packages scans, connects and passes the tools through. It replaces the address and token settings.
-- Pairing happens in a Claude session through two MCP tools. `list_devices` scans and shows which phones are paired. `pair_device` asks a phone for approval and returns the 6-digit code at once, so Claude can show it. After Allow, the phone's tools appear in the session.
+- Pairing happens in a Claude session through two MCP tools. `list_devices` scans and shows which phones are paired. `pair_device` asks a phone for approval and returns the 6-digit code at once, so Claude can show it. After Allow, you tell Claude that the codes matched, it calls `pair_device` again, and the phone's tools appear in the session. Nothing is used before that, because a fake phone could approve itself.
 - A paired phone connects by itself in later sessions. With several, Claude lists them, you choose, and the plugin remembers.
 - It checks the phone's certificate before sending the token. If that changed, it sends nothing and asks for approval again.
 - If the phone doesn't answer the scan, it tries the last address that worked, then the phone's VPN address. The phone tells the plugin that address while connected, so Tailscale works away from home without typing anything.
