@@ -10,6 +10,7 @@
 - **Settings:** Localhost, Network and Specific IP are removed. "Binding address" only shows `Wi-Fi only (192.168.0.102)`. The adb setting for it goes too.
 - This also ends access over a VPN such as Tailscale. The internet tunnels keep working. Automated tests keep a test-only override.
 - **Announcement:** the phone announces its device name, a permanent ID and its port, only while the server runs.
+- **Device name:** you can rename the device in Settings → General. It starts as the phone's model. The new name shows up in scans, and approvals stay valid because they are tied to the permanent ID, not the name.
 - **HTTPS always on**, with the app's own certificate.
 - **Approval:** the phone shows the computer's name and a 6-digit code, with Allow and Deny. The code comes from the certificate and random numbers from both sides, so a fake phone can't prepare a match.
 - Each computer gets its own token. Approved computers are listed under Settings → Access, where you can remove them.
@@ -26,8 +27,8 @@
 **Checklist**
 - [ ] Screen-off scan test
 - [ ] App: Wi-Fi only, settings, notification with Stop
-- [ ] App: announcement, HTTPS, approval
+- [ ] App: announcement, device name, HTTPS, approval
 - [ ] Plugin script, with tests for a fake phone, a changed address and several phones
 - [ ] Full checks and docs, then push both branches and open the plugin's pull request
-- [ ] Install on the Redmi. Test approval, Stop, a changed address and the Automate action
+- [ ] Install on the Redmi. Test approval, Stop, a rename, a changed address and the Automate action
 - [ ] After you merge: update the plugin, then remove the old `android-redmi` entry and the old token
