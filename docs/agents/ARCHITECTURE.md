@@ -396,6 +396,7 @@ storage location permissions, the Privacy Mode settings and the shell settings.
 | QUERY_ALL_PACKAGES       | Normal        | Auto-granted (manifest)            | Listing installed apps    |
 | KILL_BACKGROUND_PROCESSES| Normal        | Auto-granted (manifest)            | Closing background apps   |
 | com.android.alarm.permission.SET_ALARM | Normal | Auto-granted (manifest)  | Alarm and timer intents   |
+| MANAGE_EXTERNAL_STORAGE | Special | Android's page, opened on first use | Opening shared files in other apps |
 | POST_NOTIFICATIONS       | Runtime (13+) | System dialog                      | Foreground notifications  |
 | Accessibility Service    | Special       | User enables in Settings           | UI introspection/actions  |
 | AccessibilityService takeScreenshot | Special | User enables in Settings | Screenshots (Android 11+) |

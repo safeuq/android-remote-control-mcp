@@ -1,6 +1,6 @@
 # Intents
 
-These two tools send Android intents, which is how apps start each other's screens and services, so a model can open a settings page, a deep link or an app-specific action directly instead of navigating to it, where `android_send_intent` gives full control over the intent and `android_open_uri` opens a URI the way a tap on a link does.
+These three tools send Android intents, which is how apps start each other's screens and services, so a model can open a settings page, a deep link or an app-specific action directly instead of navigating to it, where `android_send_intent` gives full control over the intent, `android_open_uri` opens a URI the way a tap on a link does, and `android_open_file` opens a file of the phone in the app you name.
 
 ## `android_send_intent`
 
@@ -66,6 +66,25 @@ Opens a URI with Android's view action, which covers web addresses, `tel:`, `mai
 
 The call fails with invalid params when `uri` is missing, and with an action failed error when no app can open the URI or Android denies it, a denial being explained as for `android_send_intent`.
 
+## `android_open_file`
+
+Opens a file of the shared storage in an app, which gets read access to that file and nothing else, and returns `Sent '<path>' to <app>: read the screen to see whether the app opened it`. It reaches the files outside the [storage locations](files.md) and those another app made too, except the ones under `Android/data` and `Android/obb`, which Android keeps to their own apps. It exists only in this fork.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `path` | string | | The path in the shared storage, such as `Download/report.pdf` |
+| `app` | string | | The package name of the app that opens the file, such as `com.llamalab.automate` |
+| `activity` | string | | The class of the screen that opens it, such as `.FlowImportActivity`, for an app with several |
+| `mime_type` | string | by the extension | The type of the file, for an app that opens only its own type |
+
+```json
+{ "path": "Download/Charge alarm.flo", "app": "com.llamalab.automate" }
+```
+
+The tool needs Android's All files access, and nobody is asked for it before the tool is used: a call without it opens Android's page for it on the phone, or shows a notification that opens it when the phone is locked, and fails with a permission error that tells which of the two happened, so switch the access on and call the tool again. What that access means for the other tools is in the [security guide](../guides/security.md#all-files-access).
+
+The call fails with invalid params when `path` or `app` is missing or the path leaves the shared storage, and with an action failed error when there is no such file, the app is not installed or has no screen for that type of file, or Android denies it.
+
 ## Security
 
-`android_send_intent` can start any exported activity, send any broadcast and start any service of the phone, so authentication is what keeps it away from strangers, and since `flags` accepts every intent flag, `FLAG_GRANT_READ_URI_PERMISSION` and `FLAG_GRANT_WRITE_URI_PERMISSION` included, a call can also give the target app temporary access to a URI. The server log keeps only the scheme and the host of the URIs these tools receive, as in `https://example.com/...`, so their paths and queries never end up in the log.
+`android_send_intent` can start any exported activity, send any broadcast and start any service of the phone, so authentication is what keeps it away from strangers, and since `flags` accepts every intent flag, `FLAG_GRANT_READ_URI_PERMISSION` and `FLAG_GRANT_WRITE_URI_PERMISSION` included, a call can also give the target app temporary access to a URI. The server log keeps only the scheme and the host of the URIs these tools receive, as in `https://example.com/...`, so their paths and queries never end up in the log. The tool refuses the URIs of the files of the app itself, which only `android_open_file` hands out, one file at a time and for reading only.

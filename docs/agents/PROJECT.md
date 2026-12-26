@@ -242,7 +242,7 @@ Tool errors are returned as `CallToolResult(isError = true)` with an error messa
 
 ## MCP Tools Specification
 
-The MCP server exposes 104 tools across 20 categories, 103 of them by default (`android_wake_screen` is off until the user turns it on). For the parameters of every tool, usage examples, and implementation notes, see [the tool reference](../tools/overview.md).
+The MCP server exposes 105 tools across 20 categories, 104 of them by default (`android_wake_screen` is off until the user turns it on). For the parameters of every tool, usage examples, and implementation notes, see [the tool reference](../tools/overview.md).
 
 > **Tool Naming Convention**: All tool names are prefixed with `android_` by default (e.g., `android_tap`, `android_find_nodes`). When a device slug is configured (e.g., `pixel7`), the prefix becomes `android_pixel7_` (e.g., `android_pixel7_tap`). See [the tool reference](../tools/overview.md) for details.
 
@@ -373,12 +373,13 @@ The MCP server exposes 104 tools across 20 categories, 103 of them by default (`
 
 **Errors**: All camera tools return `McpToolException.PermissionDenied` if CAMERA permission is not granted. `android_save_camera_video` also requires RECORD_AUDIO permission when audio is enabled. Save tools delegate write permission checks to `FileOperationProvider.createFileUri()`. Invalid parameters (resolution format, quality range, duration range, flash mode) return `McpToolException.InvalidParams`.
 
-### 11. Intent Tools (2 tools)
+### 11. Intent Tools (3 tools)
 
 | Tool | Description | Required Params | Optional Params |
 |------|-------------|-----------------|-----------------|
 | `android_send_intent` | Send an Android intent (activity, broadcast, or service) | `type` (string: activity/broadcast/service) | `action` (string), `data` (string), `component` (string, package/class), `package` (string, target package / setPackage), `extras` (object), `extras_types` (object), `flags` (string[]) |
 | `android_open_uri` | Open a URI using ACTION_VIEW | `uri` (string) | `package_name` (string), `mime_type` (string) |
+| `android_open_file` | Open a shared storage file in an app, with read access to that file only | `path` (string, relative to the shared storage), `app` (string, package name) | `activity` (string), `mime_type` (string) |
 
 **Extras type inference**: String values → `String`, integers fitting Int range → `Int`, integers exceeding Int range → `Long`, decimals → `Double`, booleans → `Boolean`, string arrays → `StringArrayList`. Use `extras_types` to override (supported: `"string"`, `"int"`, `"long"`, `"float"`, `"double"`, `"boolean"`).
 
@@ -563,6 +564,7 @@ The MCP server exposes 104 tools across 20 categories, 103 of them by default (`
 - **Internet**: Declared in manifest, granted automatically
 - **QUERY_ALL_PACKAGES**: Required for listing all installed applications via `PackageManager`. Declared in manifest, granted automatically
 - **KILL_BACKGROUND_PROCESSES**: Required for killing background app processes via `ActivityManager.killBackgroundProcesses()`. Declared in manifest, granted automatically
+- **MANAGE_EXTERNAL_STORAGE** (All files access): Special access required only for `android_open_file`. `SharedFileOpener` checks it on every call and, when it is missing, opens Android's page for it (a notification when the device is locked) and returns a permission error; it is never requested before. It applies to the whole app, shell tools included
 - **com.android.alarm.permission.SET_ALARM**: Required by the clock app to start its set alarm and set timer activities for `android_send_intent`. Declared in manifest, granted automatically
 - **CAMERA**: Runtime permission required for camera photo/video tools. Requested via UI permission launcher
 - **RECORD_AUDIO**: Runtime permission required for video recording with audio. Requested via UI permission launcher
@@ -881,7 +883,7 @@ Tunnel architecture:
 
 ### Permission Security
 
-Only necessary permissions: `INTERNET`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` (free E2E tunnel enrollment foreground service), `RECEIVE_BOOT_COMPLETED`, `QUERY_ALL_PACKAGES` (app listing), `KILL_BACKGROUND_PROCESSES` (app closing), `com.android.alarm.permission.SET_ALARM` (alarm and timer intents), `CAMERA` (camera tools, runtime), `RECORD_AUDIO` (video recording with audio, runtime), `ACCESS_FINE_LOCATION` (device location, runtime), `ACCESS_COARSE_LOCATION` (location fallback, declared), `READ_CONTACTS` and `WRITE_CONTACTS` (contacts tools, runtime), `READ_PHONE_STATE`, `CALL_PHONE`, `ANSWER_PHONE_CALLS`, `READ_CALL_LOG` and `READ_PHONE_NUMBERS` (calls tools and call events, runtime), `READ_SMS`, `SEND_SMS` and `RECEIVE_SMS` (SMS tools and SMS events, runtime), `READ_CALENDAR` and `WRITE_CALENDAR` (calendar tools, runtime), `com.android.permission.GET_INSTALLED_APPS` and `com.samsung.android.permission.GET_APP_LIST` (app listing on the phones that define them, runtime), Accessibility Service (user-granted via Settings), SAF tree URI permissions (user-granted per storage location via system file picker), `moe.shizuku.manager.permission.API_V23` (optional elevated shell commands through Shizuku, declared by the Shizuku client library and granted in the Shizuku app). Display clear explanations before requesting.
+Only necessary permissions: `INTERNET`, `MANAGE_EXTERNAL_STORAGE` (opening shared files in other apps, asked for on first use), `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` (free E2E tunnel enrollment foreground service), `RECEIVE_BOOT_COMPLETED`, `QUERY_ALL_PACKAGES` (app listing), `KILL_BACKGROUND_PROCESSES` (app closing), `com.android.alarm.permission.SET_ALARM` (alarm and timer intents), `CAMERA` (camera tools, runtime), `RECORD_AUDIO` (video recording with audio, runtime), `ACCESS_FINE_LOCATION` (device location, runtime), `ACCESS_COARSE_LOCATION` (location fallback, declared), `READ_CONTACTS` and `WRITE_CONTACTS` (contacts tools, runtime), `READ_PHONE_STATE`, `CALL_PHONE`, `ANSWER_PHONE_CALLS`, `READ_CALL_LOG` and `READ_PHONE_NUMBERS` (calls tools and call events, runtime), `READ_SMS`, `SEND_SMS` and `RECEIVE_SMS` (SMS tools and SMS events, runtime), `READ_CALENDAR` and `WRITE_CALENDAR` (calendar tools, runtime), `com.android.permission.GET_INSTALLED_APPS` and `com.samsung.android.permission.GET_APP_LIST` (app listing on the phones that define them, runtime), Accessibility Service (user-granted via Settings), SAF tree URI permissions (user-granted per storage location via system file picker), `moe.shizuku.manager.permission.API_V23` (optional elevated shell commands through Shizuku, declared by the Shizuku client library and granted in the Shizuku app). Display clear explanations before requesting.
 Per-location read/write/delete permissions are enforced by `FileOperationProvider` — see the Storage Location Permissions section above.
 
 ### Elevated Shell Commands

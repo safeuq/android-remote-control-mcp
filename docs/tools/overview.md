@@ -1,6 +1,6 @@
 # Tool reference
 
-The server exposes 104 tools in 20 categories, and every one of them is a standard MCP tool, so a client lists them with `tools/list` and calls them with `tools/call` on the `/mcp` endpoint, passing the arguments described in the page of its category.
+The server exposes 105 tools in 20 categories, and every one of them is a standard MCP tool, so a client lists them with `tools/list` and calls them with `tools/call` on the `/mcp` endpoint, passing the arguments described in the page of its category.
 
 | Category | Tools |
 |---|---|
@@ -14,7 +14,7 @@ The server exposes 104 tools in 20 categories, and every one of them is a standa
 | [Files](files.md) | `android_list_storage_locations`, `android_list_files`, `android_read_file`, `android_write_file`, `android_append_file`, `android_file_replace`, `android_download_from_url`, `android_delete_file` |
 | [Apps](apps.md) | `android_open_app`, `android_list_apps`, `android_close_app` |
 | [Camera](camera.md) | `android_list_cameras`, `android_list_camera_photo_resolutions`, `android_list_camera_video_resolutions`, `android_take_camera_photo`, `android_save_camera_photo`, `android_save_camera_video` |
-| [Intents](intents.md) | `android_send_intent`, `android_open_uri` |
+| [Intents](intents.md) | `android_send_intent`, `android_open_uri`, `android_open_file` |
 | [Notifications](notifications.md) | `android_notification_list`, `android_notification_open`, `android_notification_dismiss`, `android_notification_snooze`, `android_notification_action`, `android_notification_reply` |
 | [Location](location.md) | `android_get_location` |
 | [Sharing](sharing.md) | `android_get_shared_content`, `android_share_file_via_web` |

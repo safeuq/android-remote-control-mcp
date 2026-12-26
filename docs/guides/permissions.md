@@ -6,6 +6,7 @@ The server and the tools use the permissions below, where normal permissions are
 |---|---|---|
 | Accessibility Service | Special access | Reading the screen, every action and the screenshots, which the app cannot work without |
 | Notification Listener | Special access | Reading and acting on notifications with the notification tools |
+| `MANAGE_EXTERNAL_STORAGE` | Special access | All files access, only for opening a file in another app with [`android_open_file`](../tools/intents.md#android_open_file), which asks for it when it is first used, and which also lets the shell tools reach every shared file, as the [security guide](security.md#all-files-access) explains |
 | `INTERNET` | Normal | The HTTP and HTTPS server and the tunnels |
 | `ACCESS_NETWORK_STATE` | Normal | Knowing whether the phone is connected |
 | `CHANGE_WIFI_MULTICAST_STATE` | Normal | Answering computers that look for the phone with Auto-discovery |
@@ -16,7 +17,7 @@ The server and the tools use the permissions below, where normal permissions are
 | `QUERY_ALL_PACKAGES` | Normal | Listing the installed apps for the app tools |
 | `KILL_BACKGROUND_PROCESSES` | Normal | Stopping apps in the background with the app tools |
 | `com.android.alarm.permission.SET_ALARM` | Normal | Setting alarms and timers in the clock app with the intent tools |
-| `POST_NOTIFICATIONS` | Runtime | On Android 13 and later, the notifications of the foreground services, the approvals of computers and OAuth logins, the approvals of elevated shell commands, which are refused at once without it, and the alerts about app updates, Certificate Transparency, the status of the free tunnel and a server that stopped after inactivity |
+| `POST_NOTIFICATIONS` | Runtime | On Android 13 and later, the notifications of the foreground services, the approvals of computers and OAuth logins, the approvals of elevated shell commands, which are refused at once without it, the request for All files access while the phone is locked, and the alerts about app updates, Certificate Transparency, the status of the free tunnel and a server that stopped after inactivity |
 | `CAMERA` | Runtime | The camera tools |
 | `RECORD_AUDIO` | Runtime | The sound of the videos of the camera tools |
 | `ACCESS_FINE_LOCATION` | Runtime | The location tool |
