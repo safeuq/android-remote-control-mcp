@@ -3,12 +3,16 @@ package com.danielealbano.androidremotecontrolmcp.services.actions
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
-/** Names the node a step acts on. The text of a `text` or `content_desc` selector may hold `{parameter}` parts. */
+/**
+ * Names the node a step acts on. The text of a `text` or `content_desc` selector may hold `{parameter}` parts. [index]
+ * is the `{name}` a run may use to say which match to act on when there are several, counted from 0 down the screen.
+ */
 @Serializable
 data class ActionSelector(
     val by: String,
     val value: String,
     val exactMatch: Boolean = true,
+    val index: String? = null,
 ) {
     // The value is text read from the device, so it must not reach a log or an error
     override fun toString(): String = "ActionSelector(by=$by, exactMatch=$exactMatch)"
@@ -16,8 +20,8 @@ data class ActionSelector(
 
 /**
  * One recorded tool call: [tool] on [target] (null for a tool without a node), with its other [arguments]. A step with
- * an [option] is for something the app does not always show, such as a warning: it is skipped when its target is not
- * there, and otherwise done only in a run that switches the option on.
+ * an [option], the `{name}` of a value of the run, is for something the app does not always show, such as a warning: it
+ * is skipped when its target is not there, and otherwise done only when that value is `true`.
  */
 @Serializable
 data class ActionStep(
@@ -25,7 +29,10 @@ data class ActionStep(
     val target: ActionSelector? = null,
     val arguments: JsonObject = JsonObject(emptyMap()),
     val option: String? = null,
-)
+) {
+    val optionName: String? get() = option?.removeSurrounding("{", "}")
+    val indexName: String? get() = target?.index?.removeSurrounding("{", "}")
+}
 
 /** A task learned once in the app [packageId]: its [steps], and the node that shows on screen once it worked. */
 @Serializable
@@ -37,16 +44,10 @@ data class LearnedAction(
     val steps: List<ActionStep>,
     val verify: ActionSelector,
 ) {
-    val options: Set<String> get() = steps.mapNotNullTo(LinkedHashSet()) { it.option }
+    val options: Set<String> get() = steps.mapNotNullTo(LinkedHashSet()) { it.optionName }
 
-    /**
-     * The place of the step that picks what the action is about, or -1: the first that acts on a node a parameter
-     * names. A scroll only brings nodes on screen, and an optional step may never run, so neither counts.
-     */
-    val pickingStep: Int get() =
-        steps.indexOfFirst { step ->
-            step.option == null && step.tool != SCROLL_TO_NODE && step.target?.let(::hasParameter) == true
-        }
+    /** The names a run may give the number of a match under, one per step that takes one. */
+    val indexes: List<String> get() = steps.mapNotNull { it.indexName }
 
     /**
      * The steps of which one is up next when the optional step at [index] is not needed: the optional ones after it and
@@ -58,17 +59,7 @@ data class LearnedAction(
         val next = after.getOrNull(optional.size) ?: ActionStep(tool = "", target = verify)
         return if (next.target == null) null else optional + next
     }
-
-    private fun hasParameter(target: ActionSelector): Boolean =
-        PARAMETER_PATTERN.findAll(target.value).any { it.groupValues[1] in parameters }
 }
-
-/** What one run is given: the [values] of the parameters, the options [switchedOn], and which match to pick. */
-class ActionInput(
-    val values: Map<String, String>,
-    val switchedOn: Set<String> = emptySet(),
-    val index: Int? = null,
-)
 
 /** [text] with every example value of [examples] (by parameter name) replaced by `{parameter}`, longest first. */
 internal fun toTemplate(

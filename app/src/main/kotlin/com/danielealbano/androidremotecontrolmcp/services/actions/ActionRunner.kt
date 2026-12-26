@@ -60,19 +60,19 @@ class ActionRunner
         }
 
         /**
-         * Runs [action] with [input]. It stops at the first step that fails, and never repeats a step that ran: a
-         * second click could do the task twice. [handlerOf] gives the handler of a tool, null when the user has
-         * switched the tool off.
+         * Runs [action] with [values], by the name of the parameter, option or index. It stops at the first step that
+         * fails, and never repeats a step that ran: a second click could do the task twice. [handlerOf] gives the
+         * handler of a tool, null when the user has switched the tool off.
          */
         suspend fun run(
             action: LearnedAction,
-            input: ActionInput,
+            values: Map<String, String>,
             handlerOf: (String) -> ToolHandler?,
         ): CallToolResult =
             exclusively {
                 openAtFirstScreen(action.packageId)
                 action.steps.forEachIndexed { index, step ->
-                    val error = errorOf { runStep(action, index, input, handlerOf) }
+                    val error = errorOf { runStep(action, index, values, handlerOf) }
                     if (error != null) {
                         return@exclusively failed(
                             "Step ${index + 1} of ${action.steps.size} (${step.tool}) failed: $error\n" +
@@ -82,7 +82,7 @@ class ActionRunner
                         )
                     }
                 }
-                val verify = action.verify.copy(value = fillTemplate(action.verify.value, input.values))
+                val verify = action.verify.copy(value = fillTemplate(action.verify.value, values))
                 val error =
                     errorOf {
                         waitForIdle()
@@ -106,7 +106,7 @@ class ActionRunner
         private suspend fun runStep(
             action: LearnedAction,
             index: Int,
-            input: ActionInput,
+            values: Map<String, String>,
             handlerOf: (String) -> ToolHandler?,
         ): CallToolResult {
             val step = action.steps[index]
@@ -114,30 +114,23 @@ class ActionRunner
                 handlerOf(step.tool)
                     ?: throw McpToolException.PermissionDenied("${step.tool} is switched off in Settings, MCP Tools")
             waitForIdle()
-            val arguments = step.arguments.mapValues { (_, value) -> filled(value, input.values) }
+            val arguments = step.arguments.mapValues { (_, value) -> filled(value, values) }
             val target =
-                step.target?.let { filled(it, input.values) } ?: return handler(requestOf(step.tool, arguments))
-            if (step.option != null && !isNeeded(action, index, target, input)) {
+                step.target?.let { filled(it, values) } ?: return handler(requestOf(step.tool, arguments))
+            if (step.option != null && !isNeeded(action, index, target, values)) {
                 return McpToolUtils.textResult("Skipped")
             }
-            val find: suspend () -> Pair<String, JsonElement> = {
-                if (index == action.pickingStep) {
-                    pickedNodeId(target, step.tool, input.index)
-                } else {
-                    nodeIdOf(target, step.tool)
-                }
-            }
             // An index counts in the list as it was, so it is not used on another look at it
-            val attempts = if (index == action.pickingStep && input.index != null) 1 else MOVED_NODE_ATTEMPTS
+            val attempts = if (step.indexName in values) 1 else MOVED_NODE_ATTEMPTS
             repeat(attempts - 1) {
                 try {
-                    return handler(requestOf(step.tool, arguments + find()))
+                    return handler(requestOf(step.tool, arguments + nodeIdOf(step, target)))
                 } catch (_: McpToolException.NodeNotFound) {
                     // The node moved between finding it and using it, so the tool did nothing: find it again
                     waitForIdle()
                 }
             }
-            return handler(requestOf(step.tool, arguments + find()))
+            return handler(requestOf(step.tool, arguments + nodeIdOf(step, target)))
         }
 
         /**
@@ -149,12 +142,12 @@ class ActionRunner
             action: LearnedAction,
             index: Int,
             target: ActionSelector,
-            input: ActionInput,
+            values: Map<String, String>,
         ): Boolean {
-            val option = action.steps[index].option
+            val step = action.steps[index]
             val next =
-                action.nextWithout(index).orEmpty().mapNotNull { step ->
-                    step.target?.let { filled(it, input.values) to step.tool }
+                action.nextWithout(index).orEmpty().mapNotNull { (tool, node) ->
+                    node?.let { filled(it, values) to tool }
                 }
             val needed =
                 withTimeoutOrNull(TARGET_TIMEOUT_MS) {
@@ -171,39 +164,35 @@ class ActionRunner
                 } ?: throw McpToolException.ActionFailed(
                     "Neither this step's node nor the one after it is on screen after $TARGET_TIMEOUT_SECONDS seconds",
                 )
-            if (needed && option !in input.switchedOn) {
+            if (needed && step.option?.let { fillTemplate(it, values) } != "true") {
                 throw McpToolException.ActionFailed(
-                    "The app asks for something that is only done with '$option' set to true, so it was left as it " +
-                        "is. Read what it asks, and run the action again with '$option' if that is wanted. The " +
-                        "action needs no repair for this",
+                    "The app asks for something that is only done with '${step.optionName}' set to true, so it was " +
+                        "left as it is. Read what it asks, and run the action again with '${step.optionName}' if " +
+                        "that is wanted. The action needs no repair for this",
                 )
             }
             return needed
         }
 
+        /** The node [step] acts on: the match of [target] with the index it was given, or the only one. */
         private suspend fun nodeIdOf(
+            step: ActionStep,
             target: ActionSelector,
-            tool: String,
         ): Pair<String, JsonElement> {
-            val found = lookFor(target, tool) { it == 1 }
-            return actedOnIn(found, found.matches.singleOrNull() ?: throw notFound(target, found), tool)
-        }
-
-        /** The node of the step that picks what the action is about: the match at [index], or the only one. */
-        private suspend fun pickedNodeId(
-            target: ActionSelector,
-            tool: String,
-            index: Int?,
-        ): Pair<String, JsonElement> {
-            val found = lookFor(target, tool, eachRowOnce = true) { if (index == null) it == 1 else it > index }
+            // Not a number when this run was not given one
+            val index = target.index?.toIntOrNull()
+            val found = lookFor(target, step.tool) { if (index == null) it == 1 else it > index }
             val match = if (index == null) found.matches.singleOrNull() else found.matches.getOrNull(index)
-            if (match != null) return actedOnIn(found, match, tool)
+            if (match != null) return actedOnIn(found, match, step.tool)
             if (found.matches.isEmpty()) throw notFound(target, found)
-            val problem = if (index == null) "${found.matches.size} match" else "There is no match at index $index"
+            val problem = if (index == null) "${found.matches.size} match" else "There is no match number $index"
+            val advice =
+                step.indexName?.let { "Run the action again with '$it' set to the number of the one you mean" }
+                    ?: "This step takes no number: do the rest of the task yourself, or save the action again with " +
+                    "this step in index_steps"
             throw McpToolException.ActionFailed(
-                "$problem, and nothing was touched. Run the action again with the index of the one you mean. Only " +
-                    "what is on screen is counted, and the order can change, so use an index right away:\n" +
-                    describe(found, tool),
+                "$problem, and this step touched nothing. $advice. Only what is on screen is counted, and the " +
+                    "order can change, so use a number right away:\n" + describe(found, step.tool),
             )
         }
 
@@ -241,7 +230,6 @@ class ActionRunner
         private suspend fun lookFor(
             selector: ActionSelector,
             tool: String?,
-            eachRowOnce: Boolean = false,
             enough: (Int) -> Boolean,
         ): Found {
             var last = Found(emptyList(), emptyList())
@@ -252,7 +240,7 @@ class ActionRunner
                         actionNodes
                             .matches(windows, selector, tool)
                             .sortedWith(compareBy({ it.bounds.top }, { it.bounds.left }))
-                    val matches = if (eachRowOnce && tool != null) rowsOf(windows, sorted, tool) else sorted
+                    val matches = if (tool != null) rowsOf(windows, sorted, tool) else sorted
                     last = Found(windows, matches)
                     val done = enough(matches.size)
                     if (!done) delay(POLL_INTERVAL_MS)
@@ -304,7 +292,10 @@ class ActionRunner
         private fun filled(
             selector: ActionSelector,
             values: Map<String, String>,
-        ) = selector.copy(value = fillTemplate(selector.value, values))
+        ) = selector.copy(
+            value = fillTemplate(selector.value, values),
+            index = selector.index?.let { fillTemplate(it, values) },
+        )
 
         private fun filled(
             value: JsonElement,

@@ -41,6 +41,7 @@ class ActionToolsIntegrationTest {
     private var looksBeforeWarning = 0
     private var noteOf: (Int) -> String = { "note $it" }
     private var done = 0
+    private var switches = 1
     private val opened = mutableListOf<String>()
 
     @BeforeEach
@@ -94,6 +95,7 @@ class ActionToolsIntegrationTest {
                 node("state", text = if (flow in switchedOn) "$flow is on" else "Off"),
                 node("switch_$flow", clickable = true, contentDescription = switchLabel),
                 node("plain_a", clickable = true),
+                node("other", clickable = true, contentDescription = if (switches > 1) switchLabel else null),
                 node("done", clickable = true, contentDescription = "Done"),
             ),
         )
@@ -175,7 +177,12 @@ class ActionToolsIntegrationTest {
         startLearning("Test flow")
         ok("click_node", "node_id" to "row_0")
         ok("click_node", "node_id" to "switch_Test flow")
-        ok("learn_save", "verify_by" to "text", "verify_value" to "Test flow is on")
+        ok(
+            "learn_save",
+            "verify_by" to "text",
+            "verify_value" to "Test flow is on",
+            "index_steps" to mapOf("1" to "which_flow", "2" to "which_switch"),
+        )
     }
 
     @Test
@@ -280,16 +287,58 @@ class ActionToolsIntegrationTest {
                 client.learnSwitchOn()
                 flows = listOf("Water plants", "Test flow", "Water plants")
                 opened.clear()
-                val run = arrayOf("name" to "switch_on", "arguments" to mapOf("flow" to "Water plants"))
+                val water = mapOf("flow" to "Water plants")
 
-                val text = client.refused("run_action", *run)
+                val text = client.refused("run_action", "name" to "switch_on", "arguments" to water)
+                assertTrue(text.contains("'which_flow' set to the number"), text)
                 assertTrue(text.contains("0: Water plants, note 0\n1: Water plants, note 2"), text)
-                client.refused("run_action", *run, "index" to 2)
-                client.refused("run_action", *run, "index" to -1)
+                listOf("2", "-1", "x").forEach { number ->
+                    val wrong = water + ("which_flow" to number)
+                    client.refused("run_action", "name" to "switch_on", "arguments" to wrong)
+                }
                 assertEquals(emptyList<String>(), opened)
 
-                client.ok("run_action", *run, "index" to 1)
+                client.ok("run_action", "name" to "switch_on", "arguments" to water + ("which_flow" to "1"))
                 assertEquals(listOf("row_2"), opened)
+                assertTrue(client.ok("list_actions").contains("\"indexes\":[\"which_flow\",\"which_switch\"]"))
+            }
+        }
+
+    @Test
+    fun `each step has its own index, and a saved step gets one without being recorded again`() =
+        runTest {
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.startLearning("Test flow")
+                client.ok("click_node", "node_id" to "row_0")
+                client.ok("click_node", "node_id" to "switch_Test flow")
+                val verify = arrayOf("verify_by" to "text", "verify_value" to "Test flow is on")
+                client.ok("learn_save", *verify)
+                flows = listOf("Water plants", "Water plants")
+                switches = 2
+                opened.clear()
+                val water = mapOf("flow" to "Water plants")
+
+                val text = client.refused("run_action", "name" to "switch_on", "arguments" to water)
+                assertTrue(text.contains("takes no number"), text)
+
+                showFlow("Test flow")
+                client.ok(
+                    "learn_start",
+                    "name" to "switch_on",
+                    "parameters" to mapOf("flow" to "Test flow"),
+                    "from_step" to 3,
+                )
+                listOf("3" to "a", "1" to "flow").forEach { mark ->
+                    client.refused("learn_save", *verify, "index_steps" to mapOf(mark))
+                }
+                client.refused("learn_save", *verify, "index_steps" to mapOf("1" to "which", "2" to "which"))
+                client.ok("learn_save", *verify, "index_steps" to mapOf("1" to "which_flow", "2" to "which_switch"))
+                switchedOn.clear()
+
+                val numbers = mapOf("which_flow" to "1", "which_switch" to "0")
+                client.ok("run_action", "name" to "switch_on", "arguments" to water + numbers)
+                assertEquals(listOf("row_1"), opened)
+                assertEquals(listOf("Water plants"), switchedOn)
             }
         }
 

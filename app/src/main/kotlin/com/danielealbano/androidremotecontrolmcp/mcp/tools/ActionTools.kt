@@ -47,16 +47,9 @@ fun registerActionTools(
             stringMapProperty(
                 ActionToolHandlers.ARGUMENTS,
                 "The value of each parameter of the action, by name, and \"true\" or \"false\" for its options, " +
-                    "which are off when left out",
+                    "which are off when left out. Leave out its indexes at first: when several nodes match, the " +
+                    "error lists them with the number to give, such as \"1\"",
             )
-            putJsonObject(ActionToolHandlers.INDEX) {
-                put("type", "integer")
-                put(
-                    "description",
-                    "Which one to act on when several match, counted from 0 down the screen. Leave it out first: " +
-                        "the error then lists the matches",
-                )
-            }
         },
     ) { handlers.runAction(it) }
     add(
@@ -110,6 +103,11 @@ private fun registerLearnTools(
                 "Steps for something the app does not always show, such as a warning: the option that allows each, " +
                     "by step number (e.g. {\"3\": \"accept\"}). A run skips the step when the app does not show it, " +
                     "and stops there when it does and the option is not true",
+            )
+            stringMapProperty(
+                ActionToolHandlers.INDEX_STEPS,
+                "Steps whose node may have several matches later, such as rows of the same name: the argument that " +
+                    "says which one, by step number (e.g. {\"2\": \"which_contact\", \"5\": \"which_chat\"})",
             )
         },
     ) { handlers.learnSave(it) }

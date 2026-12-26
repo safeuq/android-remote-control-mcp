@@ -51,17 +51,38 @@ The run tells the two screens apart by their nodes, and skips the step only afte
 
 ### When several nodes match
 
-Two rows of a list may have the same name. The first step whose node is named by a parameter then stops before it touches anything, with an error that lists the matches from the top of the screen down, each row once, with its texts:
+Two contacts may have the same name, and so may two chats of one of them. Any step can take the number of the match to act on, under a name that you choose in `index_steps` of `android_learn_save`:
 
-```text
-2 match, and nothing was touched. [...]
-0: Charge alarm, 2 running fibers
-1: Charge alarm
+```json
+{
+  "verify_by": "text",
+  "verify_value": "Message sent",
+  "index_steps": { "2": "which_contact", "5": "which_chat" }
+}
 ```
 
-Run the action again with `index` set to the one you mean, `1` for the second. Only what is on screen is counted, since a run does not scroll, so a match further down the list is not in the error and has no index, and with a single match on screen the run just uses it. A step that scrolls to a node or is optional takes no `index`. The order can change, for example after a row is deleted, so run without `index` again before the next one.
+`android_list_actions` then gives both names in the `indexes` of the action. Leave them out at first: with a single match on screen the step just uses it, and with several it stops before it touches anything, with an error that lists them from the top of the screen down, each row once, with its texts:
 
-To repair an action after the app changed, call `android_learn_start` with the same `name`, values for all its `parameters` and `from_step`, the number of the step that failed, then do the rest of the task from the screen shown and save it again. With `from_step` 1 the whole action is recorded again, and the old version stays until it is saved. Steps that are kept also keep their option, while the ones recorded again lose it, and `android_learn_start` names them so that you can give them in `optional_steps` again.
+```text
+2 match, and this step touched nothing. Run the action again with 'which_contact' set to the number of the one you mean. [...]
+0: Anna, Work
+1: Anna, Family
+```
+
+Run the action again with the number among its `arguments`:
+
+```json
+{
+  "name": "open_chat",
+  "arguments": { "contact": "Anna", "chat": "Trip", "which_contact": "1" }
+}
+```
+
+Only what is on screen is counted, since a run does not scroll, so a match further down the list is not in the error and has no number. The order can change, for example after a row is deleted, so leave the number out again before the next run. A step that scrolls to a node takes no number, and a step saved without a name in `index_steps` stops at several matches too, but cannot be told which one.
+
+To add names to an action that is already saved, open the screen its task ends on, call `android_learn_start` with `from_step` one more than its number of steps, and save it again with `index_steps`: no step is recorded again.
+
+To repair an action after the app changed, call `android_learn_start` with the same `name`, values for all its `parameters` and `from_step`, the number of the step that failed, then do the rest of the task from the screen shown and save it again. With `from_step` 1 the whole action is recorded again, and the old version stays until it is saved. Steps that are kept also keep their option and index, while the ones recorded again lose them, and `android_learn_start` names those so that you can give them in `optional_steps` and `index_steps` again.
 
 A step works only while its tool is turned on in Settings, MCP Tools, and an action never does what the tools it is made of could not do.
 
@@ -70,10 +91,10 @@ A step works only while its tool is turned on in Settings, MCP Tools, and an act
 | Tool | Parameters | Result |
 |---|---|---|
 | `android_learn_start` | `name`, of lowercase letters, digits and underscores, `description` and `package_id` for a new action, `parameters`, optional, an object of example values, `from_step`, optional, to repair a saved action | A confirmation |
-| `android_learn_save` | `verify_by`, one of `text`, `content_desc`, `resource_id` and `class_name`, `verify_value`, matched when contained, ignoring case, `optional_steps`, optional, an object with the option of each step that is not always needed | The recorded steps, by tool and selector criteria |
+| `android_learn_save` | `verify_by`, one of `text`, `content_desc`, `resource_id` and `class_name`, `verify_value`, matched when contained, ignoring case, `optional_steps`, optional, an object with the option of each step that is not always needed, `index_steps`, optional, an object with the name for the number of the match of each step that may have several | The recorded steps, by tool and selector criteria |
 | `android_learn_cancel` | | A confirmation |
-| `android_list_actions` | `package_id`, optional | A JSON array of actions with `name`, `description`, `package_id`, `parameters` and, when it has some, `options` |
-| `android_run_action` | `name`, `arguments`, an object with a value for each parameter and `"true"` or `"false"` for the options, `index`, optional, which one of several matches to act on, counted from 0 | A confirmation, or the step that failed and why |
+| `android_list_actions` | `package_id`, optional | A JSON array of actions with `name`, `description`, `package_id`, `parameters` and, when it has some, `options` and `indexes` |
+| `android_run_action` | `name`, `arguments`, an object with a value for each parameter and `"true"` or `"false"` for the options, and for the indexes the number of the match to act on, counted from 0, such as `"1"` | A confirmation, or the step that failed and why |
 | `android_delete_action` | `name` | A confirmation |
 
 ## What is stored

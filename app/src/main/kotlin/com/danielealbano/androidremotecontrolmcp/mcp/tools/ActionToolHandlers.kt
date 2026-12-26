@@ -1,8 +1,8 @@
 package com.danielealbano.androidremotecontrolmcp.mcp.tools
 
 import com.danielealbano.androidremotecontrolmcp.mcp.McpToolException
-import com.danielealbano.androidremotecontrolmcp.services.actions.ActionInput
 import com.danielealbano.androidremotecontrolmcp.services.actions.ActionSelector
+import com.danielealbano.androidremotecontrolmcp.services.actions.ActionStep
 import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedAction
 import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedActionStore
 import com.danielealbano.androidremotecontrolmcp.services.actions.Recording
@@ -28,7 +28,7 @@ internal class ActionToolHandlers(
         val examples = realValues(arguments, PARAMETERS)
         requireUsableExamples(examples)
         val saved = deps.store.find(name)
-        val fromStep = optionalInt(arguments, FROM_STEP)
+        val fromStep = optionalFromStep(arguments)
         return deps.runner.exclusively {
             if (fromStep == null) {
                 recordNew(name, saved, examples, arguments)
@@ -71,7 +71,7 @@ internal class ActionToolHandlers(
         fromStep: Int,
     ): CallToolResult {
         if (saved == null) throw McpToolException.InvalidParams("There is no action '$name'")
-        requireSameParameters(saved, examples)
+        requireSameParameters(saved, examples.keys)
         if (fromStep !in 1..saved.steps.size + 1) {
             throw McpToolException.InvalidParams("'$FROM_STEP' must be between 1 and ${saved.steps.size + 1}")
         }
@@ -79,24 +79,30 @@ internal class ActionToolHandlers(
         deps.recorder.start(Recording(name, saved.description, saved.packageId, examples, kept))
         return McpToolUtils.textResult(
             "Recording '$name' again from step $fromStep, with ${kept.size} steps kept. Do the rest of the task from " +
-                "the screen shown now, then call learn_save." + droppedOptions(saved, fromStep),
+                "the screen shown now, then call learn_save." + droppedMarks(saved, fromStep),
         )
     }
 
-    /** Tells which options the steps to be recorded again had, since a step saved without its option always runs. */
-    private fun droppedOptions(
+    /** Tells the options and indexes of the steps to be recorded again: a step saved without its option always runs. */
+    private fun droppedMarks(
         saved: LearnedAction,
         fromStep: Int,
     ): String {
-        val dropped =
-            saved.steps.withIndex().drop(fromStep - 1).mapNotNull { (index, step) ->
-                step.option?.let { "${index + 1} (${step.tool}, $it)" }
+        fun dropped(
+            key: String,
+            nameOf: (ActionStep) -> String?,
+        ): String {
+            val steps =
+                saved.steps.withIndex().drop(fromStep - 1).mapNotNull { (index, step) ->
+                    nameOf(step)?.let { "${index + 1} (${step.tool}, $it)" }
+                }
+            return if (steps.isEmpty()) {
+                ""
+            } else {
+                " These steps were in $key, so give them again: ${steps.joinToString()}."
             }
-        return if (dropped.isEmpty()) {
-            ""
-        } else {
-            " These steps were optional, so give them in $OPTIONAL_STEPS again: ${dropped.joinToString()}."
         }
+        return dropped(OPTIONAL_STEPS) { it.optionName } + dropped(INDEX_STEPS) { it.indexName }
     }
 
     suspend fun learnSave(arguments: JsonObject?): CallToolResult {
@@ -105,11 +111,13 @@ internal class ActionToolHandlers(
             throw McpToolException.InvalidParams("'$VERIFY_BY' must be one of: ${SELECTOR_CRITERIA.joinToString()}")
         }
         val verify = ActionSelector(by, requireNonEmpty(arguments, VERIFY_VALUE), exactMatch = false)
-        val action = deps.recorder.save(verify, optionalSteps(arguments), deps.store)
+        val options = stepNames(arguments, OPTIONAL_STEPS)
+        val action = deps.recorder.save(verify, options, stepNames(arguments, INDEX_STEPS), deps.store)
         val steps =
             action.steps.mapIndexed { index, step ->
                 "${index + 1}. ${step.tool}" + step.target?.let { " by ${it.by}" }.orEmpty() +
-                    step.option?.let { ", only with $it" }.orEmpty()
+                    step.optionName?.let { ", only with $it" }.orEmpty() +
+                    step.indexName?.let { ", match number in $it" }.orEmpty()
             }
         return McpToolUtils.textResult("Saved '${action.name}':\n${steps.joinToString("\n")}")
     }
@@ -133,6 +141,9 @@ internal class ActionToolHandlers(
                             if (action.options.isNotEmpty()) {
                                 put(OPTIONS, JsonArray(action.options.map(::JsonPrimitive)))
                             }
+                            if (action.indexes.isNotEmpty()) {
+                                put(INDEXES, JsonArray(action.indexes.map(::JsonPrimitive)))
+                            }
                         },
                     )
                 }
@@ -146,35 +157,40 @@ internal class ActionToolHandlers(
             deps.store.find(name)
                 ?: throw McpToolException.InvalidParams("There is no action '$name': list_actions gives the saved ones")
         val given = realValues(arguments, ARGUMENTS)
-        val values = given - action.options
-        requireSameParameters(action, values)
-        val switchedOn = action.options.filterTo(HashSet()) { isOn(it, given[it]) }
-        val index = optionalInt(arguments, INDEX)
-        if (index != null && (index < 0 || action.pickingStep < 0)) {
-            throw McpToolException.InvalidParams(
-                "'$INDEX' counts from 0, and only for an action with a parameter that names what to act on",
-            )
-        }
-        return deps.runner.run(action, ActionInput(values, switchedOn, index), registrar::handlerOf)
+        requireSameParameters(action, given.keys - action.options - action.indexes)
+        action.options.forEach { requireSwitch(it, given[it]) }
+        action.indexes.forEach { requireIndex(it, given[it]) }
+        return deps.runner.run(action, given, registrar::handlerOf)
     }
 
-    private fun isOn(
-        option: String,
+    private fun requireIndex(
+        name: String,
         value: String?,
-    ): Boolean =
-        if (value == null) {
-            false
-        } else {
-            value.toBooleanStrictOrNull() ?: throw McpToolException.InvalidParams("'$option' must be true or false")
+    ) {
+        if (value != null && (value.toIntOrNull() ?: -1) < 0) {
+            throw McpToolException.InvalidParams("'$name' must be a whole number, counted from 0")
         }
+    }
 
-    /** The option of each step given as optional, by the step's place counted from 0. */
-    private fun optionalSteps(arguments: JsonObject?): Map<Int, String> =
-        realValues(arguments, OPTIONAL_STEPS)
-            .onEach { (_, option) -> LearnedActionStore.requireValidName("option name", option) }
+    private fun requireSwitch(
+        name: String,
+        value: String?,
+    ) {
+        if (value != null && value.toBooleanStrictOrNull() == null) {
+            throw McpToolException.InvalidParams("'$name' must be true or false")
+        }
+    }
+
+    /** The name each step is given in the object [key], by the step's place counted from 0. */
+    private fun stepNames(
+        arguments: JsonObject?,
+        key: String,
+    ): Map<Int, String> =
+        realValues(arguments, key)
+            .onEach { (_, name) -> LearnedActionStore.requireValidName("name in $key", name) }
             .mapKeys { (step, _) ->
                 step.toIntOrNull()?.minus(1)
-                    ?: throw McpToolException.InvalidParams("'$step' in $OPTIONAL_STEPS is not the number of a step")
+                    ?: throw McpToolException.InvalidParams("'$step' in $key is not the number of a step")
             }
 
     fun deleteAction(arguments: JsonObject?): CallToolResult {
@@ -205,22 +221,21 @@ internal class ActionToolHandlers(
 
     private fun requireSameParameters(
         action: LearnedAction,
-        values: Map<String, String>,
+        names: Set<String>,
     ) {
-        if (values.keys != action.parameters.toSet()) {
+        if (names != action.parameters.toSet()) {
             val expected = action.parameters.ifEmpty { listOf("none") }.joinToString()
-            val options = if (action.options.isEmpty()) "" else ", and these options: ${action.options.joinToString()}"
-            throw McpToolException.InvalidParams("'${action.name}' takes exactly these parameters: $expected$options")
+            val extra = (action.options + action.indexes).joinToString().ifEmpty { "none" }
+            throw McpToolException.InvalidParams(
+                "'${action.name}' takes exactly these parameters: $expected. It may also be given: $extra",
+            )
         }
     }
 
-    private fun optionalInt(
-        arguments: JsonObject?,
-        key: String,
-    ): Int? {
-        val element = arguments?.get(key) ?: return null
+    private fun optionalFromStep(arguments: JsonObject?): Int? {
+        val element = arguments?.get(FROM_STEP) ?: return null
         return (element as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
-            ?: throw McpToolException.InvalidParams("'$key' must be a whole number")
+            ?: throw McpToolException.InvalidParams("'$FROM_STEP' must be a whole number")
     }
 
     private fun requireNonEmpty(
@@ -240,7 +255,8 @@ internal class ActionToolHandlers(
         const val FROM_STEP = "from_step"
         const val OPTIONS = "options"
         const val OPTIONAL_STEPS = "optional_steps"
-        const val INDEX = "index"
+        const val INDEXES = "indexes"
+        const val INDEX_STEPS = "index_steps"
         const val VERIFY_BY = "verify_by"
         const val VERIFY_VALUE = "verify_value"
         val SELECTOR_CRITERIA = listOf("text", "content_desc", "resource_id", "class_name")

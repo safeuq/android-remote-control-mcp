@@ -28,16 +28,15 @@ class LearnedActionTest {
 
     @Test
     fun `an optional step waits for each optional step after it and for the first that is always done`() {
-        val first = ActionStep("click_node", ActionSelector("text", "Allow {flow}"), option = "accept")
+        val first = ActionStep("click_node", ActionSelector("text", "Allow {flow}"), option = "{accept}")
         val second = first.copy(target = ActionSelector("text", "Really"))
         val open = action.steps.single()
         val steps = listOf(first, second, open.copy(tool = "scroll_to_node"), open)
 
         assertEquals(listOf(second, steps[2]), action.copy(steps = steps).nextWithout(0))
         assertEquals(listOf(action.verify), action.copy(steps = steps.take(2)).nextWithout(1)?.map { it.target })
+        assertEquals(setOf("accept"), action.copy(steps = steps).options)
         assertNull(action.copy(steps = listOf(first, ActionStep("press_back"))).nextWithout(0))
-        // Neither an optional step nor a scroll picks what the action is about
-        assertEquals(steps.lastIndex, action.copy(steps = steps).pickingStep)
     }
 
     @Test
