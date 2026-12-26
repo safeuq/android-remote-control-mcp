@@ -7,15 +7,15 @@
 
 **Phone app** (your fork, new branch on top of `feat/learned-actions`)
 - **Mobile data:** connections that arrive over it are refused in every option, before anything is read. Wi-Fi, hotspot, tethering and VPN such as Tailscale are allowed.
-- With Auto discovery, the server isn't tied to one address, so a changed address or a Wi-Fi drop doesn't stop it. Specific IP still depends on its address.
+- With Auto-discovery, the server isn't tied to one address, so a changed address or a Wi-Fi drop doesn't stop it. Specific IP still depends on its address.
 - **Binding address** in Settings → General becomes a dropdown with four options:
-  - **Auto discovery** (new, the default for new installs): listens on all networks and announces the phone, so the plugin finds it.
+  - **Auto-discovery** (new, the default for new installs): listens on all networks and announces the phone, so the plugin finds it.
   - **Localhost**, **Network** and **Specific IP**: listen as they do today, with no announcement.
 - Below the dropdown it shows where the phone can be reached now, e.g. `192.168.0.102`. The adb setting stays and also accepts `auto_discovery`.
 - The app's internet tunnels keep working.
-- **Announcement** (Auto discovery only): the phone announces its device name, a permanent ID and its port, only while the server runs.
+- **Announcement** (Auto-discovery only): the phone announces its device name, a permanent ID and its port, only while the server runs.
 - **Device name:** you can rename the device in Settings → General. It starts as the phone's model. The new name shows up in scans, and approvals stay valid because they are tied to the permanent ID, not the name.
-- **HTTPS** is always on with Auto discovery, with the app's own certificate. The other options keep today's HTTPS switch.
+- **HTTPS** is always on with Auto-discovery, with the app's own certificate. The other options keep today's HTTPS switch.
 - **Approval:** the phone shows the computer's name and a 6-digit code, with Allow and Deny. The code comes from the certificate and random numbers from both sides, so a fake phone can't prepare a match.
 - Each approved computer gets its own token. They are listed under Settings → Access, where you can remove them. Today's shared token and OAuth stay for the other options.
 - **Notification:** shown while the server runs, with the address and a **Stop** button. After Stop, the server stays off until you start it.
@@ -34,5 +34,5 @@
 - [ ] App: announcement, device name, HTTPS, approval
 - [ ] Plugin script, with tests for a fake phone, a changed address and several phones
 - [ ] Full checks and docs, then push both branches and open the plugin's pull request
-- [ ] Install on the Redmi and switch it to Auto discovery. Test approval, Stop, a rename, a changed address and the Automate action
+- [ ] Install on the Redmi and switch it to Auto-discovery. Test approval, Stop, a rename, a changed address and the Automate action
 - [ ] After you merge: update the plugin, then remove the old `android-redmi` entry and the old token
