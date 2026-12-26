@@ -16,6 +16,10 @@
     <string name="notification_auto_stop_title">MCP Server Stopped</string>
     <!-- Text of the notification shown after the MCP Server stopped by itself because nobody used it; %1$s is the auto-stop time set by the user, such as "30 minutes" or "1 hour" -->
     <string name="notification_auto_stop_body">It was not used for the time you set (%1$s). Tap to open the app.</string>
+    <!-- Title of the notification shown when an AI agent wants to open a file and the app lacks Android's "All files access" permission; use Android's own name of that permission in your language -->
+    <string name="notification_all_files_access_title">All files access needed</string>
+    <!-- Text of the notification shown when an AI agent wants to open a file and the app lacks Android's "All files access" permission; tapping it opens Android's page with the switch for it -->
+    <string name="notification_all_files_access_body">An AI agent wants to open a file in another app. Tap to give access.</string>
     <!-- Title of the notification shown while the Event Channel runs -->
     <string name="notification_event_channel_title">Event Channel Running</string>
 
@@ -211,6 +215,8 @@
     <string name="mcp_tool_send_intent">Send Intent</string>
     <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; opens a link or address (URI) in the app that handles it -->
     <string name="mcp_tool_open_uri">Open URI</string>
+    <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; opens a file of the device in another app -->
+    <string name="mcp_tool_open_file">Open File in App</string>
     <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; lists the phone's notifications -->
     <string name="mcp_tool_notification_list">Notification List</string>
     <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; opens a notification -->
@@ -608,6 +614,8 @@
     <string name="tool_call_action_send_intent">Sending an Android intent</string>
     <!-- Active tool banner: Opens an address without showing it in the banner. -->
     <string name="tool_call_action_open_uri">Opening a link</string>
+    <!-- Active tool banner: Opens a file of the device in another app without showing its name in the banner. -->
+    <string name="tool_call_action_open_file">Opening a file in an app</string>
     <!-- Active tool banner: Lists received notifications without displaying their contents. -->
     <string name="tool_call_action_notification_list">Listing notifications</string>
     <!-- Active tool banner: Opens one received notification, which launches its app, which is not the same as opening the notification shade (tool_call_action_open_notifications). A status that describes what the AI agent is doing now, never an instruction to the user. -->

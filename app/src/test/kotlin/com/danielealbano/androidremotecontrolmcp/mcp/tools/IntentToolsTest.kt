@@ -1,13 +1,17 @@
 package com.danielealbano.androidremotecontrolmcp.mcp.tools
 
 import com.danielealbano.androidremotecontrolmcp.mcp.McpToolException
+import com.danielealbano.androidremotecontrolmcp.privacy.PlaceholderSubstitutor
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
 import com.danielealbano.androidremotecontrolmcp.services.intents.SendIntentRequest
+import com.danielealbano.androidremotecontrolmcp.services.intents.SharedFileOpener
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
+import io.mockk.verify
 import io.modelcontextprotocol.kotlin.sdk.types.TextContent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
@@ -17,6 +21,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
@@ -466,6 +471,23 @@ class IntentToolsTest {
                     )
                 }
             }
+    }
+
+    @Test
+    fun `open_file opens the real name behind a placeholder and never returns it`() {
+        val opener = mockk<SharedFileOpener>(relaxed = true)
+        val substitutor = mockk<PlaceholderSubstitutor>()
+        every { substitutor.substitute("Download/NAME#a1b2c.pdf") } returns "Download/Jane.pdf"
+        val arguments =
+            buildJsonObject {
+                put("path", "Download/NAME#a1b2c.pdf")
+                put("app", "com.example.app")
+            }
+
+        val result = OpenFileHandler(opener, substitutor).execute(arguments)
+
+        verify { opener.open("Download/Jane.pdf", "com.example.app", null, null) }
+        assertFalse((result.content[0] as TextContent).text.contains("Jane"))
     }
 
     // ─── OpenUriHandler ──────────────────────────────────────────────────

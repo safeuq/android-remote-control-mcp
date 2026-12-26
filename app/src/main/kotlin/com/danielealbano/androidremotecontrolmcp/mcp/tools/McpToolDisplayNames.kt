@@ -225,6 +225,7 @@ internal val ALL_TOOL_CATEGORIES: List<ToolCategory> =
             listOf(
                 ToolEntry("send_intent", R.string.mcp_tool_send_intent, R.string.tool_call_action_send_intent),
                 ToolEntry("open_uri", R.string.mcp_tool_open_uri, R.string.tool_call_action_open_uri),
+                ToolEntry("open_file", R.string.mcp_tool_open_file, R.string.tool_call_action_open_file),
             ),
         ),
         ToolCategory(

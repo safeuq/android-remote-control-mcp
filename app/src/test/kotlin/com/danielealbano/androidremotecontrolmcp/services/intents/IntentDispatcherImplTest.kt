@@ -69,6 +69,7 @@ class IntentDispatcherImplTest {
             anyConstructed<Intent>().putExtra(any<String>(), any<ArrayList<String>>())
         } returns mockk()
 
+        every { mockContext.packageName } returns "com.example.arc"
         every { mockContext.startActivity(any()) } just Runs
         every { mockContext.sendBroadcast(any()) } just Runs
         every { mockContext.startService(any()) } returns mockk()
@@ -83,6 +84,20 @@ class IntentDispatcherImplTest {
     fun tearDown() {
         unmockkAll()
     }
+
+    @Test
+    fun `sendIntent never hands out the shared files of the app`() =
+        runTest {
+            listOf("com.example.arc.sharedfiles", "0@com.example.arc.sharedfiles").forEach { authority ->
+                val uri = "content://$authority/shared/"
+                every { Uri.parse(uri) } returns mockk { every { this@mockk.authority } returns authority }
+
+                val result = dispatcher.sendIntent(SendIntentRequest(type = "activity", data = uri))
+
+                assertTrue(result.exceptionOrNull() is IllegalArgumentException)
+            }
+            verify(exactly = 0) { mockContext.startActivity(any()) }
+        }
 
     // ─── sendIntent extras tests ─────────────────────────────────────────
 

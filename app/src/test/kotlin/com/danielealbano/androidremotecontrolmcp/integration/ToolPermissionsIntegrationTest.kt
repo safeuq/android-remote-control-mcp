@@ -323,6 +323,7 @@ class ToolPermissionsIntegrationTest {
                 "save_camera_video",
                 "send_intent",
                 "open_uri",
+                "open_file",
                 "notification_list",
                 "notification_open",
                 "notification_dismiss",

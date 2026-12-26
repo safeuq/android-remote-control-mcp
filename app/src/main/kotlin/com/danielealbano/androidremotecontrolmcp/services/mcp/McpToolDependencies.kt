@@ -18,6 +18,7 @@ import com.danielealbano.androidremotecontrolmcp.services.actions.LearnedActionS
 import com.danielealbano.androidremotecontrolmcp.services.apps.AppManager
 import com.danielealbano.androidremotecontrolmcp.services.camera.CameraProvider
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
+import com.danielealbano.androidremotecontrolmcp.services.intents.SharedFileOpener
 import com.danielealbano.androidremotecontrolmcp.services.location.LocationProvider
 import com.danielealbano.androidremotecontrolmcp.services.notifications.NotificationProvider
 import com.danielealbano.androidremotecontrolmcp.services.power.ScreenWaker
@@ -78,6 +79,7 @@ class DeviceToolDeps
         val appManager: AppManager,
         val cameraProvider: CameraProvider,
         val intentDispatcher: IntentDispatcher,
+        val sharedFileOpener: SharedFileOpener,
         val locationProvider: LocationProvider,
         val screenWaker: ScreenWaker,
     )

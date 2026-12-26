@@ -67,6 +67,7 @@ class McpToolRegistrationTest {
                 deps.appManager,
                 deps.cameraProvider,
                 deps.intentDispatcher,
+                deps.sharedFileOpener,
                 deps.locationProvider,
                 deps.screenWaker,
             ),

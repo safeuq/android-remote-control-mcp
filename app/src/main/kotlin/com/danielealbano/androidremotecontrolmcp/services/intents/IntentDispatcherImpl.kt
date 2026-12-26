@@ -63,7 +63,13 @@ class IntentDispatcherImpl
             }
 
             if (request.data != null) {
-                intent.data = Uri.parse(request.data)
+                val data = Uri.parse(request.data)
+                // The app may pass on access to its own files, so a caller could hand out the whole shared storage.
+                // Android accepts a user in front of the authority, as in 0@authority
+                require(data.authority?.substringAfterLast('@') != SharedFileOpener.authority(context)) {
+                    "The files of this app cannot be sent with an intent: open_file opens a shared file in an app"
+                }
+                intent.data = data
             }
 
             if (request.component != null) {

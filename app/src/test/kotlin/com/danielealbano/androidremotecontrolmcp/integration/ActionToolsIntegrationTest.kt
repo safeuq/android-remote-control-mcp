@@ -12,6 +12,7 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
+import io.mockk.verify
 import io.modelcontextprotocol.kotlin.sdk.client.Client
 import io.modelcontextprotocol.kotlin.sdk.types.TextContent
 import kotlinx.coroutines.test.runTest
@@ -167,6 +168,29 @@ class ActionToolsIntegrationTest {
                 assertEquals(listOf("Test flow", "Water plants"), switchedOn)
                 assertTrue(client.ok("list_actions", "package_id" to PACKAGE).contains("\"parameters\":[\"flow\"]"))
                 assertEquals("[]", client.ok("list_actions", "package_id" to "com.other"))
+            }
+        }
+
+    @Test
+    fun `opening a file is a step whose path takes a parameter`() =
+        runTest {
+            every { deps.sharedFileOpener.open(any(), PACKAGE, null, null) } answers {
+                showFlow(firstArg<String>().removePrefix("Download/").removeSuffix(".flo"))
+            }
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.ok(
+                    "learn_start",
+                    "name" to "import",
+                    "description" to "Import a flow",
+                    "package_id" to PACKAGE,
+                    "parameters" to mapOf("flow" to "Test flow"),
+                )
+                client.ok("open_file", "path" to "Download/Test flow.flo", "app" to PACKAGE)
+                client.ok("learn_save", "verify_by" to "text", "verify_value" to "Test flow")
+
+                client.ok("run_action", "name" to "import", "arguments" to mapOf("flow" to "Water plants"))
+
+                verify { deps.sharedFileOpener.open("Download/Water plants.flo", PACKAGE, null, null) }
             }
         }
 

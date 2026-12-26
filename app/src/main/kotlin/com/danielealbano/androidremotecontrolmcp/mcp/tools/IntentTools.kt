@@ -2,8 +2,10 @@ package com.danielealbano.androidremotecontrolmcp.mcp.tools
 
 import com.danielealbano.androidremotecontrolmcp.data.model.ToolPermissionsConfig
 import com.danielealbano.androidremotecontrolmcp.mcp.McpToolException
+import com.danielealbano.androidremotecontrolmcp.privacy.PlaceholderSubstitutor
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
 import com.danielealbano.androidremotecontrolmcp.services.intents.SendIntentRequest
+import com.danielealbano.androidremotecontrolmcp.services.intents.SharedFileOpener
 import com.danielealbano.androidremotecontrolmcp.utils.Logger
 import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
 import io.modelcontextprotocol.kotlin.sdk.types.ToolSchema
@@ -313,12 +315,84 @@ class OpenUriHandler
     }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// open_file
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * MCP tool handler for `open_file`.
+ *
+ * Opens a file of the shared storage in another app, asking the user for "All files access" when it is missing.
+ *
+ * **Input**: `{ "path": "Download/report.pdf", "app": "com.example.reader" }`
+ */
+class OpenFileHandler
+    @Inject
+    constructor(
+        private val sharedFileOpener: SharedFileOpener,
+        private val substitutor: PlaceholderSubstitutor,
+    ) {
+        fun execute(arguments: JsonObject?): CallToolResult {
+            val path = McpToolUtils.requireString(arguments, "path")
+            val app = McpToolUtils.requireString(arguments, "app")
+            val activity = McpToolUtils.optionalString(arguments, "activity", "").ifEmpty { null }
+            val mimeType = McpToolUtils.optionalString(arguments, "mime_type", "").ifEmpty { null }
+            // With Privacy Mode on the name may hold placeholders: the real one is never returned
+            sharedFileOpener.open(substitutor.substitute(path), app, activity, mimeType)
+            return McpToolUtils.textResult("Sent '$path' to $app: read the screen to see whether the app opened it")
+        }
+
+        fun register(
+            registrar: LoggedToolRegistrar,
+            toolNamePrefix: String,
+        ) {
+            registrar.addTool(
+                toolName = TOOL_NAME,
+                name = "$toolNamePrefix$TOOL_NAME",
+                description =
+                    "Open a file of the device's shared storage in an app, which can then read that file. Works " +
+                        "also for files outside the storage locations the file tools can use, except those under " +
+                        "Android/data and Android/obb. Needs Android's \"All files access\": when it is missing, the " +
+                        "device asks its user for it.",
+                inputSchema =
+                    ToolSchema(
+                        properties =
+                            buildJsonObject {
+                                putJsonObject("path") {
+                                    put("type", "string")
+                                    put("description", "Path in the shared storage, like Download/report.pdf")
+                                }
+                                putJsonObject("app") {
+                                    put("type", "string")
+                                    put("description", "Package name of the app that opens the file")
+                                }
+                                putJsonObject("activity") {
+                                    put("type", "string")
+                                    put("description", "Class of the app's screen that opens it, like .ImportActivity")
+                                }
+                                putJsonObject("mime_type") {
+                                    put("type", "string")
+                                    put("description", "Type of the file. Default: by the file's extension")
+                                }
+                            },
+                        required = listOf("path", "app"),
+                    ),
+            ) { request -> execute(request.arguments) }
+        }
+
+        companion object {
+            const val TOOL_NAME = "open_file"
+        }
+    }
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Registration function
 // ─────────────────────────────────────────────────────────────────────────────
 
 fun registerIntentTools(
     registrar: LoggedToolRegistrar,
     intentDispatcher: IntentDispatcher,
+    sharedFileOpener: SharedFileOpener,
+    substitutor: PlaceholderSubstitutor,
     toolNamePrefix: String,
     perms: ToolPermissionsConfig,
 ) {
@@ -327,5 +401,8 @@ fun registerIntentTools(
     }
     if (perms.isToolEnabled(OpenUriHandler.TOOL_NAME)) {
         OpenUriHandler(intentDispatcher).register(registrar, toolNamePrefix)
+    }
+    if (perms.isToolEnabled(OpenFileHandler.TOOL_NAME)) {
+        OpenFileHandler(sharedFileOpener, substitutor).register(registrar, toolNamePrefix)
     }
 }

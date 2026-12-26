@@ -106,7 +106,7 @@ class ActionRecorder
                         "tools, or drop the recording with learn_cancel",
                 )
             }
-            if (toolName !in NODE_TOOLS && toolName !in KEY_TOOLS) return handler(request)
+            if (toolName !in NODE_TOOLS && toolName !in SCREEN_TOOLS) return handler(request)
             return mutex.withLock {
                 val current = recording ?: return@withLock handler(request)
                 val target =
@@ -213,7 +213,9 @@ class ActionRecorder
                     "type_replace_text",
                     "type_clear_text",
                 )
-            val KEY_TOOLS = setOf("press_key", "press_back", "dismiss_keyboard")
+
+            /** Tools that act on no node, so there is none to find again. */
+            val SCREEN_TOOLS = setOf("press_key", "press_back", "dismiss_keyboard", "open_file")
 
             /** Tools that change the screen in a way a saved action cannot repeat on another screen or in one app. */
             val REFUSED_TOOLS =
@@ -249,7 +251,7 @@ class ActionRecorder
                     NodeTargetResolver.PARAM_VALUE,
                     NodeTargetResolver.PARAM_EXACT_MATCH,
                 )
-            private val TEXT_ARGUMENTS = setOf("text", "search", "new_text")
+            private val TEXT_ARGUMENTS = setOf("text", "search", "new_text", "path")
             private val LABEL_CRITERIA = setOf("text", "content_desc")
         }
     }

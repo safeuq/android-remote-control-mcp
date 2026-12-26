@@ -97,6 +97,7 @@ import com.danielealbano.androidremotecontrolmcp.services.calls.CallsManager
 import com.danielealbano.androidremotecontrolmcp.services.camera.CameraProvider
 import com.danielealbano.androidremotecontrolmcp.services.contacts.ContactsManager
 import com.danielealbano.androidremotecontrolmcp.services.intents.IntentDispatcher
+import com.danielealbano.androidremotecontrolmcp.services.intents.SharedFileOpener
 import com.danielealbano.androidremotecontrolmcp.services.location.LocationProvider
 import com.danielealbano.androidremotecontrolmcp.services.mcp.AccessibilityToolDeps
 import com.danielealbano.androidremotecontrolmcp.services.mcp.ActionToolDeps
@@ -447,7 +448,14 @@ object McpIntegrationTestHelper {
             deps.isAppListAllowed,
         )
         registerCameraTools(registrar, deps.cameraProvider, deps.fileOperationProvider, toolNamePrefix, perms)
-        registerIntentTools(registrar, deps.intentDispatcher, toolNamePrefix, perms)
+        registerIntentTools(
+            registrar,
+            deps.intentDispatcher,
+            deps.sharedFileOpener,
+            deps.placeholderSubstitutor,
+            toolNamePrefix,
+            perms,
+        )
         registerNotificationTools(
             registrar,
             deps.notificationProvider,
@@ -787,6 +795,7 @@ data class MockDependencies(
     val nodeCache: AccessibilityNodeCache,
     val screenStateSnapshotCache: ScreenStateSnapshotCache,
     val intentDispatcher: IntentDispatcher,
+    val sharedFileOpener: SharedFileOpener = mockk(relaxed = true),
     val notificationProvider: NotificationProvider,
     val locationProvider: LocationProvider,
     val screenWaker: ScreenWaker = mockk(relaxed = true),

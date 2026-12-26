@@ -94,7 +94,14 @@ class McpToolRegistration
                 AppListPermissions.status(context).allowsListing
             }
             registerCameraTools(registrar, d.cameraProvider, d.fileOperationProvider, toolNamePrefix, perms)
-            registerIntentTools(registrar, d.intentDispatcher, toolNamePrefix, perms)
+            registerIntentTools(
+                registrar,
+                d.intentDispatcher,
+                d.sharedFileOpener,
+                privacy.placeholderSubstitutor,
+                toolNamePrefix,
+                perms,
+            )
             registerNotificationTools(
                 registrar,
                 inbox.notificationProvider,
