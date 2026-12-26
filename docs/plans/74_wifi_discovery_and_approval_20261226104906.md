@@ -23,7 +23,8 @@
 
 **Plugin** (`ai-tools`, new pull request)
 - A Python script without extra packages scans, connects and passes the tools through. It replaces the address and token settings.
-- One phone: connects by itself. Several: Claude lists them, you choose, and it remembers.
+- Pairing happens in a Claude session through two MCP tools. `list_devices` scans and shows which phones are paired. `pair_device` asks a phone for approval and returns the 6-digit code at once, so Claude can show it. After Allow, the phone's tools appear in the session.
+- A paired phone connects by itself in later sessions. With several, Claude lists them, you choose, and the plugin remembers.
 - It checks the phone's certificate before sending the token. If that changed, it sends nothing and asks for approval again.
 - If the phone doesn't answer the scan, it tries the last address that worked, then the phone's VPN address. The phone tells the plugin that address while connected, so Tailscale works away from home without typing anything.
 - Tool names no longer contain the device name: `run_action`, not `android_redmi_run_action`.
@@ -32,7 +33,7 @@
 - [ ] Screen-off scan test
 - [ ] App: dropdown, refuse mobile data (with tests for each kind of network), notification with Stop
 - [ ] App: announcement, device name, HTTPS, approval
-- [ ] Plugin script, with tests for a fake phone, a changed address and several phones
+- [ ] Plugin script with `list_devices` and `pair_device`, with tests for a fake phone, a changed address and several phones
 - [ ] Full checks and docs, then push both branches and open the plugin's pull request
 - [ ] Install on the Redmi and switch it to Auto-discovery. Test approval, Stop, a rename, a changed address and the Automate action
 - [ ] After you merge: update the plugin, then remove the old `android-redmi` entry and the old token
