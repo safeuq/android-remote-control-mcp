@@ -1063,6 +1063,10 @@
         <item quantity="one">%1$d कार्रवाई</item>
         <item quantity="other">%1$d कार्रवाइयां</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d कार्रवाई, ऐप्लिकेशन इंस्टॉल नहीं है</item>
+        <item quantity="other">%1$d कार्रवाइयां, ऐप्लिकेशन इंस्टॉल नहीं है</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d कार्रवाई, बंद</item>
         <item quantity="other">%1$d कार्रवाइयां, बंद</item>
@@ -1098,8 +1102,8 @@
     <string name="apps_delete_cancel">रद्द करें</string>
     <string name="apps_delete_title_named">“%1$s” को मिटाएं?</string>
     <string name="apps_delete_title_untitled">%1$s को मिटाएं?</string>
-    <string name="apps_delete_body_one">AI एजेंट अब %1$s को नहीं चला पाएंगे. इसे वापस पाने के लिए, किसी एजेंट को इसे फिर से सीखना होगा. ऐप्लिकेशन में कुछ नहीं बदलता.</string>
-    <string name="apps_delete_body">AI एजेंट अब इन कार्रवाइयों को नहीं चला पाएंगे. इन्हें वापस पाने के लिए, किसी एजेंट को इन्हें फिर से सीखना होगा. ऐप्लिकेशन में कुछ नहीं बदलता.</string>
+    <string name="apps_delete_body_one">यह अब MCP टूल के तौर पर उपलब्ध नहीं होगी. इसे पहले जैसा नहीं किया जा सकता.</string>
+    <string name="apps_delete_body">ये अब MCP टूल के तौर पर उपलब्ध नहीं होंगी. इसे पहले जैसा नहीं किया जा सकता.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">%1$d कार्रवाई मिटाएं?</item>
         <item quantity="other">%1$d कार्रवाइयां मिटाएं?</item>

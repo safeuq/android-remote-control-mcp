@@ -1048,6 +1048,9 @@
     <plurals name="apps_action_count">
         <item quantity="other">작업 %1$d개</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="other">작업 %1$d개, 앱이 설치되지 않음</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">작업 %1$d개, 꺼짐</item>
     </plurals>
@@ -1079,8 +1082,8 @@
     <string name="apps_delete_cancel">취소</string>
     <string name="apps_delete_title_named">“%1$s”을(를) 삭제할까요?</string>
     <string name="apps_delete_title_untitled">%1$s을(를) 삭제할까요?</string>
-    <string name="apps_delete_body_one">AI 에이전트가 더 이상 %1$s을(를) 실행할 수 없습니다. 되돌리려면 에이전트가 다시 배워야 합니다. 앱 자체는 아무것도 바뀌지 않습니다.</string>
-    <string name="apps_delete_body">AI 에이전트가 더 이상 이 작업들을 실행할 수 없습니다. 되돌리려면 에이전트가 다시 배워야 합니다. 앱 자체는 아무것도 바뀌지 않습니다.</string>
+    <string name="apps_delete_body_one">더 이상 MCP 도구로 사용할 수 없습니다. 이 작업은 실행취소할 수 없습니다.</string>
+    <string name="apps_delete_body">더 이상 MCP 도구로 사용할 수 없습니다. 이 작업은 실행취소할 수 없습니다.</string>
     <plurals name="apps_delete_title">
         <item quantity="other">작업 %1$d개를 삭제할까요?</item>
     </plurals>

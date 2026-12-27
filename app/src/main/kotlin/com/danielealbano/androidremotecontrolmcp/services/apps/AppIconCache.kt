@@ -114,6 +114,14 @@ class AppIconCache
             return cache[packageId]
         }
 
+        fun isInstalled(packageId: String): Boolean =
+            try {
+                context.packageManager.getApplicationInfo(packageId, 0)
+                true
+            } catch (_: PackageManager.NameNotFoundException) {
+                false
+            }
+
         /** The name of the app [packageId], or [packageId] itself when it is not installed. */
         fun nameOf(packageId: String): String =
             getLaunchableApps().firstOrNull { it.first == packageId }?.second

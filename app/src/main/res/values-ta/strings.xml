@@ -1063,6 +1063,10 @@
         <item quantity="one">%1$d செயல்</item>
         <item quantity="other">%1$d செயல்கள்</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d செயல், ஆப்ஸ் நிறுவப்படவில்லை</item>
+        <item quantity="other">%1$d செயல்கள், ஆப்ஸ் நிறுவப்படவில்லை</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d செயல், ஆஃப்</item>
         <item quantity="other">%1$d செயல்கள், ஆஃப்</item>
@@ -1098,8 +1102,8 @@
     <string name="apps_delete_cancel">ரத்துசெய்</string>
     <string name="apps_delete_title_named">“%1$s” ஐ நீக்கவா?</string>
     <string name="apps_delete_title_untitled">%1$s ஐ நீக்கவா?</string>
-    <string name="apps_delete_body_one">AI ஏஜென்ட்களால் இனி %1$s ஐ இயக்க முடியாது. அதைத் திரும்பப் பெற, ஏஜென்ட் அதை மீண்டும் கற்க வேண்டும். ஆப்ஸில் எதுவும் மாறாது.</string>
-    <string name="apps_delete_body">AI ஏஜென்ட்களால் இனி இந்தச் செயல்களை இயக்க முடியாது. அவற்றைத் திரும்பப் பெற, ஏஜென்ட் அவற்றை மீண்டும் கற்க வேண்டும். ஆப்ஸில் எதுவும் மாறாது.</string>
+    <string name="apps_delete_body_one">இது இனி MCP கருவியாகக் கிடைக்காது. இதைச் செயல்தவிர்க்க முடியாது.</string>
+    <string name="apps_delete_body">இவை இனி MCP கருவிகளாகக் கிடைக்காது. இதைச் செயல்தவிர்க்க முடியாது.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">%1$d செயலை நீக்கவா?</item>
         <item quantity="other">%1$d செயல்களை நீக்கவா?</item>

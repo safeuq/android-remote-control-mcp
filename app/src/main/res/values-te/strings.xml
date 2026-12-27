@@ -1063,6 +1063,10 @@
         <item quantity="one">%1$d చర్య</item>
         <item quantity="other">%1$d చర్యలు</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d చర్య, యాప్ ఇన్‌స్టాల్ కాలేదు</item>
+        <item quantity="other">%1$d చర్యలు, యాప్ ఇన్‌స్టాల్ కాలేదు</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d చర్య, ఆఫ్</item>
         <item quantity="other">%1$d చర్యలు, ఆఫ్</item>
@@ -1098,8 +1102,8 @@
     <string name="apps_delete_cancel">రద్దు చేయి</string>
     <string name="apps_delete_title_named">“%1$s”ను తొలగించాలా?</string>
     <string name="apps_delete_title_untitled">%1$sను తొలగించాలా?</string>
-    <string name="apps_delete_body_one">AI ఏజెంట్‌లు ఇకపై %1$sను రన్ చేయలేవు. దానిని తిరిగి పొందడానికి, ఏజెంట్ దానిని మళ్లీ నేర్చుకోవాలి. యాప్‌లో ఏదీ మారదు.</string>
-    <string name="apps_delete_body">AI ఏజెంట్‌లు ఇకపై ఈ చర్యలను రన్ చేయలేవు. వాటిని తిరిగి పొందడానికి, ఏజెంట్ వాటిని మళ్లీ నేర్చుకోవాలి. యాప్‌లలో ఏదీ మారదు.</string>
+    <string name="apps_delete_body_one">ఇది ఇకపై MCP టూల్‌గా అందుబాటులో ఉండదు. దీన్ని చర్య రద్దు చేయడం సాధ్యం కాదు.</string>
+    <string name="apps_delete_body">ఇవి ఇకపై MCP టూల్స్‌గా అందుబాటులో ఉండవు. దీన్ని చర్య రద్దు చేయడం సాధ్యం కాదు.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">%1$d చర్యను తొలగించాలా?</item>
         <item quantity="other">%1$d చర్యలను తొలగించాలా?</item>

@@ -1093,6 +1093,12 @@
         <item quantity="many">%1$d действий</item>
         <item quantity="other">%1$d действия</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d действие, приложение не установлено</item>
+        <item quantity="few">%1$d действия, приложение не установлено</item>
+        <item quantity="many">%1$d действий, приложение не установлено</item>
+        <item quantity="other">%1$d действия, приложение не установлено</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d действие, отключено</item>
         <item quantity="few">%1$d действия, отключено</item>
@@ -1136,8 +1142,8 @@
     <string name="apps_delete_cancel">Отмена</string>
     <string name="apps_delete_title_named">Удалить «%1$s»?</string>
     <string name="apps_delete_title_untitled">Удалить %1$s?</string>
-    <string name="apps_delete_body_one">ИИ-агенты больше не смогут выполнять %1$s. Чтобы вернуть это действие, агенту придется выучить его заново. В самом приложении ничего не изменится.</string>
-    <string name="apps_delete_body">ИИ-агенты больше не смогут выполнять эти действия. Чтобы вернуть их, агенту придется выучить их заново. В самих приложениях ничего не изменится.</string>
+    <string name="apps_delete_body_one">Оно больше не будет доступно как инструмент MCP. Это нельзя отменить.</string>
+    <string name="apps_delete_body">Они больше не будут доступны как инструменты MCP. Это нельзя отменить.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">Удалить %1$d действие?</item>
         <item quantity="few">Удалить %1$d действия?</item>

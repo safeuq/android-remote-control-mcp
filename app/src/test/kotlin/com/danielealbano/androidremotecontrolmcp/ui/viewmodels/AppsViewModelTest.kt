@@ -43,6 +43,7 @@ class AppsViewModelTest {
     private val icons =
         mockk<AppIconCache> {
             every { load(any()) } returns null
+            every { isInstalled(any()) } answers { firstArg<String>() != "com.zebra" }
             every { nameOf("com.zebra") } returns "A first"
             every { nameOf("com.apple") } returns "Z last"
         }
@@ -92,6 +93,7 @@ class AppsViewModelTest {
 
             assertEquals(listOf("A first" to false, "Z last" to true), apps.map { it.name to it.isOn })
             assertEquals(listOf(false, true), apps.last().actions.map { it.isOn })
+            assertEquals(listOf(false, true), apps.map { it.isInstalled })
         }
 
     @Test

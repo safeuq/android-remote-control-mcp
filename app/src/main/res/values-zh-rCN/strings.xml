@@ -1048,6 +1048,9 @@
     <plurals name="apps_action_count">
         <item quantity="other">%1$d 项操作</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="other">%1$d 项操作，应用未安装</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">%1$d 项操作，已关闭</item>
     </plurals>
@@ -1079,8 +1082,8 @@
     <string name="apps_delete_cancel">取消</string>
     <string name="apps_delete_title_named">要删除“%1$s”吗？</string>
     <string name="apps_delete_title_untitled">要删除 %1$s 吗？</string>
-    <string name="apps_delete_body_one">AI 智能体将无法再运行 %1$s。如需恢复，必须让智能体重新学习。应用本身不会有任何改变。</string>
-    <string name="apps_delete_body">AI 智能体将无法再运行这些操作。如需恢复，必须让智能体重新学习。应用本身不会有任何改变。</string>
+    <string name="apps_delete_body_one">它将不再作为 MCP 工具提供。此操作无法撤消。</string>
+    <string name="apps_delete_body">它们将不再作为 MCP 工具提供。此操作无法撤消。</string>
     <plurals name="apps_delete_title">
         <item quantity="other">要删除 %1$d 项操作吗？</item>
     </plurals>

@@ -1063,6 +1063,10 @@
         <item quantity="one">%1$d Aktion</item>
         <item quantity="other">%1$d Aktionen</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d Aktion, App nicht installiert</item>
+        <item quantity="other">%1$d Aktionen, App nicht installiert</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d Aktion, aus</item>
         <item quantity="other">%1$d Aktionen, aus</item>
@@ -1098,8 +1102,8 @@
     <string name="apps_delete_cancel">Abbrechen</string>
     <string name="apps_delete_title_named">„%1$s“ löschen?</string>
     <string name="apps_delete_title_untitled">%1$s löschen?</string>
-    <string name="apps_delete_body_one">KI-Agenten können %1$s nicht mehr ausführen. Um die Aktion zurückzubekommen, muss ein Agent sie neu lernen. In der App selbst ändert sich nichts.</string>
-    <string name="apps_delete_body">KI-Agenten können diese Aktionen nicht mehr ausführen. Um sie zurückzubekommen, muss ein Agent sie neu lernen. In den Apps selbst ändert sich nichts.</string>
+    <string name="apps_delete_body_one">Sie ist dann nicht mehr als MCP-Tool verfügbar. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="apps_delete_body">Sie sind dann nicht mehr als MCP-Tools verfügbar. Das kann nicht rückgängig gemacht werden.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">%1$d Aktion löschen?</item>
         <item quantity="other">%1$d Aktionen löschen?</item>

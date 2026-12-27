@@ -1063,6 +1063,10 @@
         <item quantity="one">%1$dটি অ্যাকশন</item>
         <item quantity="other">%1$dটি অ্যাকশন</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$dটি অ্যাকশন, অ্যাপ ইনস্টল করা নেই</item>
+        <item quantity="other">%1$dটি অ্যাকশন, অ্যাপ ইনস্টল করা নেই</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$dটি অ্যাকশন, বন্ধ</item>
         <item quantity="other">%1$dটি অ্যাকশন, বন্ধ</item>
@@ -1098,8 +1102,8 @@
     <string name="apps_delete_cancel">বাতিল করুন</string>
     <string name="apps_delete_title_named">“%1$s” মুছবেন?</string>
     <string name="apps_delete_title_untitled">%1$s মুছবেন?</string>
-    <string name="apps_delete_body_one">AI এজেন্টরা আর %1$s চালাতে পারবে না। এটি ফিরে পেতে কোনও এজেন্টকে আবার এটি শিখতে হবে। অ্যাপে কিছুই বদলায় না।</string>
-    <string name="apps_delete_body">AI এজেন্টরা আর এই অ্যাকশনগুলি চালাতে পারবে না। এগুলি ফিরে পেতে কোনও এজেন্টকে আবার এগুলি শিখতে হবে। অ্যাপগুলিতে কিছুই বদলায় না।</string>
+    <string name="apps_delete_body_one">এটি আর MCP টুল হিসেবে উপলভ্য থাকবে না। এটি আগের অবস্থায় ফেরানো যাবে না।</string>
+    <string name="apps_delete_body">এগুলি আর MCP টুল হিসেবে উপলভ্য থাকবে না। এটি আগের অবস্থায় ফেরানো যাবে না।</string>
     <plurals name="apps_delete_title">
         <item quantity="one">%1$dটি অ্যাকশন মুছবেন?</item>
         <item quantity="other">%1$dটি অ্যাকশন মুছবেন?</item>

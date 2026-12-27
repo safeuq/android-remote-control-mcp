@@ -1078,6 +1078,11 @@
         <item quantity="many">%1$d ações</item>
         <item quantity="other">%1$d ações</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d ação, app não instalado</item>
+        <item quantity="many">%1$d ações, app não instalado</item>
+        <item quantity="other">%1$d ações, app não instalado</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d ação, desativada</item>
         <item quantity="many">%1$d ações, desativadas</item>
@@ -1117,8 +1122,8 @@
     <string name="apps_delete_cancel">Cancelar</string>
     <string name="apps_delete_title_named">Excluir “%1$s”?</string>
     <string name="apps_delete_title_untitled">Excluir %1$s?</string>
-    <string name="apps_delete_body_one">Os agentes de IA não poderão mais executar %1$s. Para recuperá-la, um agente precisa aprendê-la de novo. Nada muda no próprio app.</string>
-    <string name="apps_delete_body">Os agentes de IA não poderão mais executar essas ações. Para recuperá-las, um agente precisa aprendê-las de novo. Nada muda nos próprios apps.</string>
+    <string name="apps_delete_body_one">Ela não estará mais disponível como ferramenta MCP. Não é possível desfazer isso.</string>
+    <string name="apps_delete_body">Elas não estarão mais disponíveis como ferramentas MCP. Não é possível desfazer isso.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">Excluir %1$d ação?</item>
         <item quantity="many">Excluir %1$d ações?</item>

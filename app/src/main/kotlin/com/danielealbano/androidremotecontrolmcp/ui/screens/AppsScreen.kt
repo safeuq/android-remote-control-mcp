@@ -306,7 +306,6 @@ private fun AppRow(
 ) {
     val count = app.actions.size
     val picked = app.actions.count { it.action.name in selected.orEmpty() }
-    val off = if (app.isOn) app.actions.count { !it.isOn } else count
     ListRow(
         isPicked = selected != null && picked == count,
         onClick = {
@@ -319,13 +318,7 @@ private fun AppRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(app.name, style = MaterialTheme.typography.bodyLarge)
             Text(
-                text =
-                    when {
-                        selected != null -> pluralStringResource(R.plurals.apps_selected_of, count, picked, count)
-                        off == 0 -> pluralStringResource(R.plurals.apps_action_count, count, count)
-                        off == count -> pluralStringResource(R.plurals.apps_action_count_off, count, count)
-                        else -> pluralStringResource(R.plurals.apps_action_count_some_off, count, count, off)
-                    },
+                text = summaryOf(app, selected?.let { picked }),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -358,6 +351,23 @@ private fun AppRow(
                 modifier = Modifier.semantics { contentDescription = selectLabel },
             )
         }
+    }
+}
+
+/** The line under the name of [app]; [picked] is the number of its selected actions, null when not selecting. */
+@Composable
+private fun summaryOf(
+    app: AppEntry,
+    picked: Int?,
+): String {
+    val count = app.actions.size
+    val off = if (app.isOn) app.actions.count { !it.isOn } else count
+    return when {
+        picked != null -> pluralStringResource(R.plurals.apps_selected_of, count, picked, count)
+        !app.isInstalled -> pluralStringResource(R.plurals.apps_action_count_not_installed, count, count)
+        off == 0 -> pluralStringResource(R.plurals.apps_action_count, count, count)
+        off == count -> pluralStringResource(R.plurals.apps_action_count_off, count, count)
+        else -> pluralStringResource(R.plurals.apps_action_count_some_off, count, count, off)
     }
 }
 
@@ -490,7 +500,7 @@ private fun DeleteActionsDialog(
                 if (single == null) {
                     stringResource(R.string.apps_delete_body)
                 } else {
-                    stringResource(R.string.apps_delete_body_one, single.name)
+                    stringResource(R.string.apps_delete_body_one)
                 },
             )
         },

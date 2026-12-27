@@ -1048,6 +1048,9 @@
     <plurals name="apps_action_count">
         <item quantity="other">%1$d tindakan</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="other">%1$d tindakan, apl tidak dipasang</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">%1$d tindakan, dimatikan</item>
     </plurals>
@@ -1079,8 +1082,8 @@
     <string name="apps_delete_cancel">Batal</string>
     <string name="apps_delete_title_named">Padam “%1$s”?</string>
     <string name="apps_delete_title_untitled">Padam %1$s?</string>
-    <string name="apps_delete_body_one">Ejen AI tidak lagi boleh menjalankan %1$s. Untuk mendapatkannya semula, ejen perlu mempelajarinya sekali lagi. Tiada apa-apa berubah dalam apl itu sendiri.</string>
-    <string name="apps_delete_body">Ejen AI tidak lagi boleh menjalankan tindakan ini. Untuk mendapatkannya semula, ejen perlu mempelajarinya sekali lagi. Tiada apa-apa berubah dalam apl itu sendiri.</string>
+    <string name="apps_delete_body_one">Tindakan ini tidak lagi tersedia sebagai alat MCP. Perkara ini tidak boleh dibuat asal.</string>
+    <string name="apps_delete_body">Tindakan ini tidak lagi tersedia sebagai alat MCP. Perkara ini tidak boleh dibuat asal.</string>
     <plurals name="apps_delete_title">
         <item quantity="other">Padam %1$d tindakan?</item>
     </plurals>

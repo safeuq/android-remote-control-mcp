@@ -1063,6 +1063,10 @@
         <item quantity="one">%1$d क्रिया</item>
         <item quantity="other">%1$d क्रिया</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d क्रिया, अ‍ॅप इंस्टॉल केलेले नाही</item>
+        <item quantity="other">%1$d क्रिया, अ‍ॅप इंस्टॉल केलेले नाही</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d क्रिया, बंद</item>
         <item quantity="other">%1$d क्रिया, बंद</item>
@@ -1098,8 +1102,8 @@
     <string name="apps_delete_cancel">रद्द करा</string>
     <string name="apps_delete_title_named">“%1$s” हटवायचे का?</string>
     <string name="apps_delete_title_untitled">%1$s हटवायचे का?</string>
-    <string name="apps_delete_body_one">AI एजंट यापुढे %1$s चालवू शकणार नाहीत. ती परत मिळवण्यासाठी एजंटला ती पुन्हा शिकावी लागेल. अ‍ॅपमध्ये काहीही बदलत नाही.</string>
-    <string name="apps_delete_body">AI एजंट यापुढे या क्रिया चालवू शकणार नाहीत. त्या परत मिळवण्यासाठी एजंटला त्या पुन्हा शिकाव्या लागतील. अ‍ॅप्समध्ये काहीही बदलत नाही.</string>
+    <string name="apps_delete_body_one">ती यापुढे MCP टूल म्हणून उपलब्ध नसेल. हे पुन्हा पूर्ववत करता येणार नाही.</string>
+    <string name="apps_delete_body">त्या यापुढे MCP टूल म्हणून उपलब्ध नसतील. हे पुन्हा पूर्ववत करता येणार नाही.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">%1$d क्रिया हटवायची का?</item>
         <item quantity="other">%1$d क्रिया हटवायच्या का?</item>

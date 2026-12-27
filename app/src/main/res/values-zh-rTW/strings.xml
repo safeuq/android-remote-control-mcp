@@ -1048,6 +1048,9 @@
     <plurals name="apps_action_count">
         <item quantity="other">%1$d 個動作</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="other">%1$d 個動作，應用程式未安裝</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">%1$d 個動作，已關閉</item>
     </plurals>
@@ -1079,8 +1082,8 @@
     <string name="apps_delete_cancel">取消</string>
     <string name="apps_delete_title_named">要刪除「%1$s」嗎？</string>
     <string name="apps_delete_title_untitled">要刪除 %1$s 嗎？</string>
-    <string name="apps_delete_body_one">AI 代理將無法再執行 %1$s。如要找回，必須讓代理重新學習。應用程式本身不會有任何變更。</string>
-    <string name="apps_delete_body">AI 代理將無法再執行這些動作。如要找回，必須讓代理重新學習。應用程式本身不會有任何變更。</string>
+    <string name="apps_delete_body_one">它將不再以 MCP 工具的形式提供。這項操作無法復原。</string>
+    <string name="apps_delete_body">它們將不再以 MCP 工具的形式提供。這項操作無法復原。</string>
     <plurals name="apps_delete_title">
         <item quantity="other">要刪除 %1$d 個動作嗎？</item>
     </plurals>

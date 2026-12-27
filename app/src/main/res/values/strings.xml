@@ -2182,6 +2182,11 @@
         <item quantity="one">%1$d action</item>
         <item quantity="other">%1$d actions</item>
     </plurals>
+    <!-- Apps tab: under the name of an app that is not on the device, though it has saved actions; %1$d is the number of its actions -->
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d action, app not installed</item>
+        <item quantity="other">%1$d actions, app not installed</item>
+    </plurals>
     <!-- Apps tab: under the name of an app whose actions are all switched off; %1$d is the number of its actions -->
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d action, off</item>
@@ -2240,10 +2245,10 @@
     <string name="apps_delete_title_named">Delete “%1$s”?</string>
     <!-- Title of the dialog that asks before deleting an action without a title; %1$s is its tool name, such as clock_set_timer -->
     <string name="apps_delete_title_untitled">Delete %1$s?</string>
-    <!-- Text of the dialog that asks before deleting an action; %1$s is its tool name, such as clock_set_timer -->
-    <string name="apps_delete_body_one">AI agents can no longer run %1$s. To get it back, an agent has to learn it again. Nothing changes in the app itself.</string>
+    <!-- Text of the dialog that asks before deleting an action; MCP tool is a technical term -->
+    <string name="apps_delete_body_one">It will no longer be available as an MCP tool. This can\'t be undone.</string>
     <!-- Text of the dialog that asks before deleting several actions -->
-    <string name="apps_delete_body">AI agents can no longer run these actions. To get them back, an agent has to learn them again. Nothing changes in the apps themselves.</string>
+    <string name="apps_delete_body">They will no longer be available as MCP tools. This can\'t be undone.</string>
     <!-- Title of the dialog that asks before deleting several actions; %1$d is their number -->
     <plurals name="apps_delete_title">
         <item quantity="one">Delete %1$d action?</item>

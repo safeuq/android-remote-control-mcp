@@ -1078,6 +1078,11 @@
         <item quantity="many">%1$d d\'actions</item>
         <item quantity="other">%1$d actions</item>
     </plurals>
+    <plurals name="apps_action_count_not_installed">
+        <item quantity="one">%1$d action, appli non installée</item>
+        <item quantity="many">%1$d d\'actions, appli non installée</item>
+        <item quantity="other">%1$d actions, appli non installée</item>
+    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d action, désactivée</item>
         <item quantity="many">%1$d d\'actions, désactivées</item>
@@ -1117,8 +1122,8 @@
     <string name="apps_delete_cancel">Annuler</string>
     <string name="apps_delete_title_named">Supprimer « %1$s » ?</string>
     <string name="apps_delete_title_untitled">Supprimer %1$s ?</string>
-    <string name="apps_delete_body_one">Les agents IA ne pourront plus exécuter %1$s. Pour la récupérer, un agent doit l\'apprendre à nouveau. Rien ne change dans l\'application elle-même.</string>
-    <string name="apps_delete_body">Les agents IA ne pourront plus exécuter ces actions. Pour les récupérer, un agent doit les apprendre à nouveau. Rien ne change dans les applications elles-mêmes.</string>
+    <string name="apps_delete_body_one">Elle ne sera plus disponible comme outil MCP. Cette opération est irréversible.</string>
+    <string name="apps_delete_body">Elles ne seront plus disponibles comme outils MCP. Cette opération est irréversible.</string>
     <plurals name="apps_delete_title">
         <item quantity="one">Supprimer %1$d action ?</item>
         <item quantity="many">Supprimer %1$d d\'actions ?</item>
