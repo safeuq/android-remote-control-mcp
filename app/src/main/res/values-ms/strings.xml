@@ -1048,9 +1048,6 @@
     <plurals name="apps_action_count">
         <item quantity="other">%1$d tindakan</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="other">%1$d tindakan, apl tidak dipasang</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">%1$d tindakan, dimatikan</item>
     </plurals>

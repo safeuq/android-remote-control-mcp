@@ -1048,9 +1048,6 @@
     <plurals name="apps_action_count">
         <item quantity="other">작업 %1$d개</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="other">작업 %1$d개, 앱이 설치되지 않음</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">작업 %1$d개, 꺼짐</item>
     </plurals>

@@ -1063,10 +1063,6 @@
         <item quantity="one">%1$d చర్య</item>
         <item quantity="other">%1$d చర్యలు</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="one">%1$d చర్య, యాప్ ఇన్‌స్టాల్ కాలేదు</item>
-        <item quantity="other">%1$d చర్యలు, యాప్ ఇన్‌స్టాల్ కాలేదు</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d చర్య, ఆఫ్</item>
         <item quantity="other">%1$d చర్యలు, ఆఫ్</item>

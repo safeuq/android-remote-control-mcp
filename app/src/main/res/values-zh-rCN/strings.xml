@@ -1048,9 +1048,6 @@
     <plurals name="apps_action_count">
         <item quantity="other">%1$d 项操作</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="other">%1$d 项操作，应用未安装</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="other">%1$d 项操作，已关闭</item>
     </plurals>

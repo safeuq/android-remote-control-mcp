@@ -2182,11 +2182,6 @@
         <item quantity="one">%1$d action</item>
         <item quantity="other">%1$d actions</item>
     </plurals>
-    <!-- Apps tab: under the name of an app that is not on the device, though it has saved actions; %1$d is the number of its actions -->
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="one">%1$d action, app not installed</item>
-        <item quantity="other">%1$d actions, app not installed</item>
-    </plurals>
     <!-- Apps tab: under the name of an app whose actions are all switched off; %1$d is the number of its actions -->
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d action, off</item>

@@ -1063,10 +1063,6 @@
         <item quantity="one">%1$d செயல்</item>
         <item quantity="other">%1$d செயல்கள்</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="one">%1$d செயல், ஆப்ஸ் நிறுவப்படவில்லை</item>
-        <item quantity="other">%1$d செயல்கள், ஆப்ஸ் நிறுவப்படவில்லை</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d செயல், ஆஃப்</item>
         <item quantity="other">%1$d செயல்கள், ஆஃப்</item>

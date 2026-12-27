@@ -1093,12 +1093,6 @@
         <item quantity="many">%1$d действий</item>
         <item quantity="other">%1$d действия</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="one">%1$d действие, приложение не установлено</item>
-        <item quantity="few">%1$d действия, приложение не установлено</item>
-        <item quantity="many">%1$d действий, приложение не установлено</item>
-        <item quantity="other">%1$d действия, приложение не установлено</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d действие, отключено</item>
         <item quantity="few">%1$d действия, отключено</item>

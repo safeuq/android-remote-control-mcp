@@ -95,7 +95,7 @@ A step works only while its tool is turned on in Settings, MCP Tools, and an act
 The Apps tab of the app lists the saved actions under the app each belongs to. Tap an app to open its list, and an action to read its steps, the values it takes and the sign that it worked.
 
 - The switch of an action, or the one of its app for all of them, turns it off for agents: `android_list_actions` leaves it out, and running it, recording it again or deleting it is refused. While an app is off, no new action can be learned in it either.
-- An app that is not on the device, such as after an import, shows its package name and "app not installed". Its actions stay saved, and work once the app is installed.
+- An app that is not on the device, such as after an import, shows its package name. Its actions stay saved, and work once the app is installed.
 - A long press starts selecting, and a long press on another row adds every row in between. The selected actions can be deleted or exported to one JSON file.
 - Import actions, in the menu, shows the actions of such a file to choose from. Those already saved start unselected, since importing replaces them, and everything imported starts switched off, so read the steps before turning it on. A file is refused as a whole when it holds a step that could not have been recorded, such as a shell command.
 

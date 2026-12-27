@@ -1078,11 +1078,6 @@
         <item quantity="many">%1$d d\'actions</item>
         <item quantity="other">%1$d actions</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="one">%1$d action, appli non installée</item>
-        <item quantity="many">%1$d d\'actions, appli non installée</item>
-        <item quantity="other">%1$d actions, appli non installée</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d action, désactivée</item>
         <item quantity="many">%1$d d\'actions, désactivées</item>

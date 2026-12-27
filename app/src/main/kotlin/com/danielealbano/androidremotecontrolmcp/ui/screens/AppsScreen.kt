@@ -364,7 +364,6 @@ private fun summaryOf(
     val off = if (app.isOn) app.actions.count { !it.isOn } else count
     return when {
         picked != null -> pluralStringResource(R.plurals.apps_selected_of, count, picked, count)
-        !app.isInstalled -> pluralStringResource(R.plurals.apps_action_count_not_installed, count, count)
         off == 0 -> pluralStringResource(R.plurals.apps_action_count, count, count)
         off == count -> pluralStringResource(R.plurals.apps_action_count_off, count, count)
         else -> pluralStringResource(R.plurals.apps_action_count_some_off, count, count, off)

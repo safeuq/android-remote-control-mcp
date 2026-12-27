@@ -1063,10 +1063,6 @@
         <item quantity="one">%1$d कार्रवाई</item>
         <item quantity="other">%1$d कार्रवाइयां</item>
     </plurals>
-    <plurals name="apps_action_count_not_installed">
-        <item quantity="one">%1$d कार्रवाई, ऐप्लिकेशन इंस्टॉल नहीं है</item>
-        <item quantity="other">%1$d कार्रवाइयां, ऐप्लिकेशन इंस्टॉल नहीं है</item>
-    </plurals>
     <plurals name="apps_action_count_off">
         <item quantity="one">%1$d कार्रवाई, बंद</item>
         <item quantity="other">%1$d कार्रवाइयां, बंद</item>
