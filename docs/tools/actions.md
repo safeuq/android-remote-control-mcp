@@ -45,6 +45,10 @@ An app may show something only at times, such as a warning that asks to accept b
 
 The run tells the two screens apart by their nodes, and skips the step only after the node of the next one has been there for about a second without the warning, so a warning that comes up later than that is missed and the following step fails or acts without it. Therefore an optional step and the step after it must each act on a node, and when the optional step is the last one the `verify` node takes the place of the next. Choose an option for a warning only after reading what the warning says.
 
+### The title
+
+Give `android_learn_save` a `title`, such as `Delete a flow`: it is what people see in the Apps tab, while agents keep using the `name`. An action saved without one is shown as `<Untitled>`, and a repair that gives none keeps the title the action had.
+
 ## Running an action
 
 `android_run_action` restarts the app at its first screen, so unsaved edits in it are lost, then for each step it waits until the screen is still and exactly one node matches, for up to 10 seconds, and calls the tool that was recorded. It stops at the first step that fails, telling its number and leaving the app on that screen, and it never repeats a step that ran. When all the steps ran but the result is not on screen, read the screen before running it again, because the task may have been done.
@@ -86,19 +90,29 @@ To repair an action after the app changed, call `android_learn_start` with the s
 
 A step works only while its tool is turned on in Settings, MCP Tools, and an action never does what the tools it is made of could not do.
 
+## The Apps tab
+
+The Apps tab of the app lists the saved actions under the app each belongs to. Tap an app to open its list, and an action to read its steps, the values it takes and the sign that it worked.
+
+- The switch of an action, or the one of its app for all of them, turns it off for agents: `android_list_actions` leaves it out, and running it, recording it again or deleting it is refused. While an app is off, no new action can be learned in it either.
+- A long press starts selecting, and a long press on another row adds every row in between. The selected actions can be deleted or exported to one JSON file.
+- Import actions, in the menu, shows the actions of such a file to choose from. Those already saved start unselected, since importing replaces them, and everything imported starts switched off, so read the steps before turning it on. A file is refused as a whole when it holds a step that could not have been recorded, such as a shell command.
+
+An exported file holds the same labels and text as a saved action, so read it before giving it to someone else.
+
 ## Tools
 
 | Tool | Parameters | Result |
 |---|---|---|
 | `android_learn_start` | `name`, of lowercase letters, digits and underscores, `description` and `package_id` for a new action, `parameters`, optional, an object of example values, `from_step`, optional, to repair a saved action | A confirmation |
-| `android_learn_save` | `verify_by`, one of `text`, `content_desc`, `resource_id` and `class_name`, `verify_value`, matched when contained, ignoring case, `optional_steps`, optional, an object with the option of each step that is not always needed, `index_steps`, optional, an object with the name for the number of the match of each step that may have several | The recorded steps, by tool and selector criteria |
+| `android_learn_save` | `verify_by`, one of `text`, `content_desc`, `resource_id` and `class_name`, `verify_value`, matched when contained, ignoring case, `optional_steps`, optional, an object with the option of each step that is not always needed, `index_steps`, optional, an object with the name for the number of the match of each step that may have several, `title`, optional, a short name for people | The recorded steps, by tool and selector criteria |
 | `android_learn_cancel` | | A confirmation |
-| `android_list_actions` | `package_id`, optional | A JSON array of actions with `name`, `description`, `package_id`, `parameters` and, when it has some, `options` and `indexes` |
+| `android_list_actions` | `package_id`, optional | A JSON array of the actions that are not switched off, with `name`, `title` when there is one, `description`, `package_id`, `parameters` and, when it has some, `options` and `indexes` |
 | `android_run_action` | `name`, `arguments`, an object with a value for each parameter and `"true"` or `"false"` for the options, and for the indexes the number of the match to act on, counted from 0, such as `"1"` | A confirmation, or the step that failed and why |
 | `android_delete_action` | `name` | A confirmation |
 
 ## What is stored
 
-Each action is a JSON file in the private storage of the app, which Android backups leave out. It holds labels read from the screen and text typed while learning, with the example values replaced by the parameters, and with [Privacy Mode](../guides/privacy-mode.md) on it holds the real text in place of the placeholders, since those are forgotten when the app restarts, while no tool ever returns it.
+Each action is a JSON file in the private storage of the app, which Android backups leave out, and the names of the actions and apps that are switched off are in a file next to them. It holds labels read from the screen and text typed while learning, with the example values replaced by the parameters, and with [Privacy Mode](../guides/privacy-mode.md) on it holds the real text in place of the placeholders, since those are forgotten when the app restarts, while no tool ever returns it.
 
 Labels are saved as they are on screen, so an action learned in one language of the app does not run in another, and it may need a repair on a device whose layout differs, such as a tablet.

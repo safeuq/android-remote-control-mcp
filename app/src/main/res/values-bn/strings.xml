@@ -1053,4 +1053,99 @@
     <string name="tool_call_action_list_sms">SMS মেসেজের তালিকা দেখা হচ্ছে</string>
     <string name="tool_call_action_peek_sms">SMS মেসেজ দেখা হচ্ছে</string>
     <string name="tool_call_action_send_sms">একটি SMS মেসেজ পাঠানো হচ্ছে</string>
+    <string name="tab_apps">অ্যাপ</string>
+    <string name="apps_intro">অ্যাপের অ্যাকশন দেখতে সেটিতে ট্যাপ করুন। সুইচটি কোনও অ্যাকশনকে MCP টুল হিসেবে উপলভ্য করে।</string>
+    <string name="apps_empty_title">এখনও কোনও অ্যাকশন সেভ করা নেই</string>
+    <string name="apps_empty_body">আপনার কোনও অ্যাপের একটি কাজ শিখতে আপনার AI এজেন্টকে বলুন। সেটি কাজটি একবার করে, ধাপগুলি সেভ করে এবং অ্যাকশনটি এখানে দেখা যায়।</string>
+    <string name="apps_unreadable">সেভ করা একটি অ্যাকশন পড়া যাচ্ছে না।</string>
+    <string name="apps_untitled">&lt;শিরোনামহীন&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$dটি অ্যাকশন</item>
+        <item quantity="other">%1$dটি অ্যাকশন</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$dটি অ্যাকশন, বন্ধ</item>
+        <item quantity="other">%1$dটি অ্যাকশন, বন্ধ</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$dটি অ্যাকশন, %2$dটি বন্ধ</item>
+        <item quantity="other">%1$dটি অ্যাকশন, %2$dটি বন্ধ</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি বেছে নেওয়া হয়েছে</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি বেছে নেওয়া হয়েছে</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$dটি বাছাই করা</item>
+        <item quantity="other">%1$dটি বাছাই করা</item>
+    </plurals>
+    <string name="apps_show_actions">%1$s-এর অ্যাকশন দেখান</string>
+    <string name="apps_hide_actions">%1$s-এর অ্যাকশন লুকান</string>
+    <string name="apps_expose_app">%1$s-এর অ্যাকশনগুলি MCP টুল হিসেবে উপলভ্য করুন</string>
+    <string name="apps_expose_action">%1$s MCP টুল হিসেবে উপলভ্য করুন</string>
+    <string name="apps_select_named">%1$s বেছে নিন</string>
+    <string name="apps_select">বেছে নিন</string>
+    <string name="apps_more_options">আরও বিকল্প</string>
+    <string name="apps_export_actions">অ্যাকশন এক্সপোর্ট করুন</string>
+    <string name="apps_import_actions">অ্যাকশন ইম্পোর্ট করুন</string>
+    <string name="apps_stop_selecting">বাছাই বন্ধ করুন</string>
+    <string name="apps_select_all">সব বেছে নিন</string>
+    <string name="apps_unselect_all">সব বাছাই বাতিল করুন</string>
+    <string name="apps_export">এক্সপোর্ট করুন</string>
+    <string name="apps_import">ইম্পোর্ট করুন</string>
+    <string name="apps_delete">মুছুন</string>
+    <string name="apps_delete_this">এই অ্যাকশন মুছুন</string>
+    <string name="apps_delete_cancel">বাতিল করুন</string>
+    <string name="apps_delete_title_named">“%1$s” মুছবেন?</string>
+    <string name="apps_delete_title_untitled">%1$s মুছবেন?</string>
+    <string name="apps_delete_body_one">AI এজেন্টরা আর %1$s চালাতে পারবে না। এটি ফিরে পেতে কোনও এজেন্টকে আবার এটি শিখতে হবে। অ্যাপে কিছুই বদলায় না।</string>
+    <string name="apps_delete_body">AI এজেন্টরা আর এই অ্যাকশনগুলি চালাতে পারবে না। এগুলি ফিরে পেতে কোনও এজেন্টকে আবার এগুলি শিখতে হবে। অ্যাপগুলিতে কিছুই বদলায় না।</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">%1$dটি অ্যাকশন মুছবেন?</item>
+        <item quantity="other">%1$dটি অ্যাকশন মুছবেন?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$dটি অ্যাকশন মোছা হয়েছে</item>
+        <item quantity="other">%1$dটি অ্যাকশন মোছা হয়েছে</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">%1$dটি অ্যাকশন এক্সপোর্ট করা হয়েছে</item>
+        <item quantity="other">%1$dটি অ্যাকশন এক্সপোর্ট করা হয়েছে</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">%1$dটি অ্যাকশন ইম্পোর্ট হয়েছে, বন্ধ আছে</item>
+        <item quantity="other">%1$dটি অ্যাকশন ইম্পোর্ট হয়েছে, বন্ধ আছে</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">ফাইলটিতে %1$dটি অ্যাকশন আছে। ইম্পোর্ট করা অ্যাকশনগুলি শুরুতে বন্ধ থাকে, যাতে আপনি আগে সেগুলির ধাপ যাচাই করতে পারেন।</item>
+        <item quantity="other">ফাইলটিতে %1$dটি অ্যাকশন আছে। ইম্পোর্ট করা অ্যাকশনগুলি শুরুতে বন্ধ থাকে, যাতে আপনি আগে সেগুলির ধাপ যাচাই করতে পারেন।</item>
+    </plurals>
+    <string name="apps_import_replaces">আগে থেকেই সেভ করা আছে। ইম্পোর্ট করলে এটি প্রতিস্থাপিত হবে।</string>
+    <string name="apps_import_invalid">এই ফাইলে ইম্পোর্ট করার মতো কোনও অ্যাকশন নেই।</string>
+    <string name="apps_file_failed">ফাইলটি পড়া বা লেখা যায়নি।</string>
+    <string name="apps_expose_title">MCP টুল হিসেবে উপলভ্য করুন</string>
+    <string name="apps_expose_body">AI এজেন্টরা এই অ্যাকশনটি দেখতে ও চালাতে পারে</string>
+    <string name="apps_expose_app_off">এই অ্যাপের সব অ্যাকশন বন্ধ আছে</string>
+    <string name="apps_tool_name">টুলের নাম</string>
+    <string name="apps_values">এজেন্ট যে মানগুলি পূরণ করে</string>
+    <string name="apps_value_option">%1$s: true বা false</string>
+    <string name="apps_value_index">%1$s: একাধিক মিল থাকলে, মিলের নম্বর</string>
+    <string name="apps_steps">ধাপ</string>
+    <string name="apps_done_when">সম্পন্ন ধরা হয় যখন</string>
+    <string name="apps_done_when_shown">%1$s স্ক্রিনে থাকে</string>
+    <string name="apps_step_tap">%1$s-এ ট্যাপ করুন</string>
+    <string name="apps_step_long_press">%1$s টিপে ধরে রাখুন</string>
+    <string name="apps_step_node_action">%2$s-এ %1$s করুন</string>
+    <string name="apps_step_scroll_to">%1$s পর্যন্ত স্ক্রল করুন</string>
+    <string name="apps_step_scroll">%1$s স্ক্রল করুন</string>
+    <string name="apps_step_type">%2$s-এ %1$s টাইপ করুন</string>
+    <string name="apps_step_replace">%3$s-এ %1$s-এর জায়গায় %2$s বসান</string>
+    <string name="apps_step_clear">%1$s খালি করুন</string>
+    <string name="apps_step_press_key">%1$s টিপুন</string>
+    <string name="apps_step_back">ফিরে যান</string>
+    <string name="apps_step_close_keyboard">কীবোর্ড বন্ধ করুন</string>
+    <string name="apps_step_open_file">%1$s ফাইলটি খুলুন</string>
+    <string name="apps_step_other">%1$s চালান</string>
+    <string name="apps_step_optional">শুধু যখন অ্যাপ এটি দেখায় এবং %1$s true হয়</string>
+    <string name="apps_step_index">একাধিক মিল থাকলে, কোনটি তা %1$s জানায়</string>
 </resources>

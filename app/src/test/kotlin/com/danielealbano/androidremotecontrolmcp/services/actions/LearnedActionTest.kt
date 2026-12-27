@@ -97,4 +97,33 @@ class LearnedActionTest {
 
         assertThrows(McpToolException.InternalError::class.java) { LearnedActionStore(folder).find("broken") }
     }
+
+    @Test
+    fun `switches are kept until the action or the last one of its app is deleted`() {
+        val directory = File(folder, "actions")
+        val store = LearnedActionStore(directory)
+        val other = action.copy(name = "other")
+        listOf(action, other).forEach(store::save)
+
+        store.setOn(setOf(action.name, action.packageId), false)
+        assertEquals(setOf(action.name, action.packageId), LearnedActionStore(directory).switchedOff())
+        assertEquals(2, store.list().size)
+
+        store.delete(action.name)
+        assertEquals(setOf(action.packageId), store.switchedOff())
+
+        store.delete(other.name)
+        assertEquals(emptySet<String>(), store.switchedOff())
+    }
+
+    @Test
+    fun `an app stays off when another action cannot be read`() {
+        val store = LearnedActionStore(folder)
+        store.save(action)
+        store.setOn(setOf(action.packageId), false)
+        File(folder, "broken.json").writeText("{")
+
+        assertTrue(store.delete(action.name))
+        assertEquals(setOf(action.packageId), store.switchedOff())
+    }
 }

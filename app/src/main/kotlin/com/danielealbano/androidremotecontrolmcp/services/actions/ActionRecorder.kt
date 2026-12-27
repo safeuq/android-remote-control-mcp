@@ -24,6 +24,7 @@ class Recording(
     val packageId: String,
     val examples: Map<String, String>,
     steps: List<ActionStep> = emptyList(),
+    val title: String? = null,
 ) {
     internal val steps = steps.toMutableList()
 }
@@ -69,12 +70,13 @@ class ActionRecorder
         /**
          * Ends the recording: [store] gets the action, checked by [verify], which must be on screen now. By the
          * place of its step, [options] holds the option of each one that is not always needed, and [indexes] the name
-         * a run gives the number of the match under.
+         * a run gives the number of the match under. A null [title] keeps the one the action had.
          */
         suspend fun save(
             verify: ActionSelector,
             options: Map<Int, String>,
             indexes: Map<Int, String>,
+            title: String?,
             store: LearnedActionStore,
         ): LearnedAction =
             mutex.withLock {
@@ -98,6 +100,7 @@ class ActionRecorder
                                 )
                             },
                         verify = templated(verify.copy(value = realValue), current.examples),
+                        title = title ?: current.title,
                     )
                 requireOwnNames(action)
                 requireUsableOptions(action, options.keys)
@@ -106,36 +109,6 @@ class ActionRecorder
                 recording = null
                 action
             }
-
-        private fun requireUsableIndexes(
-            action: LearnedAction,
-            marked: Set<Int>,
-        ) {
-            val unusable =
-                marked.firstOrNull { index ->
-                    val step = action.steps.getOrNull(index)
-                    step?.target == null || step.tool == SCROLL_TO_NODE
-                } ?: return
-            throw McpToolException.InvalidParams(
-                "Step ${unusable + 1} cannot take an index: only a step that acts on a node can, and not a scroll",
-            )
-        }
-
-        private fun requireUsableOptions(
-            action: LearnedAction,
-            marked: Set<Int>,
-        ) {
-            val unusable =
-                (marked + action.steps.indices.filter { action.steps[it].option != null }).firstOrNull { index ->
-                    action.steps.getOrNull(index)?.target == null || action.nextWithout(index) == null
-                }
-            if (unusable != null) {
-                throw McpToolException.InvalidParams(
-                    "Step ${unusable + 1} cannot be optional: it and the step after it must each act on a node, " +
-                        "which tells whether the step is needed",
-                )
-            }
-        }
 
         /** Runs [handler] for [request], adding the call to the recording when there is one and the call succeeds. */
         @Suppress("ReturnCount")
@@ -300,9 +273,3 @@ class ActionRecorder
             private val LABEL_CRITERIA = setOf("text", "content_desc")
         }
     }
-
-private fun requireOwnNames(action: LearnedAction) {
-    val names = action.parameters + action.options + action.indexes
-    val twice = names.firstOrNull { name -> names.count { it == name } > 1 } ?: return
-    throw McpToolException.InvalidParams("'$twice' is used twice: give each parameter, option and index its own")
-}

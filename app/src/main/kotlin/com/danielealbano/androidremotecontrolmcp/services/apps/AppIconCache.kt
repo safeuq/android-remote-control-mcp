@@ -108,6 +108,23 @@ class AppIconCache
             }
         }
 
+        /** The icon of [packageId], loaded when needed, or null when the app is not installed. */
+        fun load(packageId: String): Bitmap? {
+            loadAndCache(context.packageManager, packageId)
+            return cache[packageId]
+        }
+
+        /** The name of the app [packageId], or [packageId] itself when it is not installed. */
+        fun nameOf(packageId: String): String =
+            getLaunchableApps().firstOrNull { it.first == packageId }?.second
+                ?: try {
+                    // Installed after the list was read
+                    val app = context.packageManager.getApplicationInfo(packageId, 0)
+                    context.packageManager.getApplicationLabel(app).toString()
+                } catch (_: PackageManager.NameNotFoundException) {
+                    packageId
+                }
+
         private fun loadAndCache(
             pm: PackageManager,
             packageId: String,

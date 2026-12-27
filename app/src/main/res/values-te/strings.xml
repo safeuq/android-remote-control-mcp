@@ -1053,4 +1053,99 @@
     <string name="tool_call_action_list_sms">SMS సందేశాలను లిస్ట్ చేస్తోంది</string>
     <string name="tool_call_action_peek_sms">SMS సందేశాన్ని పరిశీలిస్తోంది</string>
     <string name="tool_call_action_send_sms">SMS సందేశాన్ని పంపుతోంది</string>
+    <string name="tab_apps">యాప్‌లు</string>
+    <string name="apps_intro">యాప్ చర్యలను చూడటానికి దానిని నొక్కండి. స్విచ్ ఒక చర్యను MCP టూల్‌గా అందిస్తుంది.</string>
+    <string name="apps_empty_title">సేవ్ చేసిన చర్యలు ఇంకా లేవు</string>
+    <string name="apps_empty_body">మీ యాప్‌లలో ఒకదానిలో ఒక పనిని నేర్చుకోమని మీ AI ఏజెంట్‌ను అడగండి. అది ఆ పనిని ఒకసారి చేసి, దశలను సేవ్ చేస్తుంది, తర్వాత చర్య ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="apps_unreadable">సేవ్ చేసిన ఒక చర్యను చదవడం సాధ్యం కాలేదు.</string>
+    <string name="apps_untitled">&lt;శీర్షిక లేనిది&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d చర్య</item>
+        <item quantity="other">%1$d చర్యలు</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d చర్య, ఆఫ్</item>
+        <item quantity="other">%1$d చర్యలు, ఆఫ్</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d చర్య, %2$d ఆఫ్</item>
+        <item quantity="other">%1$d చర్యలు, %2$d ఆఫ్</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">%2$dలో %1$d ఎంచుకోబడింది</item>
+        <item quantity="other">%2$dలో %1$d ఎంచుకోబడ్డాయి</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d ఎంచుకోబడింది</item>
+        <item quantity="other">%1$d ఎంచుకోబడ్డాయి</item>
+    </plurals>
+    <string name="apps_show_actions">%1$s చర్యలను చూపు</string>
+    <string name="apps_hide_actions">%1$s చర్యలను దాచు</string>
+    <string name="apps_expose_app">%1$s చర్యలను MCP టూల్స్‌గా అందించు</string>
+    <string name="apps_expose_action">%1$sను MCP టూల్‌గా అందించు</string>
+    <string name="apps_select_named">%1$sను ఎంచుకోండి</string>
+    <string name="apps_select">ఎంచుకోండి</string>
+    <string name="apps_more_options">మరిన్ని ఎంపికలు</string>
+    <string name="apps_export_actions">చర్యలను ఎగుమతి చేయి</string>
+    <string name="apps_import_actions">చర్యలను దిగుమతి చేయి</string>
+    <string name="apps_stop_selecting">ఎంపికను ఆపు</string>
+    <string name="apps_select_all">అన్నీ ఎంచుకోండి</string>
+    <string name="apps_unselect_all">అన్నీ ఎంపిక తీసివేయి</string>
+    <string name="apps_export">ఎగుమతి చేయి</string>
+    <string name="apps_import">దిగుమతి చేయి</string>
+    <string name="apps_delete">తొలగించు</string>
+    <string name="apps_delete_this">ఈ చర్యను తొలగించు</string>
+    <string name="apps_delete_cancel">రద్దు చేయి</string>
+    <string name="apps_delete_title_named">“%1$s”ను తొలగించాలా?</string>
+    <string name="apps_delete_title_untitled">%1$sను తొలగించాలా?</string>
+    <string name="apps_delete_body_one">AI ఏజెంట్‌లు ఇకపై %1$sను రన్ చేయలేవు. దానిని తిరిగి పొందడానికి, ఏజెంట్ దానిని మళ్లీ నేర్చుకోవాలి. యాప్‌లో ఏదీ మారదు.</string>
+    <string name="apps_delete_body">AI ఏజెంట్‌లు ఇకపై ఈ చర్యలను రన్ చేయలేవు. వాటిని తిరిగి పొందడానికి, ఏజెంట్ వాటిని మళ్లీ నేర్చుకోవాలి. యాప్‌లలో ఏదీ మారదు.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">%1$d చర్యను తొలగించాలా?</item>
+        <item quantity="other">%1$d చర్యలను తొలగించాలా?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$d చర్య తొలగించబడింది</item>
+        <item quantity="other">%1$d చర్యలు తొలగించబడ్డాయి</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">%1$d చర్య ఎగుమతి చేయబడింది</item>
+        <item quantity="other">%1$d చర్యలు ఎగుమతి చేయబడ్డాయి</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">%1$d చర్య దిగుమతి చేయబడింది, ఆఫ్‌లో ఉంది</item>
+        <item quantity="other">%1$d చర్యలు దిగుమతి చేయబడ్డాయి, ఆఫ్‌లో ఉన్నాయి</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">ఫైల్‌లో %1$d చర్య ఉంది. దిగుమతి చేసిన చర్యలు మొదట ఆఫ్‌లో ఉంటాయి, కాబట్టి మీరు ముందుగా వాటి దశలను తనిఖీ చేయవచ్చు.</item>
+        <item quantity="other">ఫైల్‌లో %1$d చర్యలు ఉన్నాయి. దిగుమతి చేసిన చర్యలు మొదట ఆఫ్‌లో ఉంటాయి, కాబట్టి మీరు ముందుగా వాటి దశలను తనిఖీ చేయవచ్చు.</item>
+    </plurals>
+    <string name="apps_import_replaces">ఇప్పటికే సేవ్ చేయబడింది. దిగుమతి చేస్తే అది భర్తీ అవుతుంది.</string>
+    <string name="apps_import_invalid">ఈ ఫైల్‌లో దిగుమతి చేయగల చర్యలు లేవు.</string>
+    <string name="apps_file_failed">ఫైల్‌ను చదవడం లేదా రాయడం సాధ్యం కాలేదు.</string>
+    <string name="apps_expose_title">MCP టూల్‌గా అందించు</string>
+    <string name="apps_expose_body">AI ఏజెంట్‌లు ఈ చర్యను చూసి, రన్ చేయగలవు</string>
+    <string name="apps_expose_app_off">ఈ యాప్‌లోని అన్ని చర్యలు ఆఫ్ చేయబడ్డాయి</string>
+    <string name="apps_tool_name">టూల్ పేరు</string>
+    <string name="apps_values">ఏజెంట్ పూరించే విలువలు</string>
+    <string name="apps_value_option">%1$s: true లేదా false</string>
+    <string name="apps_value_index">%1$s: అనేక మ్యాచ్‌లు ఉన్నప్పుడు, మ్యాచ్ సంఖ్య</string>
+    <string name="apps_steps">దశలు</string>
+    <string name="apps_done_when">పూర్తయినట్లు పరిగణించేది</string>
+    <string name="apps_done_when_shown">%1$s స్క్రీన్‌పై ఉంది</string>
+    <string name="apps_step_tap">%1$sను నొక్కు</string>
+    <string name="apps_step_long_press">%1$sను నొక్కి పట్టుకో</string>
+    <string name="apps_step_node_action">%2$sపై %1$s చేయి</string>
+    <string name="apps_step_scroll_to">%1$s వరకు స్క్రోల్ చేయి</string>
+    <string name="apps_step_scroll">%1$sను స్క్రోల్ చేయి</string>
+    <string name="apps_step_type">%2$sలో %1$s టైప్ చేయి</string>
+    <string name="apps_step_replace">%3$sలో %1$sను %2$sతో భర్తీ చేయి</string>
+    <string name="apps_step_clear">%1$sను క్లియర్ చేయి</string>
+    <string name="apps_step_press_key">%1$s నొక్కు</string>
+    <string name="apps_step_back">వెనుకకు వెళ్లు</string>
+    <string name="apps_step_close_keyboard">కీబోర్డ్‌ను మూసివేయి</string>
+    <string name="apps_step_open_file">%1$s ఫైల్‌ను తెరువు</string>
+    <string name="apps_step_other">%1$sను రన్ చేయి</string>
+    <string name="apps_step_optional">యాప్ దీనిని చూపి, %1$s true అయినప్పుడు మాత్రమే</string>
+    <string name="apps_step_index">అనేకం సరిపోలితే, ఏది అనేది %1$s చెబుతుంది</string>
 </resources>

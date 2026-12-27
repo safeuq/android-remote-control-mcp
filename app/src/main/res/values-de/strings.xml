@@ -1053,4 +1053,99 @@
     <string name="tool_call_action_list_sms">SMS werden aufgelistet</string>
     <string name="tool_call_action_peek_sms">SMS wird angesehen</string>
     <string name="tool_call_action_send_sms">SMS wird gesendet</string>
+    <string name="tab_apps">Apps</string>
+    <string name="apps_intro">Tippe auf eine App, um ihre Aktionen zu sehen. Der Schalter stellt eine Aktion als MCP-Tool bereit.</string>
+    <string name="apps_empty_title">Noch keine Aktionen</string>
+    <string name="apps_empty_body">Bitte deinen KI-Agenten, eine Aufgabe in einer deiner Apps zu lernen. Er führt sie einmal aus, speichert die Schritte und die Aktion erscheint hier.</string>
+    <string name="apps_unreadable">Eine gespeicherte Aktion kann nicht gelesen werden.</string>
+    <string name="apps_untitled">&lt;Ohne Titel&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d Aktion</item>
+        <item quantity="other">%1$d Aktionen</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d Aktion, aus</item>
+        <item quantity="other">%1$d Aktionen, aus</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d Aktion, %2$d aus</item>
+        <item quantity="other">%1$d Aktionen, %2$d aus</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">%1$d von %2$d ausgewählt</item>
+        <item quantity="other">%1$d von %2$d ausgewählt</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <string name="apps_show_actions">Aktionen von %1$s anzeigen</string>
+    <string name="apps_hide_actions">Aktionen von %1$s ausblenden</string>
+    <string name="apps_expose_app">Aktionen von %1$s als MCP-Tools bereitstellen</string>
+    <string name="apps_expose_action">%1$s als MCP-Tool bereitstellen</string>
+    <string name="apps_select_named">%1$s auswählen</string>
+    <string name="apps_select">Auswählen</string>
+    <string name="apps_more_options">Weitere Optionen</string>
+    <string name="apps_export_actions">Aktionen exportieren</string>
+    <string name="apps_import_actions">Aktionen importieren</string>
+    <string name="apps_stop_selecting">Auswahl beenden</string>
+    <string name="apps_select_all">Alle auswählen</string>
+    <string name="apps_unselect_all">Auswahl aufheben</string>
+    <string name="apps_export">Exportieren</string>
+    <string name="apps_import">Importieren</string>
+    <string name="apps_delete">Löschen</string>
+    <string name="apps_delete_this">Diese Aktion löschen</string>
+    <string name="apps_delete_cancel">Abbrechen</string>
+    <string name="apps_delete_title_named">„%1$s“ löschen?</string>
+    <string name="apps_delete_title_untitled">%1$s löschen?</string>
+    <string name="apps_delete_body_one">KI-Agenten können %1$s nicht mehr ausführen. Um die Aktion zurückzubekommen, muss ein Agent sie neu lernen. In der App selbst ändert sich nichts.</string>
+    <string name="apps_delete_body">KI-Agenten können diese Aktionen nicht mehr ausführen. Um sie zurückzubekommen, muss ein Agent sie neu lernen. In den Apps selbst ändert sich nichts.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">%1$d Aktion löschen?</item>
+        <item quantity="other">%1$d Aktionen löschen?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$d Aktion gelöscht</item>
+        <item quantity="other">%1$d Aktionen gelöscht</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">%1$d Aktion exportiert</item>
+        <item quantity="other">%1$d Aktionen exportiert</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">%1$d Aktion importiert, aus</item>
+        <item quantity="other">%1$d Aktionen importiert, aus</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">Die Datei enthält %1$d Aktion. Importierte Aktionen sind zunächst deaktiviert, damit du ihre Schritte erst prüfen kannst.</item>
+        <item quantity="other">Die Datei enthält %1$d Aktionen. Importierte Aktionen sind zunächst deaktiviert, damit du ihre Schritte erst prüfen kannst.</item>
+    </plurals>
+    <string name="apps_import_replaces">Schon gespeichert. Der Import ersetzt sie.</string>
+    <string name="apps_import_invalid">Diese Datei enthält keine Aktionen, die importiert werden können.</string>
+    <string name="apps_file_failed">Die Datei konnte nicht gelesen oder geschrieben werden.</string>
+    <string name="apps_expose_title">Als MCP-Tool bereitstellen</string>
+    <string name="apps_expose_body">KI-Agenten können diese Aktion sehen und ausführen</string>
+    <string name="apps_expose_app_off">Alle Aktionen dieser App sind deaktiviert</string>
+    <string name="apps_tool_name">Tool-Name</string>
+    <string name="apps_values">Vom Agenten ausgefüllte Werte</string>
+    <string name="apps_value_option">%1$s: true oder false</string>
+    <string name="apps_value_index">%1$s: Nummer des Treffers, wenn es mehrere gibt</string>
+    <string name="apps_steps">Schritte</string>
+    <string name="apps_done_when">Gilt als erledigt, wenn</string>
+    <string name="apps_done_when_shown">%1$s auf dem Bildschirm ist</string>
+    <string name="apps_step_tap">Auf %1$s tippen</string>
+    <string name="apps_step_long_press">%1$s gedrückt halten</string>
+    <string name="apps_step_node_action">%1$s auf %2$s ausführen</string>
+    <string name="apps_step_scroll_to">Zu %1$s scrollen</string>
+    <string name="apps_step_scroll">%1$s scrollen</string>
+    <string name="apps_step_type">%1$s in %2$s eingeben</string>
+    <string name="apps_step_replace">%1$s in %3$s durch %2$s ersetzen</string>
+    <string name="apps_step_clear">%1$s leeren</string>
+    <string name="apps_step_press_key">%1$s drücken</string>
+    <string name="apps_step_back">Zurückgehen</string>
+    <string name="apps_step_close_keyboard">Tastatur schließen</string>
+    <string name="apps_step_open_file">Datei %1$s öffnen</string>
+    <string name="apps_step_other">%1$s ausführen</string>
+    <string name="apps_step_optional">Nur, wenn die App es anzeigt und %1$s true ist</string>
+    <string name="apps_step_index">Bei mehreren Treffern gibt %1$s an, welcher gemeint ist</string>
 </resources>

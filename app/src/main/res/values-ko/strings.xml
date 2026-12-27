@@ -1039,4 +1039,89 @@
     <string name="tool_call_action_list_sms">SMS 메시지 목록 조회 중</string>
     <string name="tool_call_action_peek_sms">SMS 메시지 미리 보는 중</string>
     <string name="tool_call_action_send_sms">SMS 메시지 보내는 중</string>
+    <string name="tab_apps">앱</string>
+    <string name="apps_intro">앱을 탭하면 해당 작업이 표시됩니다. 스위치로 작업을 MCP 도구로 공개합니다.</string>
+    <string name="apps_empty_title">저장된 작업 없음</string>
+    <string name="apps_empty_body">AI 에이전트에게 앱의 일 하나를 배우도록 요청하세요. 에이전트가 그 일을 한 번 수행하고 단계를 저장하면 작업이 여기에 표시됩니다.</string>
+    <string name="apps_unreadable">저장된 작업 하나를 읽을 수 없습니다.</string>
+    <string name="apps_untitled">&lt;제목 없음&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="other">작업 %1$d개</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="other">작업 %1$d개, 꺼짐</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="other">작업 %1$d개, %2$d개 꺼짐</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="other">%2$d개 중 %1$d개 선택됨</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="other">%1$d개 선택됨</item>
+    </plurals>
+    <string name="apps_show_actions">%1$s의 작업 표시</string>
+    <string name="apps_hide_actions">%1$s의 작업 숨기기</string>
+    <string name="apps_expose_app">%1$s의 작업을 MCP 도구로 공개</string>
+    <string name="apps_expose_action">%1$s을(를) MCP 도구로 공개</string>
+    <string name="apps_select_named">%1$s 선택</string>
+    <string name="apps_select">선택</string>
+    <string name="apps_more_options">옵션 더보기</string>
+    <string name="apps_export_actions">작업 내보내기</string>
+    <string name="apps_import_actions">작업 가져오기</string>
+    <string name="apps_stop_selecting">선택 종료</string>
+    <string name="apps_select_all">모두 선택</string>
+    <string name="apps_unselect_all">모두 선택 해제</string>
+    <string name="apps_export">내보내기</string>
+    <string name="apps_import">가져오기</string>
+    <string name="apps_delete">삭제</string>
+    <string name="apps_delete_this">이 작업 삭제</string>
+    <string name="apps_delete_cancel">취소</string>
+    <string name="apps_delete_title_named">“%1$s”을(를) 삭제할까요?</string>
+    <string name="apps_delete_title_untitled">%1$s을(를) 삭제할까요?</string>
+    <string name="apps_delete_body_one">AI 에이전트가 더 이상 %1$s을(를) 실행할 수 없습니다. 되돌리려면 에이전트가 다시 배워야 합니다. 앱 자체는 아무것도 바뀌지 않습니다.</string>
+    <string name="apps_delete_body">AI 에이전트가 더 이상 이 작업들을 실행할 수 없습니다. 되돌리려면 에이전트가 다시 배워야 합니다. 앱 자체는 아무것도 바뀌지 않습니다.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="other">작업 %1$d개를 삭제할까요?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="other">작업 %1$d개 삭제됨</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="other">작업 %1$d개 내보냄</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="other">작업 %1$d개를 꺼진 상태로 가져옴</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="other">파일에 작업 %1$d개가 있습니다. 먼저 단계를 확인할 수 있도록 가져온 작업은 꺼진 상태로 시작합니다.</item>
+    </plurals>
+    <string name="apps_import_replaces">이미 저장되어 있습니다. 가져오면 기존 작업을 대체합니다.</string>
+    <string name="apps_import_invalid">이 파일에는 가져올 수 있는 작업이 없습니다.</string>
+    <string name="apps_file_failed">파일을 읽거나 쓸 수 없습니다.</string>
+    <string name="apps_expose_title">MCP 도구로 공개</string>
+    <string name="apps_expose_body">AI 에이전트가 이 작업을 보고 실행할 수 있습니다</string>
+    <string name="apps_expose_app_off">이 앱의 모든 작업이 꺼져 있습니다</string>
+    <string name="apps_tool_name">도구 이름</string>
+    <string name="apps_values">에이전트가 입력하는 값</string>
+    <string name="apps_value_option">%1$s: true 또는 false</string>
+    <string name="apps_value_index">%1$s: 일치 항목이 여러 개일 때의 번호</string>
+    <string name="apps_steps">단계</string>
+    <string name="apps_done_when">완료 조건</string>
+    <string name="apps_done_when_shown">화면에 %1$s 표시</string>
+    <string name="apps_step_tap">%1$s 탭하기</string>
+    <string name="apps_step_long_press">%1$s 길게 누르기</string>
+    <string name="apps_step_node_action">%2$s에서 %1$s 실행</string>
+    <string name="apps_step_scroll_to">%1$s까지 스크롤</string>
+    <string name="apps_step_scroll">%1$s 스크롤</string>
+    <string name="apps_step_type">%2$s에 %1$s 입력</string>
+    <string name="apps_step_replace">%3$s에서 %1$s을(를) %2$s(으)로 바꾸기</string>
+    <string name="apps_step_clear">%1$s 지우기</string>
+    <string name="apps_step_press_key">%1$s 키 누르기</string>
+    <string name="apps_step_back">뒤로 가기</string>
+    <string name="apps_step_close_keyboard">키보드 닫기</string>
+    <string name="apps_step_open_file">파일 %1$s 열기</string>
+    <string name="apps_step_other">%1$s 실행</string>
+    <string name="apps_step_optional">앱에 표시되고 %1$s 값이 true인 경우에만</string>
+    <string name="apps_step_index">일치 항목이 여러 개이면 %1$s 값으로 선택</string>
 </resources>

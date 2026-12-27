@@ -7,6 +7,7 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
@@ -59,7 +60,7 @@ fun MainScreen(
     val renewalModalVisible by arcTunnelRenewalViewModel.modalVisible.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
-    // Back on the Settings/About tab returns to the Server tab instead of leaving the app. The
+    // Back on the Apps/Settings/About tab returns to the Server tab instead of leaving the app. The
     // settings NavHost registers its own back callback AFTER this one, so it wins while its back
     // stack is non-empty: back inside a settings sub-screen still pops to the settings index first.
     BackHandler(enabled = selectedTabRoute != TopLevelRoute.Server.route) {
@@ -82,6 +83,7 @@ fun MainScreen(
             NavigationBar {
                 listOf(
                     Triple(TopLevelRoute.Server, Icons.Default.Dns, stringResource(R.string.tab_server)),
+                    Triple(TopLevelRoute.Apps, Icons.Default.Apps, stringResource(R.string.tab_apps)),
                     Triple(TopLevelRoute.Settings, Icons.Default.Settings, stringResource(R.string.tab_settings)),
                     Triple(TopLevelRoute.About, Icons.Default.Info, stringResource(R.string.tab_about)),
                 ).forEach { (route, icon, label) ->
@@ -120,6 +122,10 @@ fun MainScreen(
                     viewModel = viewModel,
                     arcTunnelViewModel = arcTunnelViewModel,
                 )
+            }
+
+            TopLevelRoute.Apps.route -> {
+                AppsScreen(modifier = Modifier.padding(paddingValues))
             }
 
             TopLevelRoute.Settings.route -> {

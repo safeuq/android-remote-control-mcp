@@ -1067,4 +1067,109 @@
     <string name="tool_call_action_list_sms">Listando mensajes SMS</string>
     <string name="tool_call_action_peek_sms">Ojeando un mensaje SMS</string>
     <string name="tool_call_action_send_sms">Enviando un mensaje SMS</string>
+    <string name="tab_apps">Apps</string>
+    <string name="apps_intro">Toca una app para ver sus acciones. El interruptor expone una acción como herramienta MCP.</string>
+    <string name="apps_empty_title">Aún no hay acciones guardadas</string>
+    <string name="apps_empty_body">Pide a tu agente de IA que aprenda una tarea en una de tus apps. Hace la tarea una vez, guarda los pasos y la acción aparece aquí.</string>
+    <string name="apps_unreadable">No se puede leer una acción guardada.</string>
+    <string name="apps_untitled">&lt;Sin título&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d acción</item>
+        <item quantity="many">%1$d acciones</item>
+        <item quantity="other">%1$d acciones</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d acción, desactivada</item>
+        <item quantity="many">%1$d acciones, desactivadas</item>
+        <item quantity="other">%1$d acciones, desactivadas</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d acción, desactivadas: %2$d</item>
+        <item quantity="many">%1$d acciones, desactivadas: %2$d</item>
+        <item quantity="other">%1$d acciones, desactivadas: %2$d</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">%1$d de %2$d seleccionada</item>
+        <item quantity="many">%1$d de %2$d seleccionadas</item>
+        <item quantity="other">%1$d de %2$d seleccionadas</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d seleccionada</item>
+        <item quantity="many">%1$d seleccionadas</item>
+        <item quantity="other">%1$d seleccionadas</item>
+    </plurals>
+    <string name="apps_show_actions">Mostrar las acciones de %1$s</string>
+    <string name="apps_hide_actions">Ocultar las acciones de %1$s</string>
+    <string name="apps_expose_app">Exponer las acciones de %1$s como herramientas MCP</string>
+    <string name="apps_expose_action">Exponer %1$s como herramienta MCP</string>
+    <string name="apps_select_named">Seleccionar %1$s</string>
+    <string name="apps_select">Seleccionar</string>
+    <string name="apps_more_options">Más opciones</string>
+    <string name="apps_export_actions">Exportar acciones</string>
+    <string name="apps_import_actions">Importar acciones</string>
+    <string name="apps_stop_selecting">Dejar de seleccionar</string>
+    <string name="apps_select_all">Seleccionar todo</string>
+    <string name="apps_unselect_all">Deseleccionar todo</string>
+    <string name="apps_export">Exportar</string>
+    <string name="apps_import">Importar</string>
+    <string name="apps_delete">Eliminar</string>
+    <string name="apps_delete_this">Eliminar esta acción</string>
+    <string name="apps_delete_cancel">Cancelar</string>
+    <string name="apps_delete_title_named">¿Eliminar “%1$s”?</string>
+    <string name="apps_delete_title_untitled">¿Eliminar %1$s?</string>
+    <string name="apps_delete_body_one">Los agentes de IA ya no podrán ejecutar %1$s. Para recuperarla, un agente tiene que volver a aprenderla. No cambia nada en la propia app.</string>
+    <string name="apps_delete_body">Los agentes de IA ya no podrán ejecutar estas acciones. Para recuperarlas, un agente tiene que volver a aprenderlas. No cambia nada en las propias apps.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">¿Eliminar %1$d acción?</item>
+        <item quantity="many">¿Eliminar %1$d acciones?</item>
+        <item quantity="other">¿Eliminar %1$d acciones?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$d acción eliminada</item>
+        <item quantity="many">%1$d acciones eliminadas</item>
+        <item quantity="other">%1$d acciones eliminadas</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">%1$d acción exportada</item>
+        <item quantity="many">%1$d acciones exportadas</item>
+        <item quantity="other">%1$d acciones exportadas</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">%1$d acción importada, desactivada</item>
+        <item quantity="many">%1$d acciones importadas, desactivadas</item>
+        <item quantity="other">%1$d acciones importadas, desactivadas</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">El archivo tiene %1$d acción. Las acciones importadas empiezan desactivadas para que puedas revisar antes sus pasos.</item>
+        <item quantity="many">El archivo tiene %1$d acciones. Las acciones importadas empiezan desactivadas para que puedas revisar antes sus pasos.</item>
+        <item quantity="other">El archivo tiene %1$d acciones. Las acciones importadas empiezan desactivadas para que puedas revisar antes sus pasos.</item>
+    </plurals>
+    <string name="apps_import_replaces">Ya está guardada. Al importarla, se reemplaza.</string>
+    <string name="apps_import_invalid">Este archivo no tiene acciones que se puedan importar.</string>
+    <string name="apps_file_failed">No se ha podido leer ni escribir el archivo.</string>
+    <string name="apps_expose_title">Exponer como herramienta MCP</string>
+    <string name="apps_expose_body">Los agentes de IA pueden ver y ejecutar esta acción</string>
+    <string name="apps_expose_app_off">Todas las acciones de esta app están desactivadas</string>
+    <string name="apps_tool_name">Nombre de la herramienta</string>
+    <string name="apps_values">Valores que rellena el agente</string>
+    <string name="apps_value_option">%1$s: true o false</string>
+    <string name="apps_value_index">%1$s: número de la coincidencia, cuando hay varias</string>
+    <string name="apps_steps">Pasos</string>
+    <string name="apps_done_when">Se da por hecha cuando</string>
+    <string name="apps_done_when_shown">%1$s está en la pantalla</string>
+    <string name="apps_step_tap">Tocar %1$s</string>
+    <string name="apps_step_long_press">Mantener pulsado %1$s</string>
+    <string name="apps_step_node_action">Hacer %1$s en %2$s</string>
+    <string name="apps_step_scroll_to">Desplazar hasta %1$s</string>
+    <string name="apps_step_scroll">Desplazar %1$s</string>
+    <string name="apps_step_type">Escribir %1$s en %2$s</string>
+    <string name="apps_step_replace">Reemplazar %1$s por %2$s en %3$s</string>
+    <string name="apps_step_clear">Borrar %1$s</string>
+    <string name="apps_step_press_key">Pulsar %1$s</string>
+    <string name="apps_step_back">Volver</string>
+    <string name="apps_step_close_keyboard">Cerrar el teclado</string>
+    <string name="apps_step_open_file">Abrir el archivo %1$s</string>
+    <string name="apps_step_other">Ejecutar %1$s</string>
+    <string name="apps_step_optional">Solo cuando la app lo muestra y %1$s es true</string>
+    <string name="apps_step_index">Cuando coinciden varios, %1$s indica cuál</string>
 </resources>

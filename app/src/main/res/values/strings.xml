@@ -23,9 +23,11 @@
     <!-- Title of the notification shown while the Event Channel runs -->
     <string name="notification_event_channel_title">Event Channel Running</string>
 
-    <!-- Bottom navigation bar: the three tabs of the app -->
+    <!-- Bottom navigation bar: the four tabs of the app -->
     <!-- Tab label -->
     <string name="tab_server">Server</string>
+    <!-- Tab label: the page with the actions that AI agents learned in other apps -->
+    <string name="tab_apps">Apps</string>
     <!-- Tab label -->
     <string name="tab_settings">Settings</string>
     <!-- Tab label -->
@@ -2163,4 +2165,164 @@
     <string name="tool_call_action_run_action" translatable="false">Running a learned action</string>
     <string name="mcp_tool_delete_action" translatable="false">Delete Learned Action</string>
     <string name="tool_call_action_delete_action" translatable="false">Deleting a learned action</string>
+
+    <!-- Apps tab: the tasks inside apps that AI agents learned and can repeat, called actions -->
+    <!-- Apps tab: text above the list of apps; MCP tool is a technical term -->
+    <string name="apps_intro">Tap an app to see its actions. The switch exposes an action as an MCP tool.</string>
+    <!-- Apps tab: title when there are no actions -->
+    <string name="apps_empty_title">No saved actions yet</string>
+    <!-- Apps tab: text when there are no actions -->
+    <string name="apps_empty_body">Ask your AI agent to learn a task in one of your apps. It does the task once, saves the steps, and the action appears here.</string>
+    <!-- Apps tab: error in place of the list, when the file of an action is damaged -->
+    <string name="apps_unreadable">A saved action cannot be read.</string>
+    <!-- Apps tab: shown in place of the title of an action that has none; keep the angle brackets, written as entities -->
+    <string name="apps_untitled">&lt;Untitled&gt;</string>
+    <!-- Apps tab: under the name of an app; %1$d is the number of its actions -->
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d action</item>
+        <item quantity="other">%1$d actions</item>
+    </plurals>
+    <!-- Apps tab: under the name of an app whose actions are all switched off; %1$d is the number of its actions -->
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d action, off</item>
+        <item quantity="other">%1$d actions, off</item>
+    </plurals>
+    <!-- Apps tab: under the name of an app; %1$d is the number of its actions (picks the plural form), %2$d how many of them are switched off -->
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d action, %2$d off</item>
+        <item quantity="other">%1$d actions, %2$d off</item>
+    </plurals>
+    <!-- Apps tab: under the name of an app while selecting; %1$d is how many of its actions are selected, %2$d the number of its actions (picks the plural form) -->
+    <plurals name="apps_selected_of">
+        <item quantity="one">%1$d of %2$d selected</item>
+        <item quantity="other">%1$d of %2$d selected</item>
+    </plurals>
+    <!-- Apps tab: title while selecting; %1$d is the number of selected actions -->
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <!-- Spoken by screen readers: button that shows the actions of an app; %1$s is the name of the app -->
+    <string name="apps_show_actions">Show the actions of %1$s</string>
+    <!-- Spoken by screen readers: button that hides the actions of an app; %1$s is the name of the app -->
+    <string name="apps_hide_actions">Hide the actions of %1$s</string>
+    <!-- Spoken by screen readers: switch for all actions of an app; %1$s is the name of the app -->
+    <string name="apps_expose_app">Expose the actions of %1$s as MCP tools</string>
+    <!-- Spoken by screen readers: switch of an action; %1$s is its title -->
+    <string name="apps_expose_action">Expose %1$s as MCP tool</string>
+    <!-- Spoken by screen readers: checkbox of an app or action; %1$s is its name -->
+    <string name="apps_select_named">Select %1$s</string>
+    <!-- Spoken by screen readers: what a long press on an app or action does -->
+    <string name="apps_select">Select</string>
+    <!-- Spoken by screen readers: button that opens the menu of the Apps tab -->
+    <string name="apps_more_options">More options</string>
+    <!-- Apps tab: menu item that starts choosing the actions to save to a file -->
+    <string name="apps_export_actions">Export actions</string>
+    <!-- Apps tab: menu item and button that opens a file of actions -->
+    <string name="apps_import_actions">Import actions</string>
+    <!-- Spoken by screen readers: button that ends the selection -->
+    <string name="apps_stop_selecting">Stop selecting</string>
+    <!-- Spoken by screen readers: button that selects every action -->
+    <string name="apps_select_all">Select all</string>
+    <!-- Spoken by screen readers: button that unselects every action -->
+    <string name="apps_unselect_all">Unselect all</string>
+    <!-- Spoken by screen readers: button that saves the selected actions to a file -->
+    <string name="apps_export">Export</string>
+    <!-- Spoken by screen readers: button that adds the selected actions of a file -->
+    <string name="apps_import">Import</string>
+    <!-- Button that deletes the selected actions; also spoken by screen readers -->
+    <string name="apps_delete">Delete</string>
+    <!-- Spoken by screen readers: button on the page of an action -->
+    <string name="apps_delete_this">Delete this action</string>
+    <!-- Button of the dialog that asks before deleting actions -->
+    <string name="apps_delete_cancel">Cancel</string>
+    <!-- Title of the dialog that asks before deleting an action; %1$s is its title -->
+    <string name="apps_delete_title_named">Delete “%1$s”?</string>
+    <!-- Title of the dialog that asks before deleting an action without a title; %1$s is its tool name, such as clock_set_timer -->
+    <string name="apps_delete_title_untitled">Delete %1$s?</string>
+    <!-- Text of the dialog that asks before deleting an action; %1$s is its tool name, such as clock_set_timer -->
+    <string name="apps_delete_body_one">AI agents can no longer run %1$s. To get it back, an agent has to learn it again. Nothing changes in the app itself.</string>
+    <!-- Text of the dialog that asks before deleting several actions -->
+    <string name="apps_delete_body">AI agents can no longer run these actions. To get them back, an agent has to learn them again. Nothing changes in the apps themselves.</string>
+    <!-- Title of the dialog that asks before deleting several actions; %1$d is their number -->
+    <plurals name="apps_delete_title">
+        <item quantity="one">Delete %1$d action?</item>
+        <item quantity="other">Delete %1$d actions?</item>
+    </plurals>
+    <!-- Apps tab: short message after deleting; %1$d is the number of actions -->
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$d action deleted</item>
+        <item quantity="other">%1$d actions deleted</item>
+    </plurals>
+    <!-- Apps tab: short message after saving actions to a file; %1$d is the number of actions -->
+    <plurals name="apps_exported">
+        <item quantity="one">%1$d action exported</item>
+        <item quantity="other">%1$d actions exported</item>
+    </plurals>
+    <!-- Apps tab: short message after adding actions from a file; %1$d is the number of actions -->
+    <plurals name="apps_imported">
+        <item quantity="one">%1$d action imported, switched off</item>
+        <item quantity="other">%1$d actions imported, switched off</item>
+    </plurals>
+    <!-- Apps tab: text above the actions of a file being imported; %1$d is the number of actions in it -->
+    <plurals name="apps_import_intro">
+        <item quantity="one">The file has %1$d action. Imported actions start switched off, so you can check their steps first.</item>
+        <item quantity="other">The file has %1$d actions. Imported actions start switched off, so you can check their steps first.</item>
+    </plurals>
+    <!-- Apps tab: under an action of the file being imported that is also on the device -->
+    <string name="apps_import_replaces">Already saved. Importing replaces it.</string>
+    <!-- Apps tab: error after choosing a file to import -->
+    <string name="apps_import_invalid">This file has no actions that can be imported.</string>
+    <!-- Apps tab: error when a file cannot be read or written -->
+    <string name="apps_file_failed">The file could not be read or written.</string>
+    <!-- Page of an action: title of the switch that lets AI agents use it; MCP tool is a technical term -->
+    <string name="apps_expose_title">Expose as MCP tool</string>
+    <!-- Page of an action: under the title of the switch -->
+    <string name="apps_expose_body">AI agents can see and run this action</string>
+    <!-- Page of an action: under the title of the switch, when the switch of the whole app is off -->
+    <string name="apps_expose_app_off">All actions of this app are switched off</string>
+    <!-- Page of an action: heading above its tool name, such as clock_set_timer -->
+    <string name="apps_tool_name">Tool name</string>
+    <!-- Page of an action: heading above the values that change from run to run -->
+    <string name="apps_values">Values the agent fills in</string>
+    <!-- Page of an action: a value that allows a step; %1$s is its name, such as accept; true and false stay in English -->
+    <string name="apps_value_option">%1$s: true or false</string>
+    <!-- Page of an action: a value that picks one of several items that look the same; %1$s is its name, such as which_contact -->
+    <string name="apps_value_index">%1$s: number of the match, when there are several</string>
+    <!-- Page of an action: heading above its steps -->
+    <string name="apps_steps">Steps</string>
+    <!-- Page of an action: heading above the sign that it worked -->
+    <string name="apps_done_when">Counts as done when</string>
+    <!-- Page of an action: the sign that it worked; %1$s is a text or item of the other app -->
+    <string name="apps_done_when_shown">%1$s is on the screen</string>
+    <!-- A step of an action; %1$s is a button or text of the other app -->
+    <string name="apps_step_tap">Tap %1$s</string>
+    <!-- A step of an action; %1$s is a button or text of the other app -->
+    <string name="apps_step_long_press">Press and hold %1$s</string>
+    <!-- A step of an action; %1$s is a technical name such as expand, %2$s an item of the other app -->
+    <string name="apps_step_node_action">Do %1$s on %2$s</string>
+    <!-- A step of an action; %1$s is an item of the other app -->
+    <string name="apps_step_scroll_to">Scroll to %1$s</string>
+    <!-- A step of an action; %1$s is a list of the other app -->
+    <string name="apps_step_scroll">Scroll %1$s</string>
+    <!-- A step of an action; %1$s is the text, %2$s the field of the other app -->
+    <string name="apps_step_type">Type %1$s into %2$s</string>
+    <!-- A step of an action; %1$s is the old text, %2$s the new text, %3$s the field of the other app -->
+    <string name="apps_step_replace">Replace %1$s with %2$s in %3$s</string>
+    <!-- A step of an action; %1$s is a text field of the other app -->
+    <string name="apps_step_clear">Clear %1$s</string>
+    <!-- A step of an action; %1$s is the name of a key, such as ENTER -->
+    <string name="apps_step_press_key">Press %1$s</string>
+    <!-- A step of an action: presses the back button -->
+    <string name="apps_step_back">Go back</string>
+    <!-- A step of an action: closes the on-screen keyboard -->
+    <string name="apps_step_close_keyboard">Close the keyboard</string>
+    <!-- A step of an action; %1$s is the path of a file -->
+    <string name="apps_step_open_file">Open the file %1$s</string>
+    <!-- A step of an action that has no text of its own; %1$s is the technical name of a tool -->
+    <string name="apps_step_other">Run %1$s</string>
+    <!-- Under a step of an action that is not always needed; %1$s is the name of a value, such as accept; true stays in English -->
+    <string name="apps_step_optional">Only when the app shows it and %1$s is true</string>
+    <!-- Under a step of an action; %1$s is the name of a value, such as which_contact -->
+    <string name="apps_step_index">When several match, %1$s says which one</string>
 </resources>

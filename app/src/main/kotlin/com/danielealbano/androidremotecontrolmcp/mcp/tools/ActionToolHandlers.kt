@@ -27,7 +27,7 @@ internal class ActionToolHandlers(
         val name = McpToolUtils.requireString(arguments, NAME)
         val examples = realValues(arguments, PARAMETERS)
         requireUsableExamples(examples)
-        val saved = deps.store.find(name)
+        val saved = deps.store.find(name)?.also(::requireOn)
         val fromStep = optionalFromStep(arguments)
         return deps.runner.exclusively {
             if (fromStep == null) {
@@ -51,6 +51,7 @@ internal class ActionToolHandlers(
             )
         }
         val packageId = requireNonEmpty(arguments, PACKAGE_ID)
+        requireAppOn(packageId)
         deps.recorder.start(Recording(name, requireNonEmpty(arguments, DESCRIPTION), packageId, examples))
         try {
             deps.runner.openAtFirstScreen(packageId)
@@ -76,7 +77,7 @@ internal class ActionToolHandlers(
             throw McpToolException.InvalidParams("'$FROM_STEP' must be between 1 and ${saved.steps.size + 1}")
         }
         val kept = saved.steps.take(fromStep - 1)
-        deps.recorder.start(Recording(name, saved.description, saved.packageId, examples, kept))
+        deps.recorder.start(Recording(name, saved.description, saved.packageId, examples, kept, saved.title))
         return McpToolUtils.textResult(
             "Recording '$name' again from step $fromStep, with ${kept.size} steps kept. Do the rest of the task from " +
                 "the screen shown now, then call learn_save." + droppedMarks(saved, fromStep),
@@ -112,7 +113,8 @@ internal class ActionToolHandlers(
         }
         val verify = ActionSelector(by, requireNonEmpty(arguments, VERIFY_VALUE), exactMatch = false)
         val options = stepNames(arguments, OPTIONAL_STEPS)
-        val action = deps.recorder.save(verify, options, stepNames(arguments, INDEX_STEPS), deps.store)
+        val title = McpToolUtils.optionalString(arguments, TITLE, "").trim().ifEmpty { null }
+        val action = deps.recorder.save(verify, options, stepNames(arguments, INDEX_STEPS), title, deps.store)
         val steps =
             action.steps.mapIndexed { index, step ->
                 "${index + 1}. ${step.tool}" + step.target?.let { " by ${it.by}" }.orEmpty() +
@@ -129,12 +131,18 @@ internal class ActionToolHandlers(
 
     fun listActions(arguments: JsonObject?): CallToolResult {
         val packageId = McpToolUtils.optionalString(arguments, PACKAGE_ID, "")
+        val off = deps.store.switchedOff()
+        val listed =
+            deps.store.list().filter {
+                (packageId.isEmpty() || it.packageId == packageId) && it.packageId !in off && it.name !in off
+            }
         val actions =
             buildJsonArray {
-                deps.store.list().filter { packageId.isEmpty() || it.packageId == packageId }.forEach { action ->
+                listed.forEach { action ->
                     add(
                         buildJsonObject {
                             put(NAME, action.name)
+                            action.title?.let { put(TITLE, it) }
                             put(DESCRIPTION, action.description)
                             put(PACKAGE_ID, action.packageId)
                             put(PARAMETERS, JsonArray(action.parameters.map(::JsonPrimitive)))
@@ -156,11 +164,27 @@ internal class ActionToolHandlers(
         val action =
             deps.store.find(name)
                 ?: throw McpToolException.InvalidParams("There is no action '$name': list_actions gives the saved ones")
+        requireOn(action)
         val given = realValues(arguments, ARGUMENTS)
         requireSameParameters(action, given.keys - action.options - action.indexes)
         action.options.forEach { requireSwitch(it, given[it]) }
         action.indexes.forEach { requireIndex(it, given[it]) }
         return deps.runner.run(action, given, registrar::handlerOf)
+    }
+
+    private fun requireOn(action: LearnedAction) {
+        requireAppOn(action.packageId)
+        if (action.name in deps.store.switchedOff()) {
+            throw McpToolException.PermissionDenied("The user has switched '${action.name}' off in the Apps tab")
+        }
+    }
+
+    private fun requireAppOn(packageId: String) {
+        if (packageId in deps.store.switchedOff()) {
+            throw McpToolException.PermissionDenied(
+                "The user has switched the learned actions of '$packageId' off in the Apps tab",
+            )
+        }
     }
 
     private fun requireIndex(
@@ -195,6 +219,11 @@ internal class ActionToolHandlers(
 
     fun deleteAction(arguments: JsonObject?): CallToolResult {
         val name = McpToolUtils.requireString(arguments, NAME)
+        try {
+            deps.store.find(name)?.let(::requireOn)
+        } catch (_: McpToolException.InternalError) {
+            // An action that cannot be read can still be deleted
+        }
         val deleted = deps.store.delete(name)
         return McpToolUtils.textResult(if (deleted) "Deleted '$name'." else "There is no action '$name'.")
     }
@@ -248,6 +277,7 @@ internal class ActionToolHandlers(
 
     companion object {
         const val NAME = "name"
+        const val TITLE = "title"
         const val DESCRIPTION = "description"
         const val PACKAGE_ID = "package_id"
         const val PARAMETERS = "parameters"

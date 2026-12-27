@@ -1053,4 +1053,99 @@
     <string name="tool_call_action_list_sms">SMS संदेशों की सूची बना रहा है</string>
     <string name="tool_call_action_peek_sms">SMS संदेश की झलक देखी जा रही है</string>
     <string name="tool_call_action_send_sms">SMS संदेश भेज रहा है</string>
+    <string name="tab_apps">ऐप्लिकेशन</string>
+    <string name="apps_intro">किसी ऐप्लिकेशन की कार्रवाइयां देखने के लिए उस पर टैप करें. स्विच से कोई कार्रवाई MCP टूल के तौर पर उपलब्ध होती है.</string>
+    <string name="apps_empty_title">अभी कोई कार्रवाई सेव नहीं है</string>
+    <string name="apps_empty_body">अपने AI एजेंट से अपने किसी ऐप्लिकेशन का कोई काम सीखने को कहें. वह काम को एक बार करता है, चरण सेव करता है, और कार्रवाई यहां दिखने लगती है.</string>
+    <string name="apps_unreadable">सेव की गई एक कार्रवाई पढ़ी नहीं जा सकती.</string>
+    <string name="apps_untitled">&lt;बिना शीर्षक&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d कार्रवाई</item>
+        <item quantity="other">%1$d कार्रवाइयां</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d कार्रवाई, बंद</item>
+        <item quantity="other">%1$d कार्रवाइयां, बंद</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d कार्रवाई, %2$d बंद</item>
+        <item quantity="other">%1$d कार्रवाइयां, %2$d बंद</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">%2$d में से %1$d चुनी गई</item>
+        <item quantity="other">%2$d में से %1$d चुनी गईं</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d चुनी गई</item>
+        <item quantity="other">%1$d चुनी गईं</item>
+    </plurals>
+    <string name="apps_show_actions">%1$s की कार्रवाइयां दिखाएं</string>
+    <string name="apps_hide_actions">%1$s की कार्रवाइयां छिपाएं</string>
+    <string name="apps_expose_app">%1$s की कार्रवाइयां MCP टूल के तौर पर उपलब्ध कराएं</string>
+    <string name="apps_expose_action">%1$s को MCP टूल के तौर पर उपलब्ध कराएं</string>
+    <string name="apps_select_named">%1$s चुनें</string>
+    <string name="apps_select">चुनें</string>
+    <string name="apps_more_options">ज़्यादा विकल्प</string>
+    <string name="apps_export_actions">कार्रवाइयां एक्सपोर्ट करें</string>
+    <string name="apps_import_actions">कार्रवाइयां इंपोर्ट करें</string>
+    <string name="apps_stop_selecting">चुनना बंद करें</string>
+    <string name="apps_select_all">सभी चुनें</string>
+    <string name="apps_unselect_all">सभी का चयन हटाएं</string>
+    <string name="apps_export">एक्सपोर्ट करें</string>
+    <string name="apps_import">इंपोर्ट करें</string>
+    <string name="apps_delete">मिटाएं</string>
+    <string name="apps_delete_this">यह कार्रवाई मिटाएं</string>
+    <string name="apps_delete_cancel">रद्द करें</string>
+    <string name="apps_delete_title_named">“%1$s” को मिटाएं?</string>
+    <string name="apps_delete_title_untitled">%1$s को मिटाएं?</string>
+    <string name="apps_delete_body_one">AI एजेंट अब %1$s को नहीं चला पाएंगे. इसे वापस पाने के लिए, किसी एजेंट को इसे फिर से सीखना होगा. ऐप्लिकेशन में कुछ नहीं बदलता.</string>
+    <string name="apps_delete_body">AI एजेंट अब इन कार्रवाइयों को नहीं चला पाएंगे. इन्हें वापस पाने के लिए, किसी एजेंट को इन्हें फिर से सीखना होगा. ऐप्लिकेशन में कुछ नहीं बदलता.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">%1$d कार्रवाई मिटाएं?</item>
+        <item quantity="other">%1$d कार्रवाइयां मिटाएं?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$d कार्रवाई मिटाई गई</item>
+        <item quantity="other">%1$d कार्रवाइयां मिटाई गईं</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">%1$d कार्रवाई एक्सपोर्ट की गई</item>
+        <item quantity="other">%1$d कार्रवाइयां एक्सपोर्ट की गईं</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">%1$d कार्रवाई इंपोर्ट की गई, बंद है</item>
+        <item quantity="other">%1$d कार्रवाइयां इंपोर्ट की गईं, बंद हैं</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">फ़ाइल में %1$d कार्रवाई है. इंपोर्ट की गई कार्रवाइयां शुरू में बंद रहती हैं, ताकि आप पहले उनके चरण जांच सकें.</item>
+        <item quantity="other">फ़ाइल में %1$d कार्रवाइयां हैं. इंपोर्ट की गई कार्रवाइयां शुरू में बंद रहती हैं, ताकि आप पहले उनके चरण जांच सकें.</item>
+    </plurals>
+    <string name="apps_import_replaces">पहले से सेव है. इंपोर्ट करने पर यह बदल जाएगी.</string>
+    <string name="apps_import_invalid">इस फ़ाइल में इंपोर्ट करने लायक कोई कार्रवाई नहीं है.</string>
+    <string name="apps_file_failed">फ़ाइल पढ़ी या लिखी नहीं जा सकी.</string>
+    <string name="apps_expose_title">MCP टूल के तौर पर उपलब्ध कराएं</string>
+    <string name="apps_expose_body">AI एजेंट इस कार्रवाई को देख और चला सकते हैं</string>
+    <string name="apps_expose_app_off">इस ऐप्लिकेशन की सभी कार्रवाइयां बंद हैं</string>
+    <string name="apps_tool_name">टूल का नाम</string>
+    <string name="apps_values">एजेंट जो वैल्यू भरता है</string>
+    <string name="apps_value_option">%1$s: true या false</string>
+    <string name="apps_value_index">%1$s: कई मैच होने पर, मैच का नंबर</string>
+    <string name="apps_steps">चरण</string>
+    <string name="apps_done_when">पूरा माना जाता है, जब</string>
+    <string name="apps_done_when_shown">%1$s स्क्रीन पर हो</string>
+    <string name="apps_step_tap">%1$s पर टैप करें</string>
+    <string name="apps_step_long_press">%1$s को दबाकर रखें</string>
+    <string name="apps_step_node_action">%2$s पर %1$s करें</string>
+    <string name="apps_step_scroll_to">%1$s तक स्क्रोल करें</string>
+    <string name="apps_step_scroll">%1$s को स्क्रोल करें</string>
+    <string name="apps_step_type">%2$s में %1$s टाइप करें</string>
+    <string name="apps_step_replace">%3$s में %1$s को %2$s से बदलें</string>
+    <string name="apps_step_clear">%1$s को खाली करें</string>
+    <string name="apps_step_press_key">%1$s दबाएं</string>
+    <string name="apps_step_back">वापस जाएं</string>
+    <string name="apps_step_close_keyboard">कीबोर्ड बंद करें</string>
+    <string name="apps_step_open_file">फ़ाइल %1$s खोलें</string>
+    <string name="apps_step_other">%1$s चलाएं</string>
+    <string name="apps_step_optional">सिर्फ़ तब, जब ऐप्लिकेशन इसे दिखाए और %1$s true हो</string>
+    <string name="apps_step_index">कई मैच होने पर, %1$s बताता है कि कौनसा</string>
 </resources>

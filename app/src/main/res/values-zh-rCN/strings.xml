@@ -1039,4 +1039,89 @@
     <string name="tool_call_action_list_sms">正在列出短信</string>
     <string name="tool_call_action_peek_sms">正在预览短信</string>
     <string name="tool_call_action_send_sms">正在发送短信</string>
+    <string name="tab_apps">应用</string>
+    <string name="apps_intro">点按应用即可查看其操作。开关用于将操作作为 MCP 工具开放。</string>
+    <string name="apps_empty_title">尚无已保存的操作</string>
+    <string name="apps_empty_body">让您的 AI 智能体学习您某个应用中的一项任务。它会执行一次该任务并保存步骤，之后该操作就会显示在这里。</string>
+    <string name="apps_unreadable">无法读取某个已保存的操作。</string>
+    <string name="apps_untitled">&lt;无标题&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="other">%1$d 项操作</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="other">%1$d 项操作，已关闭</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="other">%1$d 项操作，%2$d 项已关闭</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="other">已选择 %1$d 项，共 %2$d 项</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+    <string name="apps_show_actions">显示 %1$s 的操作</string>
+    <string name="apps_hide_actions">隐藏 %1$s 的操作</string>
+    <string name="apps_expose_app">将 %1$s 的操作作为 MCP 工具开放</string>
+    <string name="apps_expose_action">将 %1$s 作为 MCP 工具开放</string>
+    <string name="apps_select_named">选择 %1$s</string>
+    <string name="apps_select">选择</string>
+    <string name="apps_more_options">更多选项</string>
+    <string name="apps_export_actions">导出操作</string>
+    <string name="apps_import_actions">导入操作</string>
+    <string name="apps_stop_selecting">停止选择</string>
+    <string name="apps_select_all">全选</string>
+    <string name="apps_unselect_all">取消全选</string>
+    <string name="apps_export">导出</string>
+    <string name="apps_import">导入</string>
+    <string name="apps_delete">删除</string>
+    <string name="apps_delete_this">删除此操作</string>
+    <string name="apps_delete_cancel">取消</string>
+    <string name="apps_delete_title_named">要删除“%1$s”吗？</string>
+    <string name="apps_delete_title_untitled">要删除 %1$s 吗？</string>
+    <string name="apps_delete_body_one">AI 智能体将无法再运行 %1$s。如需恢复，必须让智能体重新学习。应用本身不会有任何改变。</string>
+    <string name="apps_delete_body">AI 智能体将无法再运行这些操作。如需恢复，必须让智能体重新学习。应用本身不会有任何改变。</string>
+    <plurals name="apps_delete_title">
+        <item quantity="other">要删除 %1$d 项操作吗？</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="other">已删除 %1$d 项操作</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="other">已导出 %1$d 项操作</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="other">已导入 %1$d 项操作，均已关闭</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="other">该文件包含 %1$d 项操作。导入的操作默认处于关闭状态，方便您先检查其步骤。</item>
+    </plurals>
+    <string name="apps_import_replaces">已保存。导入后将替换现有操作。</string>
+    <string name="apps_import_invalid">此文件中没有可导入的操作。</string>
+    <string name="apps_file_failed">无法读取或写入该文件。</string>
+    <string name="apps_expose_title">作为 MCP 工具开放</string>
+    <string name="apps_expose_body">AI 智能体可以查看并运行此操作</string>
+    <string name="apps_expose_app_off">此应用的所有操作均已关闭</string>
+    <string name="apps_tool_name">工具名称</string>
+    <string name="apps_values">由智能体填写的值</string>
+    <string name="apps_value_option">%1$s：true 或 false</string>
+    <string name="apps_value_index">%1$s：有多个匹配项时，指定第几个</string>
+    <string name="apps_steps">步骤</string>
+    <string name="apps_done_when">完成条件</string>
+    <string name="apps_done_when_shown">屏幕上显示 %1$s</string>
+    <string name="apps_step_tap">点按 %1$s</string>
+    <string name="apps_step_long_press">长按 %1$s</string>
+    <string name="apps_step_node_action">对 %2$s 执行 %1$s</string>
+    <string name="apps_step_scroll_to">滚动到 %1$s</string>
+    <string name="apps_step_scroll">滚动 %1$s</string>
+    <string name="apps_step_type">在 %2$s 中输入 %1$s</string>
+    <string name="apps_step_replace">在 %3$s 中将 %1$s 替换为 %2$s</string>
+    <string name="apps_step_clear">清除 %1$s</string>
+    <string name="apps_step_press_key">按 %1$s 键</string>
+    <string name="apps_step_back">返回</string>
+    <string name="apps_step_close_keyboard">关闭键盘</string>
+    <string name="apps_step_open_file">打开文件 %1$s</string>
+    <string name="apps_step_other">运行 %1$s</string>
+    <string name="apps_step_optional">仅当应用显示该项且 %1$s 为 true 时</string>
+    <string name="apps_step_index">有多个匹配项时，由 %1$s 指定是哪一个</string>
 </resources>

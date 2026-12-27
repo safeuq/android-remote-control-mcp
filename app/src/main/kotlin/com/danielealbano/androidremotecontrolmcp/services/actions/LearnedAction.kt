@@ -34,7 +34,10 @@ data class ActionStep(
     val indexName: String? get() = target?.index?.removeSurrounding("{", "}")
 }
 
-/** A task learned once in the app [packageId]: its [steps], and the node that shows on screen once it worked. */
+/**
+ * A task learned once in the app [packageId]: its [steps], and the node that shows on screen once it worked. [title] is
+ * what people see instead of [name], null for an action saved without one.
+ */
 @Serializable
 data class LearnedAction(
     val name: String,
@@ -43,6 +46,7 @@ data class LearnedAction(
     val parameters: List<String>,
     val steps: List<ActionStep>,
     val verify: ActionSelector,
+    val title: String? = null,
 ) {
     val options: Set<String> get() = steps.mapNotNullTo(LinkedHashSet()) { it.optionName }
 

@@ -98,6 +98,11 @@ private fun registerLearnTools(
                 put("description", "Selector criteria")
             }
             stringProperty(ActionToolHandlers.VERIFY_VALUE, "Selector value: matches when contained, ignoring case")
+            stringProperty(
+                ActionToolHandlers.TITLE,
+                "Always give a new action one: a short title for people, such as \"Delete a flow\", shown on the " +
+                    "device. Left out in a repair, the action keeps the title it had",
+            )
             stringMapProperty(
                 ActionToolHandlers.OPTIONAL_STEPS,
                 "Steps for something the app does not always show, such as a warning: the option that allows each, " +

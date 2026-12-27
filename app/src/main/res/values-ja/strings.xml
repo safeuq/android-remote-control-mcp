@@ -1039,4 +1039,89 @@
     <string name="tool_call_action_list_sms">SMS メッセージを一覧表示しています</string>
     <string name="tool_call_action_peek_sms">SMS メッセージを確認しています</string>
     <string name="tool_call_action_send_sms">SMS メッセージを送信しています</string>
+    <string name="tab_apps">アプリ</string>
+    <string name="apps_intro">アプリをタップするとアクションが表示されます。スイッチをオンにすると、アクションが MCP ツールとして公開されます。</string>
+    <string name="apps_empty_title">保存したアクションはありません</string>
+    <string name="apps_empty_body">お使いのアプリでの作業を覚えるよう AI エージェントに依頼してください。エージェントがその作業を一度実行して手順を保存すると、アクションがここに表示されます。</string>
+    <string name="apps_unreadable">保存したアクションの 1 つを読み込めません。</string>
+    <string name="apps_untitled">&lt;無題&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="other">%1$d 件のアクション</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="other">%1$d 件のアクション、オフ</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="other">%1$d 件のアクション、%2$d 件オフ</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="other">%2$d 件中 %1$d 件を選択中</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="other">%1$d 件選択中</item>
+    </plurals>
+    <string name="apps_show_actions">%1$s のアクションを表示</string>
+    <string name="apps_hide_actions">%1$s のアクションを非表示</string>
+    <string name="apps_expose_app">%1$s のアクションを MCP ツールとして公開</string>
+    <string name="apps_expose_action">%1$s を MCP ツールとして公開</string>
+    <string name="apps_select_named">%1$s を選択</string>
+    <string name="apps_select">選択</string>
+    <string name="apps_more_options">その他のオプション</string>
+    <string name="apps_export_actions">アクションをエクスポート</string>
+    <string name="apps_import_actions">アクションをインポート</string>
+    <string name="apps_stop_selecting">選択を終了</string>
+    <string name="apps_select_all">すべて選択</string>
+    <string name="apps_unselect_all">すべて選択解除</string>
+    <string name="apps_export">エクスポート</string>
+    <string name="apps_import">インポート</string>
+    <string name="apps_delete">削除</string>
+    <string name="apps_delete_this">このアクションを削除</string>
+    <string name="apps_delete_cancel">キャンセル</string>
+    <string name="apps_delete_title_named">「%1$s」を削除しますか？</string>
+    <string name="apps_delete_title_untitled">%1$s を削除しますか？</string>
+    <string name="apps_delete_body_one">AI エージェントは %1$s を実行できなくなります。元に戻すには、エージェントにもう一度覚えさせる必要があります。アプリ自体は何も変わりません。</string>
+    <string name="apps_delete_body">AI エージェントはこれらのアクションを実行できなくなります。元に戻すには、エージェントにもう一度覚えさせる必要があります。アプリ自体は何も変わりません。</string>
+    <plurals name="apps_delete_title">
+        <item quantity="other">%1$d 件のアクションを削除しますか？</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="other">%1$d 件のアクションを削除しました</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="other">%1$d 件のアクションをエクスポートしました</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="other">%1$d 件のアクションをオフの状態でインポートしました</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="other">ファイルには %1$d 件のアクションがあります。先に手順を確認できるよう、インポートしたアクションは最初はオフになっています。</item>
+    </plurals>
+    <string name="apps_import_replaces">保存済みです。インポートすると置き換えられます。</string>
+    <string name="apps_import_invalid">このファイルにはインポートできるアクションがありません。</string>
+    <string name="apps_file_failed">ファイルの読み取りまたは書き込みができませんでした。</string>
+    <string name="apps_expose_title">MCP ツールとして公開</string>
+    <string name="apps_expose_body">AI エージェントがこのアクションを表示して実行できます</string>
+    <string name="apps_expose_app_off">このアプリのアクションはすべてオフです</string>
+    <string name="apps_tool_name">ツール名</string>
+    <string name="apps_values">エージェントが入力する値</string>
+    <string name="apps_value_option">%1$s: true または false</string>
+    <string name="apps_value_index">%1$s: 一致する項目が複数ある場合の番号</string>
+    <string name="apps_steps">手順</string>
+    <string name="apps_done_when">完了とみなす条件</string>
+    <string name="apps_done_when_shown">画面に %1$s が表示されている</string>
+    <string name="apps_step_tap">%1$s をタップ</string>
+    <string name="apps_step_long_press">%1$s を長押し</string>
+    <string name="apps_step_node_action">%2$s で %1$s を実行</string>
+    <string name="apps_step_scroll_to">%1$s までスクロール</string>
+    <string name="apps_step_scroll">%1$s をスクロール</string>
+    <string name="apps_step_type">%2$s に %1$s を入力</string>
+    <string name="apps_step_replace">%3$s の %1$s を %2$s に置換</string>
+    <string name="apps_step_clear">%1$s を消去</string>
+    <string name="apps_step_press_key">%1$s キーを押す</string>
+    <string name="apps_step_back">戻る</string>
+    <string name="apps_step_close_keyboard">キーボードを閉じる</string>
+    <string name="apps_step_open_file">ファイル %1$s を開く</string>
+    <string name="apps_step_other">%1$s を実行</string>
+    <string name="apps_step_optional">アプリに表示され、かつ %1$s が true の場合のみ</string>
+    <string name="apps_step_index">一致する項目が複数ある場合は、%1$s でどれかを指定</string>
 </resources>

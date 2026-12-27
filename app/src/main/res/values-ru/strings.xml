@@ -1081,4 +1081,119 @@
     <string name="tool_call_action_list_sms">Получение списка SMS</string>
     <string name="tool_call_action_peek_sms">Просмотр SMS</string>
     <string name="tool_call_action_send_sms">Отправка SMS</string>
+    <string name="tab_apps">Приложения</string>
+    <string name="apps_intro">Нажмите на приложение, чтобы увидеть его действия. Переключатель открывает действие как инструмент MCP.</string>
+    <string name="apps_empty_title">Сохраненных действий пока нет</string>
+    <string name="apps_empty_body">Попросите ИИ-агента выучить задачу в одном из ваших приложений. Он выполнит ее один раз, сохранит шаги, и действие появится здесь.</string>
+    <string name="apps_unreadable">Не удается прочитать сохраненное действие.</string>
+    <string name="apps_untitled">&lt;Без названия&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d действие</item>
+        <item quantity="few">%1$d действия</item>
+        <item quantity="many">%1$d действий</item>
+        <item quantity="other">%1$d действия</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d действие, отключено</item>
+        <item quantity="few">%1$d действия, отключено</item>
+        <item quantity="many">%1$d действий, отключено</item>
+        <item quantity="other">%1$d действия, отключено</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d действие, отключено: %2$d</item>
+        <item quantity="few">%1$d действия, отключено: %2$d</item>
+        <item quantity="many">%1$d действий, отключено: %2$d</item>
+        <item quantity="other">%1$d действия, отключено: %2$d</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">Выбрано %1$d из %2$d</item>
+        <item quantity="few">Выбрано %1$d из %2$d</item>
+        <item quantity="many">Выбрано %1$d из %2$d</item>
+        <item quantity="other">Выбрано %1$d из %2$d</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">Выбрано: %1$d</item>
+        <item quantity="few">Выбрано: %1$d</item>
+        <item quantity="many">Выбрано: %1$d</item>
+        <item quantity="other">Выбрано: %1$d</item>
+    </plurals>
+    <string name="apps_show_actions">Показать действия приложения %1$s</string>
+    <string name="apps_hide_actions">Скрыть действия приложения %1$s</string>
+    <string name="apps_expose_app">Открыть действия приложения %1$s как инструменты MCP</string>
+    <string name="apps_expose_action">Открыть %1$s как инструмент MCP</string>
+    <string name="apps_select_named">Выбрать %1$s</string>
+    <string name="apps_select">Выбрать</string>
+    <string name="apps_more_options">Другие параметры</string>
+    <string name="apps_export_actions">Экспорт действий</string>
+    <string name="apps_import_actions">Импорт действий</string>
+    <string name="apps_stop_selecting">Отменить выбор</string>
+    <string name="apps_select_all">Выбрать все</string>
+    <string name="apps_unselect_all">Снять выбор со всех</string>
+    <string name="apps_export">Экспортировать</string>
+    <string name="apps_import">Импортировать</string>
+    <string name="apps_delete">Удалить</string>
+    <string name="apps_delete_this">Удалить это действие</string>
+    <string name="apps_delete_cancel">Отмена</string>
+    <string name="apps_delete_title_named">Удалить «%1$s»?</string>
+    <string name="apps_delete_title_untitled">Удалить %1$s?</string>
+    <string name="apps_delete_body_one">ИИ-агенты больше не смогут выполнять %1$s. Чтобы вернуть это действие, агенту придется выучить его заново. В самом приложении ничего не изменится.</string>
+    <string name="apps_delete_body">ИИ-агенты больше не смогут выполнять эти действия. Чтобы вернуть их, агенту придется выучить их заново. В самих приложениях ничего не изменится.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">Удалить %1$d действие?</item>
+        <item quantity="few">Удалить %1$d действия?</item>
+        <item quantity="many">Удалить %1$d действий?</item>
+        <item quantity="other">Удалить %1$d действия?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">Удалено %1$d действие</item>
+        <item quantity="few">Удалено %1$d действия</item>
+        <item quantity="many">Удалено %1$d действий</item>
+        <item quantity="other">Удалено %1$d действия</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">Экспортировано %1$d действие</item>
+        <item quantity="few">Экспортировано %1$d действия</item>
+        <item quantity="many">Экспортировано %1$d действий</item>
+        <item quantity="other">Экспортировано %1$d действия</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">Импортировано и отключено: %1$d действие</item>
+        <item quantity="few">Импортировано и отключено: %1$d действия</item>
+        <item quantity="many">Импортировано и отключено: %1$d действий</item>
+        <item quantity="other">Импортировано и отключено: %1$d действия</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">В файле %1$d действие. Импортированные действия сначала отключены, чтобы вы могли проверить их шаги.</item>
+        <item quantity="few">В файле %1$d действия. Импортированные действия сначала отключены, чтобы вы могли проверить их шаги.</item>
+        <item quantity="many">В файле %1$d действий. Импортированные действия сначала отключены, чтобы вы могли проверить их шаги.</item>
+        <item quantity="other">В файле %1$d действия. Импортированные действия сначала отключены, чтобы вы могли проверить их шаги.</item>
+    </plurals>
+    <string name="apps_import_replaces">Уже сохранено. Импорт заменит его.</string>
+    <string name="apps_import_invalid">В этом файле нет действий, которые можно импортировать.</string>
+    <string name="apps_file_failed">Не удалось прочитать или записать файл.</string>
+    <string name="apps_expose_title">Сделать инструментом MCP</string>
+    <string name="apps_expose_body">ИИ-агенты могут видеть и выполнять это действие</string>
+    <string name="apps_expose_app_off">Все действия этого приложения отключены</string>
+    <string name="apps_tool_name">Название инструмента</string>
+    <string name="apps_values">Значения, которые вводит агент</string>
+    <string name="apps_value_option">%1$s: true или false</string>
+    <string name="apps_value_index">%1$s: номер совпадения, если их несколько</string>
+    <string name="apps_steps">Шаги</string>
+    <string name="apps_done_when">Считается выполненным, когда</string>
+    <string name="apps_done_when_shown">%1$s отображается на экране</string>
+    <string name="apps_step_tap">Нажать %1$s</string>
+    <string name="apps_step_long_press">Нажать и удерживать %1$s</string>
+    <string name="apps_step_node_action">Выполнить %1$s для %2$s</string>
+    <string name="apps_step_scroll_to">Прокрутить до %1$s</string>
+    <string name="apps_step_scroll">Прокрутить %1$s</string>
+    <string name="apps_step_type">Ввести %1$s в %2$s</string>
+    <string name="apps_step_replace">Заменить %1$s на %2$s в %3$s</string>
+    <string name="apps_step_clear">Очистить %1$s</string>
+    <string name="apps_step_press_key">Нажать %1$s</string>
+    <string name="apps_step_back">Назад</string>
+    <string name="apps_step_close_keyboard">Закрыть клавиатуру</string>
+    <string name="apps_step_open_file">Открыть файл %1$s</string>
+    <string name="apps_step_other">Выполнить %1$s</string>
+    <string name="apps_step_optional">Только если приложение это показывает и %1$s равно true</string>
+    <string name="apps_step_index">Если совпадений несколько, %1$s указывает нужное</string>
 </resources>

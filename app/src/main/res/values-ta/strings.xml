@@ -1053,4 +1053,99 @@
     <string name="tool_call_action_list_sms">SMS செய்திகளைப் பட்டியலிடுகிறது</string>
     <string name="tool_call_action_peek_sms">SMS செய்தியை எட்டிப்பார்க்கிறது</string>
     <string name="tool_call_action_send_sms">SMS செய்தியை அனுப்புகிறது</string>
+    <string name="tab_apps">ஆப்ஸ்</string>
+    <string name="apps_intro">ஆப்ஸின் செயல்களைப் பார்க்க அதைத் தட்டவும். ஸ்விட்ச் ஒரு செயலை MCP கருவியாக வழங்கும்.</string>
+    <string name="apps_empty_title">சேமித்த செயல்கள் இல்லை</string>
+    <string name="apps_empty_body">உங்கள் ஆப்ஸ் ஒன்றில் ஒரு பணியைக் கற்றுக்கொள்ள உங்கள் AI ஏஜென்ட்டிடம் சொல்லுங்கள். அது பணியை ஒருமுறை செய்து, படிகளைச் சேமிக்கும், பின்னர் செயல் இங்கே தோன்றும்.</string>
+    <string name="apps_unreadable">சேமித்த ஒரு செயலைப் படிக்க முடியவில்லை.</string>
+    <string name="apps_untitled">&lt;தலைப்பில்லாதது&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="one">%1$d செயல்</item>
+        <item quantity="other">%1$d செயல்கள்</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="one">%1$d செயல், ஆஃப்</item>
+        <item quantity="other">%1$d செயல்கள், ஆஃப்</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="one">%1$d செயல், %2$d ஆஃப்</item>
+        <item quantity="other">%1$d செயல்கள், %2$d ஆஃப்</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="one">%2$d இல் %1$d தேர்ந்தெடுக்கப்பட்டது</item>
+        <item quantity="other">%2$d இல் %1$d தேர்ந்தெடுக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d தேர்ந்தெடுக்கப்பட்டது</item>
+        <item quantity="other">%1$d தேர்ந்தெடுக்கப்பட்டன</item>
+    </plurals>
+    <string name="apps_show_actions">%1$s இன் செயல்களைக் காட்டு</string>
+    <string name="apps_hide_actions">%1$s இன் செயல்களை மறை</string>
+    <string name="apps_expose_app">%1$s இன் செயல்களை MCP கருவிகளாக வழங்கு</string>
+    <string name="apps_expose_action">%1$s செயலை MCP கருவியாக வழங்கு</string>
+    <string name="apps_select_named">%1$s ஐத் தேர்ந்தெடு</string>
+    <string name="apps_select">தேர்ந்தெடு</string>
+    <string name="apps_more_options">கூடுதல் விருப்பங்கள்</string>
+    <string name="apps_export_actions">செயல்களை ஏற்றுமதிசெய்</string>
+    <string name="apps_import_actions">செயல்களை இறக்குமதிசெய்</string>
+    <string name="apps_stop_selecting">தேர்வை நிறுத்து</string>
+    <string name="apps_select_all">அனைத்தையும் தேர்ந்தெடு</string>
+    <string name="apps_unselect_all">அனைத்தையும் தேர்வுநீக்கு</string>
+    <string name="apps_export">ஏற்றுமதிசெய்</string>
+    <string name="apps_import">இறக்குமதிசெய்</string>
+    <string name="apps_delete">நீக்கு</string>
+    <string name="apps_delete_this">இந்தச் செயலை நீக்கு</string>
+    <string name="apps_delete_cancel">ரத்துசெய்</string>
+    <string name="apps_delete_title_named">“%1$s” ஐ நீக்கவா?</string>
+    <string name="apps_delete_title_untitled">%1$s ஐ நீக்கவா?</string>
+    <string name="apps_delete_body_one">AI ஏஜென்ட்களால் இனி %1$s ஐ இயக்க முடியாது. அதைத் திரும்பப் பெற, ஏஜென்ட் அதை மீண்டும் கற்க வேண்டும். ஆப்ஸில் எதுவும் மாறாது.</string>
+    <string name="apps_delete_body">AI ஏஜென்ட்களால் இனி இந்தச் செயல்களை இயக்க முடியாது. அவற்றைத் திரும்பப் பெற, ஏஜென்ட் அவற்றை மீண்டும் கற்க வேண்டும். ஆப்ஸில் எதுவும் மாறாது.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="one">%1$d செயலை நீக்கவா?</item>
+        <item quantity="other">%1$d செயல்களை நீக்கவா?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="one">%1$d செயல் நீக்கப்பட்டது</item>
+        <item quantity="other">%1$d செயல்கள் நீக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="one">%1$d செயல் ஏற்றுமதியானது</item>
+        <item quantity="other">%1$d செயல்கள் ஏற்றுமதியாயின</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="one">%1$d செயல் இறக்குமதியானது, ஆஃப் நிலையில் உள்ளது</item>
+        <item quantity="other">%1$d செயல்கள் இறக்குமதியாயின, ஆஃப் நிலையில் உள்ளன</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="one">ஃபைலில் %1$d செயல் உள்ளது. இறக்குமதியாகும் செயல்கள் முதலில் ஆஃப் நிலையில் இருக்கும், எனவே அவற்றின் படிகளை முதலில் சரிபார்க்கலாம்.</item>
+        <item quantity="other">ஃபைலில் %1$d செயல்கள் உள்ளன. இறக்குமதியாகும் செயல்கள் முதலில் ஆஃப் நிலையில் இருக்கும், எனவே அவற்றின் படிகளை முதலில் சரிபார்க்கலாம்.</item>
+    </plurals>
+    <string name="apps_import_replaces">ஏற்கெனவே சேமிக்கப்பட்டது. இறக்குமதி செய்தால் அது மாற்றப்படும்.</string>
+    <string name="apps_import_invalid">இந்த ஃபைலில் இறக்குமதி செய்யக்கூடிய செயல்கள் இல்லை.</string>
+    <string name="apps_file_failed">ஃபைலைப் படிக்கவோ எழுதவோ முடியவில்லை.</string>
+    <string name="apps_expose_title">MCP கருவியாக வழங்கு</string>
+    <string name="apps_expose_body">AI ஏஜென்ட்கள் இந்தச் செயலைப் பார்த்து இயக்கலாம்</string>
+    <string name="apps_expose_app_off">இந்த ஆப்ஸின் அனைத்துச் செயல்களும் ஆஃப் செய்யப்பட்டுள்ளன</string>
+    <string name="apps_tool_name">கருவியின் பெயர்</string>
+    <string name="apps_values">ஏஜென்ட் நிரப்பும் மதிப்புகள்</string>
+    <string name="apps_value_option">%1$s: true அல்லது false</string>
+    <string name="apps_value_index">%1$s: பல பொருத்தங்கள் இருக்கும்போது, பொருத்தத்தின் எண்</string>
+    <string name="apps_steps">படிகள்</string>
+    <string name="apps_done_when">எப்போது முடிந்ததாகக் கருதப்படும்</string>
+    <string name="apps_done_when_shown">%1$s திரையில் உள்ளது</string>
+    <string name="apps_step_tap">%1$s ஐத் தட்டு</string>
+    <string name="apps_step_long_press">%1$s ஐத் தொட்டுப் பிடி</string>
+    <string name="apps_step_node_action">%2$s இல் %1$s செய்</string>
+    <string name="apps_step_scroll_to">%1$s வரை ஸ்க்ரோல் செய்</string>
+    <string name="apps_step_scroll">%1$s ஐ ஸ்க்ரோல் செய்</string>
+    <string name="apps_step_type">%2$s இல் %1$s என டைப் செய்</string>
+    <string name="apps_step_replace">%3$s இல் %1$s என்பதை %2$s என மாற்று</string>
+    <string name="apps_step_clear">%1$s ஐ அழி</string>
+    <string name="apps_step_press_key">%1$s ஐ அழுத்து</string>
+    <string name="apps_step_back">பின்செல்</string>
+    <string name="apps_step_close_keyboard">கீபோர்டை மூடு</string>
+    <string name="apps_step_open_file">%1$s ஃபைலைத் திற</string>
+    <string name="apps_step_other">%1$s ஐ இயக்கு</string>
+    <string name="apps_step_optional">ஆப்ஸ் இதைக் காட்டி, %1$s true ஆக இருக்கும்போது மட்டும்</string>
+    <string name="apps_step_index">பல பொருந்தினால், எது என்பதை %1$s குறிக்கும்</string>
 </resources>

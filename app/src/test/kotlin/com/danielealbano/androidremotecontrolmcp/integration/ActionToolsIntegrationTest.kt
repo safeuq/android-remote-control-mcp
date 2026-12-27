@@ -186,6 +186,64 @@ class ActionToolsIntegrationTest {
     }
 
     @Test
+    fun `an action that is switched off, alone or with its app, is hidden and cannot be used`() =
+        runTest {
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.learnSwitchOn()
+                val run = arrayOf("name" to "switch_on", "arguments" to mapOf("flow" to "Water plants"))
+                listOf("switch_on", PACKAGE).forEach { name ->
+                    deps.learnedActionStore.setOn(setOf(name), false)
+
+                    assertEquals("[]", client.ok("list_actions"))
+                    assertTrue(client.refused("run_action", *run).contains("switched"))
+                    client.refused("delete_action", "name" to "switch_on")
+                    client.refused(
+                        "learn_start",
+                        "name" to "switch_on",
+                        "from_step" to 1,
+                        "parameters" to mapOf("flow" to "Test flow"),
+                    )
+
+                    deps.learnedActionStore.setOn(setOf(name), true)
+                }
+                assertEquals(listOf("Test flow"), switchedOn)
+                client.ok("run_action", *run)
+            }
+        }
+
+    @Test
+    fun `nothing is learned in an app that is switched off`() =
+        runTest {
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.learnSwitchOn()
+                deps.learnedActionStore.setOn(setOf(PACKAGE), false)
+
+                client.refused("learn_start", "name" to "new", "description" to "d", "package_id" to PACKAGE)
+
+                assertEquals("Nothing was being recorded.", client.ok("learn_cancel"))
+            }
+        }
+
+    @Test
+    fun `a title is saved, listed and kept by a repair that gives none`() =
+        runTest {
+            McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
+                client.learnSwitchOn()
+                assertFalse(client.ok("list_actions").contains("title"))
+
+                val examples = mapOf("flow" to "Test flow")
+                val repair = arrayOf("name" to "switch_on", "from_step" to 3, "parameters" to examples)
+                val verify = arrayOf("verify_by" to "text", "verify_value" to "Test flow is on")
+                client.ok("learn_start", *repair)
+                client.ok("learn_save", *verify, "title" to "Switch a flow on")
+                client.ok("learn_start", *repair)
+                client.ok("learn_save", *verify)
+
+                assertTrue(client.ok("list_actions").contains("\"title\":\"Switch a flow on\""))
+            }
+        }
+
+    @Test
     fun `an action learned with one flow runs with another`() =
         runTest {
             McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->

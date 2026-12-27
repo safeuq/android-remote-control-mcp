@@ -33,4 +33,8 @@
     <string name="register_chatgpt_steps">URL copiée. Touchez +, Add custom MCP server.</string>
     <string name="register_gemini_steps">URL copiée. Touchez + et collez-la.</string>
     <string name="log_shizuku_needs_restart">Shizuku ne peut pas se connecter avant le redémarrage de l\'application, car l\'élévation des privilèges a été activée après son démarrage (touchez Redémarrer l\'application dans les paramètres Shell de l\'application)</string>
+    <string name="apps_intro">Touchez une appli pour voir ses actions. Le bouton bascule expose une action comme outil MCP.</string>
+    <string name="apps_step_tap">Toucher %1$s</string>
+    <string name="apps_step_long_press">Maintenir le doigt sur %1$s</string>
+    <string name="apps_step_press_key">Toucher la touche %1$s</string>
 </resources>

@@ -1039,4 +1039,89 @@
     <string name="tool_call_action_list_sms">正在列出簡訊</string>
     <string name="tool_call_action_peek_sms">正在預覽簡訊</string>
     <string name="tool_call_action_send_sms">正在傳送簡訊</string>
+    <string name="tab_apps">應用程式</string>
+    <string name="apps_intro">點選應用程式即可查看它的動作。開關可將動作開放為 MCP 工具。</string>
+    <string name="apps_empty_title">尚無已儲存的動作</string>
+    <string name="apps_empty_body">請 AI 代理學習你某個應用程式中的工作。它會執行一次該工作並儲存步驟，接著動作就會顯示在這裡。</string>
+    <string name="apps_unreadable">有一個已儲存的動作無法讀取。</string>
+    <string name="apps_untitled">&lt;未命名&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="other">%1$d 個動作</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="other">%1$d 個動作，已關閉</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="other">%1$d 個動作，%2$d 個已關閉</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="other">已選取 %1$d 個，共 %2$d 個</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="other">已選取 %1$d 個</item>
+    </plurals>
+    <string name="apps_show_actions">顯示 %1$s 的動作</string>
+    <string name="apps_hide_actions">隱藏 %1$s 的動作</string>
+    <string name="apps_expose_app">將 %1$s 的動作開放為 MCP 工具</string>
+    <string name="apps_expose_action">將 %1$s 開放為 MCP 工具</string>
+    <string name="apps_select_named">選取 %1$s</string>
+    <string name="apps_select">選取</string>
+    <string name="apps_more_options">更多選項</string>
+    <string name="apps_export_actions">匯出動作</string>
+    <string name="apps_import_actions">匯入動作</string>
+    <string name="apps_stop_selecting">停止選取</string>
+    <string name="apps_select_all">全選</string>
+    <string name="apps_unselect_all">取消全選</string>
+    <string name="apps_export">匯出</string>
+    <string name="apps_import">匯入</string>
+    <string name="apps_delete">刪除</string>
+    <string name="apps_delete_this">刪除這個動作</string>
+    <string name="apps_delete_cancel">取消</string>
+    <string name="apps_delete_title_named">要刪除「%1$s」嗎？</string>
+    <string name="apps_delete_title_untitled">要刪除 %1$s 嗎？</string>
+    <string name="apps_delete_body_one">AI 代理將無法再執行 %1$s。如要找回，必須讓代理重新學習。應用程式本身不會有任何變更。</string>
+    <string name="apps_delete_body">AI 代理將無法再執行這些動作。如要找回，必須讓代理重新學習。應用程式本身不會有任何變更。</string>
+    <plurals name="apps_delete_title">
+        <item quantity="other">要刪除 %1$d 個動作嗎？</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="other">已刪除 %1$d 個動作</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="other">已匯出 %1$d 個動作</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="other">已匯入 %1$d 個動作，皆已關閉</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="other">檔案中有 %1$d 個動作。匯入的動作一開始為關閉狀態，讓你可以先檢查步驟。</item>
+    </plurals>
+    <string name="apps_import_replaces">已儲存。匯入後會取代現有動作。</string>
+    <string name="apps_import_invalid">這個檔案中沒有可匯入的動作。</string>
+    <string name="apps_file_failed">無法讀取或寫入檔案。</string>
+    <string name="apps_expose_title">開放為 MCP 工具</string>
+    <string name="apps_expose_body">AI 代理可以查看並執行這個動作</string>
+    <string name="apps_expose_app_off">這個應用程式的所有動作皆已關閉</string>
+    <string name="apps_tool_name">工具名稱</string>
+    <string name="apps_values">代理填入的值</string>
+    <string name="apps_value_option">%1$s：true 或 false</string>
+    <string name="apps_value_index">%1$s：有多個相符項目時的編號</string>
+    <string name="apps_steps">步驟</string>
+    <string name="apps_done_when">完成條件</string>
+    <string name="apps_done_when_shown">畫面上顯示 %1$s</string>
+    <string name="apps_step_tap">點選 %1$s</string>
+    <string name="apps_step_long_press">長按 %1$s</string>
+    <string name="apps_step_node_action">對 %2$s 執行 %1$s</string>
+    <string name="apps_step_scroll_to">捲動至 %1$s</string>
+    <string name="apps_step_scroll">捲動 %1$s</string>
+    <string name="apps_step_type">在 %2$s 中輸入 %1$s</string>
+    <string name="apps_step_replace">在 %3$s 中將 %1$s 取代為 %2$s</string>
+    <string name="apps_step_clear">清除 %1$s</string>
+    <string name="apps_step_press_key">按下 %1$s 鍵</string>
+    <string name="apps_step_back">返回</string>
+    <string name="apps_step_close_keyboard">關閉鍵盤</string>
+    <string name="apps_step_open_file">開啟檔案 %1$s</string>
+    <string name="apps_step_other">執行 %1$s</string>
+    <string name="apps_step_optional">僅在應用程式顯示此項目且 %1$s 為 true 時</string>
+    <string name="apps_step_index">有多個相符項目時，由 %1$s 指定哪一個</string>
 </resources>

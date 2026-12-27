@@ -1039,4 +1039,89 @@
     <string name="tool_call_action_list_sms">Menyenaraikan mesej SMS</string>
     <string name="tool_call_action_peek_sms">Mengintai mesej SMS</string>
     <string name="tool_call_action_send_sms">Menghantar mesej SMS</string>
+    <string name="tab_apps">Apl</string>
+    <string name="apps_intro">Ketik apl untuk melihat tindakannya. Suis mendedahkan tindakan sebagai alat MCP.</string>
+    <string name="apps_empty_title">Belum ada tindakan disimpan</string>
+    <string name="apps_empty_body">Minta ejen AI anda mempelajari tugas dalam salah satu apl anda. Ejen melakukan tugas itu sekali, menyimpan langkahnya, dan tindakan itu muncul di sini.</string>
+    <string name="apps_unreadable">Satu tindakan yang disimpan tidak dapat dibaca.</string>
+    <string name="apps_untitled">&lt;Tanpa tajuk&gt;</string>
+    <plurals name="apps_action_count">
+        <item quantity="other">%1$d tindakan</item>
+    </plurals>
+    <plurals name="apps_action_count_off">
+        <item quantity="other">%1$d tindakan, dimatikan</item>
+    </plurals>
+    <plurals name="apps_action_count_some_off">
+        <item quantity="other">%1$d tindakan, %2$d dimatikan</item>
+    </plurals>
+    <plurals name="apps_selected_of">
+        <item quantity="other">%1$d daripada %2$d dipilih</item>
+    </plurals>
+    <plurals name="apps_selected">
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <string name="apps_show_actions">Tunjukkan tindakan %1$s</string>
+    <string name="apps_hide_actions">Sembunyikan tindakan %1$s</string>
+    <string name="apps_expose_app">Dedahkan tindakan %1$s sebagai alat MCP</string>
+    <string name="apps_expose_action">Dedahkan %1$s sebagai alat MCP</string>
+    <string name="apps_select_named">Pilih %1$s</string>
+    <string name="apps_select">Pilih</string>
+    <string name="apps_more_options">Lagi pilihan</string>
+    <string name="apps_export_actions">Eksport tindakan</string>
+    <string name="apps_import_actions">Import tindakan</string>
+    <string name="apps_stop_selecting">Berhenti memilih</string>
+    <string name="apps_select_all">Pilih semua</string>
+    <string name="apps_unselect_all">Nyahpilih semua</string>
+    <string name="apps_export">Eksport</string>
+    <string name="apps_import">Import</string>
+    <string name="apps_delete">Padam</string>
+    <string name="apps_delete_this">Padam tindakan ini</string>
+    <string name="apps_delete_cancel">Batal</string>
+    <string name="apps_delete_title_named">Padam “%1$s”?</string>
+    <string name="apps_delete_title_untitled">Padam %1$s?</string>
+    <string name="apps_delete_body_one">Ejen AI tidak lagi boleh menjalankan %1$s. Untuk mendapatkannya semula, ejen perlu mempelajarinya sekali lagi. Tiada apa-apa berubah dalam apl itu sendiri.</string>
+    <string name="apps_delete_body">Ejen AI tidak lagi boleh menjalankan tindakan ini. Untuk mendapatkannya semula, ejen perlu mempelajarinya sekali lagi. Tiada apa-apa berubah dalam apl itu sendiri.</string>
+    <plurals name="apps_delete_title">
+        <item quantity="other">Padam %1$d tindakan?</item>
+    </plurals>
+    <plurals name="apps_deleted">
+        <item quantity="other">%1$d tindakan dipadamkan</item>
+    </plurals>
+    <plurals name="apps_exported">
+        <item quantity="other">%1$d tindakan dieksport</item>
+    </plurals>
+    <plurals name="apps_imported">
+        <item quantity="other">%1$d tindakan diimport, dimatikan</item>
+    </plurals>
+    <plurals name="apps_import_intro">
+        <item quantity="other">Fail ini mengandungi %1$d tindakan. Tindakan yang diimport bermula dalam keadaan dimatikan supaya anda boleh menyemak langkahnya dahulu.</item>
+    </plurals>
+    <string name="apps_import_replaces">Sudah disimpan. Mengimport akan menggantikannya.</string>
+    <string name="apps_import_invalid">Fail ini tiada tindakan yang boleh diimport.</string>
+    <string name="apps_file_failed">Fail tidak dapat dibaca atau ditulis.</string>
+    <string name="apps_expose_title">Dedahkan sebagai alat MCP</string>
+    <string name="apps_expose_body">Ejen AI boleh melihat dan menjalankan tindakan ini</string>
+    <string name="apps_expose_app_off">Semua tindakan apl ini dimatikan</string>
+    <string name="apps_tool_name">Nama alat</string>
+    <string name="apps_values">Nilai yang diisi oleh ejen</string>
+    <string name="apps_value_option">%1$s: true atau false</string>
+    <string name="apps_value_index">%1$s: nombor padanan, apabila terdapat beberapa</string>
+    <string name="apps_steps">Langkah</string>
+    <string name="apps_done_when">Dikira selesai apabila</string>
+    <string name="apps_done_when_shown">%1$s ada pada skrin</string>
+    <string name="apps_step_tap">Ketik %1$s</string>
+    <string name="apps_step_long_press">Tekan lama %1$s</string>
+    <string name="apps_step_node_action">Lakukan %1$s pada %2$s</string>
+    <string name="apps_step_scroll_to">Tatal ke %1$s</string>
+    <string name="apps_step_scroll">Tatal %1$s</string>
+    <string name="apps_step_type">Taip %1$s dalam %2$s</string>
+    <string name="apps_step_replace">Gantikan %1$s dengan %2$s dalam %3$s</string>
+    <string name="apps_step_clear">Kosongkan %1$s</string>
+    <string name="apps_step_press_key">Tekan %1$s</string>
+    <string name="apps_step_back">Kembali</string>
+    <string name="apps_step_close_keyboard">Tutup papan kekunci</string>
+    <string name="apps_step_open_file">Buka fail %1$s</string>
+    <string name="apps_step_other">Jalankan %1$s</string>
+    <string name="apps_step_optional">Hanya apabila apl menunjukkannya dan %1$s ialah true</string>
+    <string name="apps_step_index">Apabila beberapa sepadan, %1$s menentukan yang mana</string>
 </resources>
