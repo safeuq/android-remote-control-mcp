@@ -119,7 +119,8 @@ internal class ActionToolHandlers(
             action.steps.mapIndexed { index, step ->
                 "${index + 1}. ${step.tool}" + step.target?.let { " by ${it.by}" }.orEmpty() +
                     step.optionName?.let { ", only with $it" }.orEmpty() +
-                    step.indexName?.let { ", match number in $it" }.orEmpty()
+                    step.indexName?.let { ", match number in $it" }.orEmpty() +
+                    step.output?.let { ", returns $it" }.orEmpty()
             }
         return McpToolUtils.textResult("Saved '${action.name}':\n${steps.joinToString("\n")}")
     }

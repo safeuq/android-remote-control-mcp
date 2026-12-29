@@ -11,7 +11,6 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
-import io.mockk.verify
 import io.modelcontextprotocol.kotlin.sdk.types.TextContent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
@@ -21,7 +20,6 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
@@ -474,20 +472,16 @@ class IntentToolsTest {
     }
 
     @Test
-    fun `open_file opens the real name behind a placeholder and never returns it`() {
-        val opener = mockk<SharedFileOpener>(relaxed = true)
+    fun `open_file finds the real name behind a placeholder and returns only the URI it gets`() {
+        val opener = mockk<SharedFileOpener>()
+        every { opener.uriFor("Download/NAME#a1b2c.pdf", "Download/Jane.pdf", null) } returns "content://file"
         val substitutor = mockk<PlaceholderSubstitutor>()
         every { substitutor.substitute("Download/NAME#a1b2c.pdf") } returns "Download/Jane.pdf"
-        val arguments =
-            buildJsonObject {
-                put("path", "Download/NAME#a1b2c.pdf")
-                put("app", "com.example.app")
-            }
+        val arguments = buildJsonObject { put("path", "Download/NAME#a1b2c.pdf") }
 
         val result = OpenFileHandler(opener, substitutor).execute(arguments)
 
-        verify { opener.open("Download/Jane.pdf", "com.example.app", null, null) }
-        assertFalse((result.content[0] as TextContent).text.contains("Jane"))
+        assertEquals("content://file", (result.content.single() as TextContent).text)
     }
 
     // ─── OpenUriHandler ──────────────────────────────────────────────────

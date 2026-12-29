@@ -21,7 +21,8 @@ data class ActionSelector(
 /**
  * One recorded tool call: [tool] on [target] (null for a tool without a node), with its other [arguments]. A step with
  * an [option], the `{name}` of a value of the run, is for something the app does not always show, such as a warning: it
- * is skipped when its target is not there, and otherwise done only when that value is `true`.
+ * is skipped when its target is not there, and otherwise done only when that value is `true`. What a step returns is
+ * kept for the rest of the run under the name [output], so that the arguments of a later step can hold it as `{name}`.
  */
 @Serializable
 data class ActionStep(
@@ -29,6 +30,7 @@ data class ActionStep(
     val target: ActionSelector? = null,
     val arguments: JsonObject = JsonObject(emptyMap()),
     val option: String? = null,
+    val output: String? = null,
 ) {
     val optionName: String? get() = option?.removeSurrounding("{", "}")
     val indexName: String? get() = target?.index?.removeSurrounding("{", "}")
@@ -52,6 +54,9 @@ data class LearnedAction(
 
     /** The names a run may give the number of a match under, one per step that takes one. */
     val indexes: List<String> get() = steps.mapNotNull { it.indexName }
+
+    /** The names of what steps return, for the steps after them. */
+    val outputs: List<String> get() = steps.mapNotNull { it.output }
 
     /**
      * The steps of which one is up next when the optional step at [index] is not needed: the optional ones after it and
@@ -86,3 +91,5 @@ internal fun fillTemplate(
 private val PARAMETER_PATTERN = Regex("\\{([a-z0-9_]+)\\}")
 
 internal const val SCROLL_TO_NODE = "scroll_to_node"
+internal const val OPEN_FILE = "open_file"
+internal const val SEND_INTENT = "send_intent"

@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Enregistrer une photo</string>
     <string name="mcp_tool_send_intent">Envoyer un intent</string>
     <string name="mcp_tool_open_uri">Ouvrir URI</string>
-    <string name="mcp_tool_open_file">Ouvrir dans une appli</string>
+    <string name="mcp_tool_open_file">Préparer un fichier</string>
     <string name="mcp_tool_notification_list">Lister notifications</string>
     <string name="mcp_tool_notification_open">Ouvrir notification</string>
     <string name="mcp_tool_notification_dismiss">Ignorer notification</string>
@@ -297,7 +297,7 @@
     <string name="tool_call_action_save_camera_video">Enregistrement d\'une vidéo</string>
     <string name="tool_call_action_send_intent">Envoi d\'un intent Android</string>
     <string name="tool_call_action_open_uri">Ouverture d\'un lien</string>
-    <string name="tool_call_action_open_file">Ouverture d\'un fichier dans une appli</string>
+    <string name="tool_call_action_open_file">Préparation d\'un fichier à ouvrir</string>
     <string name="tool_call_action_notification_list">Liste des notifications</string>
     <string name="tool_call_action_notification_open">Ouverture d\'une notification</string>
     <string name="tool_call_action_notification_dismiss">Fermeture d\'une notification</string>
@@ -1168,7 +1168,8 @@
     <string name="apps_step_press_key">Appuyer sur %1$s</string>
     <string name="apps_step_back">Revenir en arrière</string>
     <string name="apps_step_close_keyboard">Fermer le clavier</string>
-    <string name="apps_step_open_file">Ouvrir le fichier %1$s</string>
+    <string name="apps_step_open_file">Préparer le fichier %1$s</string>
+    <string name="apps_step_send_file">Ouvrir le fichier dans %1$s</string>
     <string name="apps_step_other">Exécuter %1$s</string>
     <string name="apps_step_optional">Uniquement quand l\'appli l\'affiche et que %1$s vaut true</string>
     <string name="apps_step_index">Quand plusieurs éléments correspondent, %1$s indique lequel</string>

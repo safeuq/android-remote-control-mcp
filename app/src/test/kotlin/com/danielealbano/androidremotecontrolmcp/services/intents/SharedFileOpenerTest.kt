@@ -3,8 +3,6 @@ package com.danielealbano.androidremotecontrolmcp.services.intents
 import android.Manifest
 import android.app.KeyguardManager
 import android.app.PendingIntent
-import android.content.ActivityNotFoundException
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -25,7 +23,10 @@ import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import io.mockk.verify
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
@@ -41,9 +42,8 @@ class SharedFileOpenerTest {
 
     private val keyguard = mockk<KeyguardManager>()
     private val context = mockk<Context>()
-    private val denials = mockk<IntentDenialExplainer>()
     private val fileUri = mockk<Uri>()
-    private val opener = SharedFileOpener(context, denials)
+    private val opener = SharedFileOpener(context)
     private lateinit var shared: File
 
     @BeforeEach
@@ -58,18 +58,13 @@ class SharedFileOpenerTest {
         mockkStatic(Environment::class)
         every { Environment.isExternalStorageManager() } returns true
         every { Environment.getExternalStorageDirectory() } returns shared
+        every { fileUri.toString() } returns ADDRESS
         mockkStatic(FileProvider::class)
         every { FileProvider.getUriForFile(any(), any(), any()) } returns fileUri
         mockkStatic(Uri::class)
         every { Uri.fromParts(any(), any(), any()) } returns mockk()
-        mockkStatic(ComponentName::class)
-        every { ComponentName.createRelative(any<String>(), any()) } returns mockk()
         mockkConstructor(Intent::class)
-        every { anyConstructed<Intent>().setDataAndType(any(), any()) } answers { self as Intent }
-        every { anyConstructed<Intent>().setPackage(any()) } answers { self as Intent }
-        every { anyConstructed<Intent>().setComponent(any()) } answers { self as Intent }
         every { anyConstructed<Intent>().addFlags(any()) } answers { self as Intent }
-        every { anyConstructed<Intent>().type } returns FLOW_TYPE
         every { context.packageName } returns "com.example.arc"
         every { context.startActivity(any()) } just Runs
         every { context.getSystemService(KeyguardManager::class.java) } returns keyguard
@@ -80,19 +75,34 @@ class SharedFileOpenerTest {
     fun tearDown() = unmockkAll()
 
     @Test
-    fun `the app gets read access to the file and to nothing else`() {
-        opener.open(FLOW, APP, ".ImportActivity", FLOW_TYPE)
+    fun `a file is handed out by an address and nothing is opened`() {
+        val address = opener.uriFor(FLOW, FLOW, FLOW_TYPE)
 
+        val file = checkNotNull(opener.fileOf(address))
+        assertSame(fileUri, file.uri)
+        assertEquals(FLOW_TYPE, file.mimeType)
         verify { FileProvider.getUriForFile(context, "com.example.arc.sharedfiles", File(shared, FLOW).canonicalFile) }
-        verify { anyConstructed<Intent>().setDataAndType(fileUri, FLOW_TYPE) }
-        verify { anyConstructed<Intent>().setPackage(APP) }
-        verify { ComponentName.createRelative(APP, ".ImportActivity") }
-        verify {
-            anyConstructed<Intent>().addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION,
-            )
+        verify(exactly = 0) { context.startActivity(any()) }
+    }
+
+    @Test
+    fun `no other address leads to a file`() {
+        opener.uriFor(FLOW, FLOW, null)
+
+        listOf("$ADDRESS?", "content://com.example.arc.sharedfiles/shared/", "").forEach {
+            assertNull(opener.fileOf(it))
         }
-        verify(exactly = 1) { context.startActivity(any()) }
+    }
+
+    @Test
+    fun `the address holds the placeholder and leads to the real file`() {
+        val placeholder = File(shared, "Download/NAME#a1b2c.flo").canonicalFile
+        val shownUri = mockk<Uri> { every { this@mockk.toString() } returns "content://placeholder" }
+        every { FileProvider.getUriForFile(any(), any(), placeholder) } returns shownUri
+
+        assertEquals("content://placeholder", opener.uriFor("Download/NAME#a1b2c.flo", FLOW, null))
+        assertSame(fileUri, opener.fileOf("content://placeholder")?.uri)
+        assertNull(opener.fileOf(ADDRESS))
     }
 
     @Test
@@ -100,7 +110,7 @@ class SharedFileOpenerTest {
         every { Environment.isExternalStorageManager() } returns false
 
         listOf("../secret.txt", "Download/../../secret.txt", "../shared-other/file").forEach { path ->
-            assertThrows(McpToolException.InvalidParams::class.java) { opener.open(path, APP, null, null) }
+            assertThrows(McpToolException.InvalidParams::class.java) { opener.uriFor(path, path, null) }
         }
         verify(exactly = 0) { context.startActivity(any()) }
     }
@@ -112,33 +122,24 @@ class SharedFileOpenerTest {
             File(folder, "secret.txt").toPath(),
         )
 
-        assertThrows(McpToolException.InvalidParams::class.java) { opener.open("link.txt", APP, null, null) }
+        assertThrows(McpToolException.InvalidParams::class.java) { opener.uriFor("link.txt", "link.txt", null) }
     }
 
     @Test
     fun `a missing file and a folder are refused without naming them`() {
         listOf("Download/none.flo", "Download").forEach { path ->
             val failure =
-                assertThrows(McpToolException.ActionFailed::class.java) { opener.open(path, APP, null, null) }
+                assertThrows(McpToolException.ActionFailed::class.java) { opener.uriFor(path, path, null) }
             assertTrue(failure.message.orEmpty().startsWith("There is no such file"))
             assertFalse(failure.message.orEmpty().contains("none.flo"))
         }
     }
 
     @Test
-    fun `an app that cannot open the file is named in the error`() {
-        every { context.startActivity(any()) } throws ActivityNotFoundException()
-
-        val failure = assertThrows(McpToolException.ActionFailed::class.java) { opener.open(FLOW, APP, null, null) }
-
-        assertTrue(failure.message.orEmpty().contains(APP))
-    }
-
-    @Test
-    fun `without the access Android's page opens and no file is sent`() {
+    fun `without the access Android's page opens and no file is handed out`() {
         every { Environment.isExternalStorageManager() } returns false
 
-        assertThrows(McpToolException.PermissionDenied::class.java) { opener.open(FLOW, APP, null, null) }
+        assertThrows(McpToolException.PermissionDenied::class.java) { opener.uriFor(FLOW, FLOW, null) }
 
         verify { Uri.fromParts("package", "com.example.arc", null) }
         verify(exactly = 1) { context.startActivity(any()) }
@@ -149,7 +150,7 @@ class SharedFileOpenerTest {
     fun `on a locked device the page waits behind a notification`() {
         val manager = lockedDevice(notifications = PackageManager.PERMISSION_GRANTED)
 
-        val failure = assertThrows(McpToolException.PermissionDenied::class.java) { opener.open(FLOW, APP, null, null) }
+        val failure = assertThrows(McpToolException.PermissionDenied::class.java) { opener.uriFor(FLOW, FLOW, null) }
 
         assertTrue(failure.message.orEmpty().contains("shows a notification"))
         verify { manager.notify(SharedFileOpener.NOTIFICATION_ID, any()) }
@@ -160,7 +161,7 @@ class SharedFileOpenerTest {
     fun `on a locked device without notifications the error claims no request`() {
         val manager = lockedDevice(notifications = PackageManager.PERMISSION_DENIED)
 
-        val failure = assertThrows(McpToolException.PermissionDenied::class.java) { opener.open(FLOW, APP, null, null) }
+        val failure = assertThrows(McpToolException.PermissionDenied::class.java) { opener.uriFor(FLOW, FLOW, null) }
 
         assertTrue(failure.message.orEmpty().contains("could not show the request"))
         verify(exactly = 0) { manager.notify(any(), any()) }
@@ -182,7 +183,7 @@ class SharedFileOpenerTest {
     }
 
     private companion object {
-        const val APP = "com.example.app"
+        const val ADDRESS = "content://com.example.arc.sharedfiles/shared/Download/Charge%20control.flo"
         const val FLOW = "Download/Charge control.flo"
         const val FLOW_TYPE = "application/vnd.example.flow"
     }

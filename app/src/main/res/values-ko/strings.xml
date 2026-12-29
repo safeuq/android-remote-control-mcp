@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">카메라 사진 저장하기</string>
     <string name="mcp_tool_send_intent">인텐트 보내기</string>
     <string name="mcp_tool_open_uri">URI 열기</string>
-    <string name="mcp_tool_open_file">앱에서 파일 열기</string>
+    <string name="mcp_tool_open_file">열 파일 준비</string>
     <string name="mcp_tool_notification_list">알림 목록 보기</string>
     <string name="mcp_tool_notification_open">알림 항목 열기</string>
     <string name="mcp_tool_notification_dismiss">알림 닫기</string>
@@ -293,7 +293,7 @@
     <string name="tool_call_action_save_camera_video">동영상 녹화 중</string>
     <string name="tool_call_action_send_intent">Android 인텐트 보내는 중</string>
     <string name="tool_call_action_open_uri">링크 여는 중</string>
-    <string name="tool_call_action_open_file">앱에서 파일 여는 중</string>
+    <string name="tool_call_action_open_file">열 파일 준비 중</string>
     <string name="tool_call_action_notification_list">알림 목록 조회 중</string>
     <string name="tool_call_action_notification_open">알림 하나 여는 중</string>
     <string name="tool_call_action_notification_dismiss">알림 닫는 중</string>
@@ -1120,7 +1120,8 @@
     <string name="apps_step_press_key">%1$s 키 누르기</string>
     <string name="apps_step_back">뒤로 가기</string>
     <string name="apps_step_close_keyboard">키보드 닫기</string>
-    <string name="apps_step_open_file">파일 %1$s 열기</string>
+    <string name="apps_step_open_file">파일 %1$s 준비</string>
+    <string name="apps_step_send_file">%1$s에서 파일 열기</string>
     <string name="apps_step_other">%1$s 실행</string>
     <string name="apps_step_optional">앱에 표시되고 %1$s 값이 true인 경우에만</string>
     <string name="apps_step_index">일치 항목이 여러 개이면 %1$s 값으로 선택</string>

@@ -7,15 +7,16 @@ import com.danielealbano.androidremotecontrolmcp.services.accessibility.BoundsDa
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.ElementFinder
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.ScreenInfo
 import com.danielealbano.androidremotecontrolmcp.services.accessibility.WindowData
+import com.danielealbano.androidremotecontrolmcp.services.intents.SendIntentRequest
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
-import io.mockk.verify
 import io.modelcontextprotocol.kotlin.sdk.client.Client
 import io.modelcontextprotocol.kotlin.sdk.types.TextContent
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -401,10 +402,13 @@ class ActionToolsIntegrationTest {
         }
 
     @Test
-    fun `opening a file is a step whose path takes a parameter`() =
+    fun `opening a file is two steps, and the second gets the address the first one returned`() =
         runTest {
-            every { deps.sharedFileOpener.open(any(), PACKAGE, null, null) } answers {
-                showFlow(firstArg<String>().removePrefix("Download/").removeSuffix(".flo"))
+            every { deps.sharedFileOpener.uriFor(any(), any(), null) } answers { "content://" + secondArg<String>() }
+            coEvery { deps.intentDispatcher.sendIntent(any()) } answers {
+                val data = firstArg<SendIntentRequest>().data.orEmpty()
+                showFlow(data.removePrefix("content://Download/").removeSuffix(".flo"))
+                Result.success(Unit)
             }
             McpIntegrationTestHelper.withTestApplication(deps) { client, _ ->
                 client.ok(
@@ -414,12 +418,36 @@ class ActionToolsIntegrationTest {
                     "package_id" to PACKAGE,
                     "parameters" to mapOf("flow" to "Test flow"),
                 )
-                client.ok("open_file", "path" to "Download/Test flow.flo", "app" to PACKAGE)
+                val file = "path" to "Download/Test flow.flo"
+                val intent = arrayOf("type" to "activity", "package" to PACKAGE)
+                client.refused("send_intent", *intent, "data" to "content://Download/Test flow.flo")
+                client.ok("open_file", file)
+                client.refused("send_intent", *intent)
+                // As a repair does, which has the step but not the address: no second step
+                client.ok("open_file", file)
+                client.ok("send_intent", *intent, "data" to "content://Download/Test flow.flo")
                 client.ok("learn_save", "verify_by" to "text", "verify_value" to "Test flow")
+
+                val steps =
+                    deps.learnedActionStore
+                        .find("import")
+                        ?.steps
+                        .orEmpty()
+                val outputs = steps.map { it.tool to it.output }
+                assertEquals(listOf("open_file" to "file_uri", "send_intent" to null), outputs)
+                assertEquals(JsonPrimitive("{file_uri}"), steps[1].arguments["data"])
 
                 client.ok("run_action", "name" to "import", "arguments" to mapOf("flow" to "Water plants"))
 
-                verify { deps.sharedFileOpener.open("Download/Water plants.flo", PACKAGE, null, null) }
+                coVerify {
+                    deps.intentDispatcher.sendIntent(
+                        SendIntentRequest(
+                            type = "activity",
+                            data = "content://Download/Water plants.flo",
+                            packageName = PACKAGE,
+                        ),
+                    )
+                }
             }
         }
 

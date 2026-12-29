@@ -1,5 +1,7 @@
 package com.danielealbano.androidremotecontrolmcp.services.actions
 
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
@@ -34,6 +36,32 @@ class ActionFileTest {
 
         assertEquals(listOf(action, untitled), decoded(action, untitled))
     }
+
+    @Test
+    fun `an intent may only open a file of a step before it`() {
+        val open = ActionStep("open_file", arguments = arguments("path" to "Download/a.txt"), output = "file_uri")
+        val send = ActionStep("send_intent", arguments = arguments("type" to "activity", "data" to "{file_uri}"))
+        val plain = arguments("type" to "activity", "action" to "android.settings.SETTINGS")
+        val refused =
+            listOf(
+                listOf(send),
+                listOf(send, open),
+                listOf(open.copy(output = null)),
+                listOf(open, send.copy(arguments = plain)),
+                listOf(open, send.copy(arguments = arguments("data" to "content://{file_uri}"))),
+                listOf(open, send.copy(arguments = JsonObject(send.arguments + ("extras" to plain)))),
+                listOf(open, send, open),
+                listOf(open.copy(output = "../a")),
+                listOf(ActionStep("press_back", output = "file_uri")),
+            )
+
+        val opening = action.copy(steps = listOf(open, send))
+        assertEquals(listOf(opening), decoded(opening))
+        refused.forEach { assertNull(decoded(action.copy(steps = it)), "$it") }
+    }
+
+    private fun arguments(vararg values: Pair<String, String>) =
+        JsonObject(values.associate { (key, value) -> key to JsonPrimitive(value) })
 
     @Test
     fun `an action that could not have been recorded is refused`() {

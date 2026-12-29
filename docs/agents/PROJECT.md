@@ -379,7 +379,7 @@ The MCP server exposes 105 tools across 20 categories, 104 of them by default (`
 |------|-------------|-----------------|-----------------|
 | `android_send_intent` | Send an Android intent (activity, broadcast, or service) | `type` (string: activity/broadcast/service) | `action` (string), `data` (string), `component` (string, package/class), `package` (string, target package / setPackage), `extras` (object), `extras_types` (object), `flags` (string[]) |
 | `android_open_uri` | Open a URI using ACTION_VIEW | `uri` (string) | `package_name` (string), `mime_type` (string) |
-| `android_open_file` | Open a shared storage file in an app, with read access to that file only | `path` (string, relative to the shared storage), `app` (string, package name) | `activity` (string), `mime_type` (string) |
+| `android_open_file` | Return the content URI of a shared storage file, which `android_send_intent` accepts as `data` to give one named app read access to that file only | `path` (string, relative to the shared storage) | `mime_type` (string) |
 
 **Extras type inference**: String values → `String`, integers fitting Int range → `Int`, integers exceeding Int range → `Long`, decimals → `Double`, booleans → `Boolean`, string arrays → `StringArrayList`. Use `extras_types` to override (supported: `"string"`, `"int"`, `"long"`, `"float"`, `"double"`, `"boolean"`).
 

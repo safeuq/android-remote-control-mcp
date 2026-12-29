@@ -14,6 +14,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -27,6 +28,33 @@ class Recording(
     val title: String? = null,
 ) {
     internal val steps = steps.toMutableList()
+
+    /** The name of each output, by what the step returned while recording. */
+    internal val outputs = mutableMapOf<String, String>()
+
+    /** Adds [step], which returned [result]. The same file opened again, as a repair has to, is no new step. */
+    internal fun add(
+        step: ActionStep,
+        result: CallToolResult,
+    ) {
+        if (step.tool != OPEN_FILE) {
+            steps += step
+            return
+        }
+        val known = steps.firstOrNull { it.output != null && it.copy(output = null) == step }
+        val output = known?.output ?: freeOutputName()
+        if (known == null) steps += step.copy(output = output)
+        outputs[textOf(result)] = output
+    }
+
+    private fun freeOutputName(): String =
+        generateSequence(1) { it + 1 }
+            .map { if (it == 1) FILE_OUTPUT else "${FILE_OUTPUT}_$it" }
+            .first { name -> name !in examples && steps.none { it.output == name } }
+
+    private companion object {
+        const val FILE_OUTPUT = "file_uri"
+    }
 }
 
 /**
@@ -136,8 +164,14 @@ class ActionRecorder
                     } else {
                         null
                     }
-                val step = ActionStep(toolName, target, savedArguments(request.arguments, current.examples))
-                handler(request).also { if (it.isError != true) current.steps += step }
+                val arguments =
+                    if (toolName == SEND_INTENT) {
+                        fileIntentArguments(request.arguments.orEmpty(), current)
+                    } else {
+                        savedArguments(request.arguments, current.examples)
+                    }
+                val step = ActionStep(toolName, target, arguments)
+                handler(request).also { if (it.isError != true) current.add(step, it) }
             }
         }
 
@@ -199,6 +233,21 @@ class ActionRecorder
                 },
             )
 
+        /** The [arguments] of an intent that opens a file, with the output of its step in place of the address. */
+        private fun fileIntentArguments(
+            arguments: Map<String, JsonElement>,
+            current: Recording,
+        ): JsonObject {
+            val output = current.outputs[(arguments["data"] as? JsonPrimitive)?.contentOrNull]
+            if (output == null || arguments.keys.any { it !in FILE_INTENT_ARGUMENTS }) {
+                throw McpToolException.InvalidParams(
+                    "send_intent can be part of the action '${current.name}' being recorded only to open a file: its " +
+                        "data must be what open_file returned in this recording, and it takes no extras",
+                )
+            }
+            return JsonObject(arguments + ("data" to JsonPrimitive("{$output}")))
+        }
+
         // Privacy Mode's stand-ins are only known until the app restarts, so the real text is what gets saved
         private fun savedText(
             value: JsonElement,
@@ -233,7 +282,7 @@ class ActionRecorder
                 )
 
             /** Tools that act on no node, so there is none to find again. */
-            val SCREEN_TOOLS = setOf("press_key", "press_back", "dismiss_keyboard", "open_file")
+            val SCREEN_TOOLS = setOf("press_key", "press_back", "dismiss_keyboard", OPEN_FILE, SEND_INTENT)
 
             /** Tools that change the screen in a way a saved action cannot repeat on another screen or in one app. */
             val REFUSED_TOOLS =
@@ -248,7 +297,6 @@ class ActionRecorder
                     "open_app",
                     "close_app",
                     "open_uri",
-                    "send_intent",
                     "press_home",
                     "press_recents",
                     "open_notifications",

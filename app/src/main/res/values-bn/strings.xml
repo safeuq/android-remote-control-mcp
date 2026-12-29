@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">ক্যামেরার ফটো সেভ</string>
     <string name="mcp_tool_send_intent">ইনটেন্ট পাঠান</string>
     <string name="mcp_tool_open_uri">URI খুলুন</string>
-    <string name="mcp_tool_open_file">অ্যাপে ফাইল খুলুন</string>
+    <string name="mcp_tool_open_file">খোলার জন্য ফাইল প্রস্তুত করুন</string>
     <string name="mcp_tool_notification_list">বিজ্ঞপ্তির তালিকা</string>
     <string name="mcp_tool_notification_open">বিজ্ঞপ্তি খোলা</string>
     <string name="mcp_tool_notification_dismiss">বিজ্ঞপ্তি খারিজ</string>
@@ -295,7 +295,7 @@
     <string name="tool_call_action_save_camera_video">ভিডিও রেকর্ড করা হচ্ছে</string>
     <string name="tool_call_action_send_intent">Android ইনটেন্ট পাঠানো হচ্ছে</string>
     <string name="tool_call_action_open_uri">লিঙ্ক খোলা হচ্ছে</string>
-    <string name="tool_call_action_open_file">অ্যাপে ফাইল খোলা হচ্ছে</string>
+    <string name="tool_call_action_open_file">খোলার জন্য ফাইল প্রস্তুত করা হচ্ছে</string>
     <string name="tool_call_action_notification_list">বিজ্ঞপ্তি তালিকাভুক্ত করা হচ্ছে</string>
     <string name="tool_call_action_notification_open">একটি বিজ্ঞপ্তি খোলা হচ্ছে</string>
     <string name="tool_call_action_notification_dismiss">বিজ্ঞপ্তি খারিজ করা হচ্ছে</string>
@@ -1144,7 +1144,8 @@
     <string name="apps_step_press_key">%1$s টিপুন</string>
     <string name="apps_step_back">ফিরে যান</string>
     <string name="apps_step_close_keyboard">কীবোর্ড বন্ধ করুন</string>
-    <string name="apps_step_open_file">%1$s ফাইলটি খুলুন</string>
+    <string name="apps_step_open_file">%1$s ফাইলটি প্রস্তুত করুন</string>
+    <string name="apps_step_send_file">%1$s-এ ফাইলটি খুলুন</string>
     <string name="apps_step_other">%1$s চালান</string>
     <string name="apps_step_optional">শুধু যখন অ্যাপ এটি দেখায় এবং %1$s true হয়</string>
     <string name="apps_step_index">একাধিক মিল থাকলে, কোনটি তা %1$s জানায়</string>

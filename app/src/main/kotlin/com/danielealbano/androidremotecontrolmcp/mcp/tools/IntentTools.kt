@@ -182,7 +182,7 @@ class SendIntentHandler
                     buildJsonObject {
                         putStringProperty("type", "The intent delivery type: 'activity', 'broadcast', or 'service'")
                         putStringProperty("action", "The intent action (e.g., 'android.intent.action.VIEW')")
-                        putStringProperty("data", "Data URI for the intent")
+                        putStringProperty("data", DATA_DESCRIPTION)
                         putStringProperty("component", COMPONENT_DESCRIPTION)
                         putStringProperty("package", PACKAGE_DESCRIPTION)
                         putObjectProperty("extras", EXTRAS_DESCRIPTION)
@@ -204,6 +204,9 @@ class SendIntentHandler
                 "Send an Android intent. Supports starting activities, " +
                     "sending broadcasts, and starting services. Use for opening specific " +
                     "settings pages, triggering app-specific actions, or sending broadcasts."
+            private const val DATA_DESCRIPTION =
+                "Data URI for the intent. The URI open_file returned opens that file: " +
+                    "it needs the package or component of the app that gets it"
             private const val COMPONENT_DESCRIPTION =
                 "Target component as 'package/class' " +
                     "(e.g., 'com.example.app/com.example.app.MyActivity')"
@@ -321,9 +324,10 @@ class OpenUriHandler
 /**
  * MCP tool handler for `open_file`.
  *
- * Opens a file of the shared storage in another app, asking the user for "All files access" when it is missing.
+ * Returns the URI of a file of the shared storage, for `send_intent` to open it in an app, asking the user for "All
+ * files access" when it is missing.
  *
- * **Input**: `{ "path": "Download/report.pdf", "app": "com.example.reader" }`
+ * **Input**: `{ "path": "Download/report.pdf" }`
  */
 class OpenFileHandler
     @Inject
@@ -333,12 +337,9 @@ class OpenFileHandler
     ) {
         fun execute(arguments: JsonObject?): CallToolResult {
             val path = McpToolUtils.requireString(arguments, "path")
-            val app = McpToolUtils.requireString(arguments, "app")
-            val activity = McpToolUtils.optionalString(arguments, "activity", "").ifEmpty { null }
             val mimeType = McpToolUtils.optionalString(arguments, "mime_type", "").ifEmpty { null }
             // With Privacy Mode on the name may hold placeholders: the real one is never returned
-            sharedFileOpener.open(substitutor.substitute(path), app, activity, mimeType)
-            return McpToolUtils.textResult("Sent '$path' to $app: read the screen to see whether the app opened it")
+            return McpToolUtils.textResult(sharedFileOpener.uriFor(path, substitutor.substitute(path), mimeType))
         }
 
         fun register(
@@ -349,10 +350,12 @@ class OpenFileHandler
                 toolName = TOOL_NAME,
                 name = "$toolNamePrefix$TOOL_NAME",
                 description =
-                    "Open a file of the device's shared storage in an app, which can then read that file. Works " +
-                        "also for files outside the storage locations the file tools can use, except those under " +
-                        "Android/data and Android/obb. Needs Android's \"All files access\": when it is missing, the " +
-                        "device asks its user for it.",
+                    "Get the URI of a file of the device's shared storage, to open the file in an app: give it as " +
+                        "the data of send_intent, with type activity, action android.intent.action.VIEW and the app " +
+                        "as package. That app can then read this file. Opens nothing itself. Works also for files " +
+                        "outside the storage locations the file tools can use, except those under Android/data and " +
+                        "Android/obb. Needs Android's \"All files access\": when it is missing, the device asks its " +
+                        "user for it.",
                 inputSchema =
                     ToolSchema(
                         properties =
@@ -361,20 +364,12 @@ class OpenFileHandler
                                     put("type", "string")
                                     put("description", "Path in the shared storage, like Download/report.pdf")
                                 }
-                                putJsonObject("app") {
-                                    put("type", "string")
-                                    put("description", "Package name of the app that opens the file")
-                                }
-                                putJsonObject("activity") {
-                                    put("type", "string")
-                                    put("description", "Class of the app's screen that opens it, like .ImportActivity")
-                                }
                                 putJsonObject("mime_type") {
                                     put("type", "string")
                                     put("description", "Type of the file. Default: by the file's extension")
                                 }
                             },
-                        required = listOf("path", "app"),
+                        required = listOf("path"),
                     ),
             ) { request -> execute(request.arguments) }
         }

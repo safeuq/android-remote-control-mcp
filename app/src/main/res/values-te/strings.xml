@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">కెమెరా ఫోటో సేవ్ చేయి</string>
     <string name="mcp_tool_send_intent">ఇంటెంట్ పంపు</string>
     <string name="mcp_tool_open_uri">URI తెరువు</string>
-    <string name="mcp_tool_open_file">యాప్‌లో ఫైల్ తెరువు</string>
+    <string name="mcp_tool_open_file">తెరవడానికి ఫైల్‌ను సిద్ధం చేయి</string>
     <string name="mcp_tool_notification_list">నోటిఫికేషన్ లిస్ట్</string>
     <string name="mcp_tool_notification_open">నోటిఫికేషన్ తెరువు</string>
     <string name="mcp_tool_notification_dismiss">నోటిఫికేషన్ విస్మరించు</string>
@@ -295,7 +295,7 @@
     <string name="tool_call_action_save_camera_video">వీడియోను రికార్డ్ చేస్తోంది</string>
     <string name="tool_call_action_send_intent">Android ఇంటెంట్‌ను పంపుతోంది</string>
     <string name="tool_call_action_open_uri">లింక్‌ను తెరుస్తోంది</string>
-    <string name="tool_call_action_open_file">యాప్‌లో ఫైల్‌ను తెరుస్తోంది</string>
+    <string name="tool_call_action_open_file">తెరవడానికి ఫైల్‌ను సిద్ధం చేస్తోంది</string>
     <string name="tool_call_action_notification_list">నోటిఫికేషన్‌లను లిస్ట్ చేస్తోంది</string>
     <string name="tool_call_action_notification_open">నోటిఫికేషన్‌ను తెరుస్తోంది</string>
     <string name="tool_call_action_notification_dismiss">నోటిఫికేషన్‌ను విస్మరిస్తోంది</string>
@@ -1144,7 +1144,8 @@
     <string name="apps_step_press_key">%1$s నొక్కు</string>
     <string name="apps_step_back">వెనుకకు వెళ్లు</string>
     <string name="apps_step_close_keyboard">కీబోర్డ్‌ను మూసివేయి</string>
-    <string name="apps_step_open_file">%1$s ఫైల్‌ను తెరువు</string>
+    <string name="apps_step_open_file">%1$s ఫైల్‌ను సిద్ధం చేయి</string>
+    <string name="apps_step_send_file">%1$s లో ఫైల్‌ను తెరువు</string>
     <string name="apps_step_other">%1$sను రన్ చేయి</string>
     <string name="apps_step_optional">యాప్ దీనిని చూపి, %1$s true అయినప్పుడు మాత్రమే</string>
     <string name="apps_step_index">అనేకం సరిపోలితే, ఏది అనేది %1$s చెబుతుంది</string>

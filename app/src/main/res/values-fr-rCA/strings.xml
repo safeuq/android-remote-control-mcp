@@ -12,7 +12,6 @@
     <string name="tool_call_action_open_app">Ouverture d\'une application</string>
     <string name="tool_call_action_list_apps">Liste des applications</string>
     <string name="tool_call_action_close_app">Fermeture d\'une application</string>
-    <string name="tool_call_action_open_file">Ouverture d\'un fichier dans une application</string>
     <string name="permission_accessibility_rationale">Lire l\'écran, toucher, balayer et saisir du texte.</string>
     <string name="permission_calendar_rationale">Lire et modifier les calendriers et les événements, et répondre aux invitations.</string>
     <string name="permission_app_list">Liste des applications installées</string>

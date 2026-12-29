@@ -38,6 +38,8 @@ internal object ActionFile {
                 placeholders.all(PLACEHOLDER::matches) &&
                 selectors.all { it.by in ActionToolHandlers.SELECTOR_CRITERIA && it.value.isNotEmpty() }
         if (!recordable) throw McpToolException.InvalidParams("'${action.name}' is not a recorded action")
+        action.outputs.forEach { LearnedActionStore.requireValidName("output name", it) }
+        requireUsableOutputs(action)
         requireOwnNames(action)
         requireUsableOptions(action, emptySet())
         val indexed = action.steps.indices.filterTo(mutableSetOf()) { action.steps[it].indexName != null }

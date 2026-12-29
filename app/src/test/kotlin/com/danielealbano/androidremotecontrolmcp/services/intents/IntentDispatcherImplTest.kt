@@ -36,6 +36,8 @@ class IntentDispatcherImplTest {
     @MockK
     private lateinit var denials: IntentDenialExplainer
 
+    private val sharedFileOpener = mockk<SharedFileOpener>()
+
     private lateinit var dispatcher: IntentDispatcherImpl
 
     @BeforeEach
@@ -77,7 +79,8 @@ class IntentDispatcherImplTest {
         // The explainer has its own tests: here it gives the fallback, as for a denial it cannot explain
         every { denials.explain(any(), any()) } answers { secondArg() }
 
-        dispatcher = IntentDispatcherImpl(mockContext, denials)
+        every { sharedFileOpener.fileOf(any()) } returns null
+        dispatcher = IntentDispatcherImpl(mockContext, denials, sharedFileOpener)
     }
 
     @AfterEach
@@ -95,6 +98,35 @@ class IntentDispatcherImplTest {
                 val result = dispatcher.sendIntent(SendIntentRequest(type = "activity", data = uri))
 
                 assertTrue(result.exceptionOrNull() is IllegalArgumentException)
+            }
+            verify(exactly = 0) { mockContext.startActivity(any()) }
+        }
+
+    @Test
+    fun `sendIntent gives one app read access to a file that open_file returned`() =
+        runTest {
+            val file = SharedFile(mockk(), "text/plain")
+            every { sharedFileOpener.fileOf(FILE_URI) } returns file
+
+            val result = dispatcher.sendIntent(fileIntent)
+
+            assertTrue(result.isSuccess)
+            verify { anyConstructed<Intent>().setDataAndType(file.uri, "text/plain") }
+            verify { anyConstructed<Intent>().addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            verify(exactly = 1) { mockContext.startActivity(any()) }
+        }
+
+    @Test
+    fun `sendIntent gives no wider access to a file, nor to an app that is not named`() =
+        runTest {
+            every { sharedFileOpener.fileOf(FILE_URI) } returns SharedFile(mockk(), "text/plain")
+            val refused =
+                listOf("WRITE", "PERSISTABLE", "PREFIX").map {
+                    fileIntent.copy(flags = listOf("FLAG_GRANT_${it}_URI_PERMISSION"))
+                } + fileIntent.copy(packageName = null)
+
+            refused.forEach {
+                assertTrue(dispatcher.sendIntent(it).exceptionOrNull() is IllegalArgumentException, "$it")
             }
             verify(exactly = 0) { mockContext.startActivity(any()) }
         }
@@ -901,5 +933,10 @@ class IntentDispatcherImplTest {
                     result.exceptionOrNull()?.message,
                 )
             }
+    }
+
+    private companion object {
+        const val FILE_URI = "content://com.example.arc.sharedfiles/shared/Download/a.txt"
+        val fileIntent = SendIntentRequest(type = "activity", data = FILE_URI, packageName = "com.example.app")
     }
 }

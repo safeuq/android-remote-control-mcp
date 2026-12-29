@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.content.ActivityNotFoundException
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -22,33 +21,43 @@ import com.danielealbano.androidremotecontrolmcp.services.storage.MimeTypeUtils
 import com.danielealbano.androidremotecontrolmcp.utils.Logger
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import javax.inject.Singleton
+
+/** A file handed out to be opened: its [uri], and the type an app is told it has. */
+class SharedFile(
+    val uri: Uri,
+    val mimeType: String,
+)
 
 /**
- * Opens a file of the shared storage in another app, which gets read access to that file and nothing else.
+ * Hands out the files of the shared storage to be opened in another app, by an address that `send_intent` takes. Only
+ * the addresses made here since the app started are taken there, so nothing else can hand out a file.
  *
  * Reading files other apps made needs Android's "All files access": it is asked for when a file is to be opened
  * without it, never before. The errors do not name the file, whose real name may be hidden by Privacy Mode.
  */
+@Singleton
 class SharedFileOpener
     @Inject
     constructor(
         @param:ApplicationContext private val context: Context,
-        private val denials: IntentDenialExplainer,
     ) {
+        private val handedOut = ConcurrentHashMap<String, SharedFile>()
+
         /**
-         * Opens the file at [path], relative to the shared storage, in the app [packageName].
+         * The address of the file at [realPath], relative to the shared storage.
          *
-         * @param activity The class of the screen that opens it, null to let the app choose.
+         * @param path The path as the caller knows it, with Privacy Mode's placeholders: the address is made of it.
          * @param mimeType The type of the file, null to go by its name.
          */
-        fun open(
+        fun uriFor(
             path: String,
-            packageName: String,
-            activity: String?,
+            realPath: String,
             mimeType: String?,
-        ) {
-            val file = sharedFile(path)
+        ): String {
+            val file = sharedFile(realPath)
             if (!Environment.isExternalStorageManager()) {
                 throw McpToolException.PermissionDenied("$ACCESS_NEEDED. ${askForAccess()}. $ACCESS_WARNING")
             }
@@ -58,35 +67,15 @@ class SharedFileOpener
                         "Android keeps the files under Android/data and Android/obb to their own apps",
                 )
             }
-            val uri = FileProvider.getUriForFile(context, authority(context), file)
-            val intent =
-                Intent(Intent.ACTION_VIEW)
-                    .setDataAndType(uri, mimeType ?: MimeTypeUtils.guessMimeType(file.name))
-                    .setPackage(packageName)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            if (activity != null) intent.setComponent(ComponentName.createRelative(packageName, activity))
-            start(intent, packageName)
+            val shown = uriOf(sharedFile(path)).toString()
+            handedOut[shown] = SharedFile(uriOf(file), mimeType ?: MimeTypeUtils.guessMimeType(file.name))
+            return shown
         }
 
-        private fun start(
-            intent: Intent,
-            packageName: String,
-        ) {
-            try {
-                context.startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                Logger.w(TAG, "No screen of $packageName opens the file", e)
-                throw McpToolException.ActionFailed(
-                    "'$packageName' is not installed or has no screen that opens files of type '${intent.type}'. " +
-                        "Give the mime_type the app expects, or the activity that opens the file",
-                )
-            } catch (e: SecurityException) {
-                Logger.w(TAG, "Android refused to open the file in $packageName", e)
-                throw McpToolException.ActionFailed(
-                    denials.explain(e, "Permission denied: Android does not let the app open this file"),
-                )
-            }
-        }
+        /** The file [uriFor] gave the address [uri] for, or null when it gave no such address. */
+        fun fileOf(uri: String): SharedFile? = handedOut[uri]
+
+        private fun uriOf(file: File): Uri = FileProvider.getUriForFile(context, authority(context), file)
 
         private fun sharedFile(path: String): File {
             val root = Environment.getExternalStorageDirectory().canonicalFile

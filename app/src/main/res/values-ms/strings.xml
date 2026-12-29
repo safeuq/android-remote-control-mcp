@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Simpan Foto Kamera</string>
     <string name="mcp_tool_send_intent">Hantar Intent</string>
     <string name="mcp_tool_open_uri">Buka URI</string>
-    <string name="mcp_tool_open_file">Buka Fail dalam Apl</string>
+    <string name="mcp_tool_open_file">Sediakan Fail untuk Dibuka</string>
     <string name="mcp_tool_notification_list">Senaraikan Pemberitahuan</string>
     <string name="mcp_tool_notification_open">Buka Pemberitahuan</string>
     <string name="mcp_tool_notification_dismiss">Ketepikan Pemberitahuan</string>
@@ -293,7 +293,7 @@
     <string name="tool_call_action_save_camera_video">Merakam video</string>
     <string name="tool_call_action_send_intent">Menghantar intent Android</string>
     <string name="tool_call_action_open_uri">Membuka pautan</string>
-    <string name="tool_call_action_open_file">Membuka fail dalam apl</string>
+    <string name="tool_call_action_open_file">Menyediakan fail untuk dibuka</string>
     <string name="tool_call_action_notification_list">Menyenaraikan pemberitahuan</string>
     <string name="tool_call_action_notification_open">Membuka satu pemberitahuan</string>
     <string name="tool_call_action_notification_dismiss">Mengetepikan pemberitahuan</string>
@@ -1120,7 +1120,8 @@
     <string name="apps_step_press_key">Tekan %1$s</string>
     <string name="apps_step_back">Kembali</string>
     <string name="apps_step_close_keyboard">Tutup papan kekunci</string>
-    <string name="apps_step_open_file">Buka fail %1$s</string>
+    <string name="apps_step_open_file">Sediakan fail %1$s</string>
+    <string name="apps_step_send_file">Buka fail dalam %1$s</string>
     <string name="apps_step_other">Jalankan %1$s</string>
     <string name="apps_step_optional">Hanya apabila apl menunjukkannya dan %1$s ialah true</string>
     <string name="apps_step_index">Apabila beberapa sepadan, %1$s menentukan yang mana</string>

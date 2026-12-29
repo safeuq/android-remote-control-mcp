@@ -19,9 +19,34 @@ These six tools save a task inside an app as one action, so an agent works out t
 
 A step never keeps a `node_id` or a position, since both change with the screen: it keeps a selector that matches that node and no other. A label holding one of the example values comes first, with the value replaced by its parameter, then the selector given in the call, the resource id, the description and the text of the node, and at last the ones of the nodes inside it, and when none of them is unique on screen the call is refused before the node is touched. Example values need at least 3 characters and must all differ, because a shorter or repeated one would be found in labels that have nothing to do with it.
 
-[`android_open_file`](intents.md#android_open_file) is recorded too, and its path can hold a parameter, so one action can open a different file at every run.
+### Opening a file
 
-Coordinate gestures, intents, links, opening or closing apps, the home and recents buttons, clipboard writes, opening a notification, shell commands, SMS and calls are refused while recording, and reading tools work as usual without becoming steps. There is one recording at a time and it takes in the calls of every connected client, while a wrong turn that succeeded is a step too, so drop it with `android_learn_cancel` and start again.
+[`android_open_file`](intents.md#android_open_file) is recorded too, and so is the `android_send_intent` that opens the file it returned. The path can hold a parameter, so one action can open a different file at every run. Call both as usual, and they are saved like this:
+
+```json
+[
+  {
+    "tool": "open_file",
+    "arguments": { "path": "Download/{flow}.flo" },
+    "output": "file_uri"
+  },
+  {
+    "tool": "send_intent",
+    "arguments": {
+      "type": "activity",
+      "action": "android.intent.action.VIEW",
+      "data": "{file_uri}",
+      "package": "com.llamalab.automate"
+    }
+  }
+]
+```
+
+What the first step returns is kept under the name in `output` for the rest of the run, and takes the place of `{file_uri}` in the second. The names are given by the recording: `file_uri`, then `file_uri_2` for another file. Any other intent is refused while recording, and so is one with `extras`. To repair such an action from the second step on, call `android_open_file` with the same path again to get the URI: it is not recorded twice.
+
+### What is refused
+
+Coordinate gestures, other intents, links, opening or closing apps, the home and recents buttons, clipboard writes, opening a notification, shell commands, SMS and calls are refused while recording, and reading tools work as usual without becoming steps. There is one recording at a time and it takes in the calls of every connected client, while a wrong turn that succeeded is a step too, so drop it with `android_learn_cancel` and start again.
 
 ### Steps that are not always needed
 

@@ -14,6 +14,7 @@ class IntentDispatcherImpl
     constructor(
         @param:ApplicationContext private val context: Context,
         private val denials: IntentDenialExplainer,
+        private val sharedFileOpener: SharedFileOpener,
     ) : IntentDispatcher {
         override suspend fun sendIntent(request: SendIntentRequest): Result<Unit> {
             if (request.type !in VALID_TYPES) {
@@ -35,7 +36,8 @@ class IntentDispatcherImpl
                 Result.success(Unit)
             } catch (e: ActivityNotFoundException) {
                 Logger.w(TAG, "No activity found to handle intent", e)
-                Result.failure(IllegalArgumentException("No activity found to handle intent"))
+                val hint = if (request.data?.let(sharedFileOpener::fileOf) != null) FILE_HINT else ""
+                Result.failure(IllegalArgumentException("No activity found to handle intent$hint"))
             } catch (e: SecurityException) {
                 Logger.w(TAG, "Permission denied for intent", e)
                 Result.failure(
@@ -62,12 +64,16 @@ class IntentDispatcherImpl
                 intent.action = request.action
             }
 
-            if (request.data != null) {
+            val file = request.data?.let(sharedFileOpener::fileOf)
+            if (file != null) {
+                requireOneReader(request)
+                intent.setDataAndType(file.uri, file.mimeType)
+            } else if (request.data != null) {
                 val data = Uri.parse(request.data)
                 // The app may pass on access to its own files, so a caller could hand out the whole shared storage.
                 // Android accepts a user in front of the authority, as in 0@authority
                 require(data.authority?.substringAfterLast('@') != SharedFileOpener.authority(context)) {
-                    "The files of this app cannot be sent with an intent: open_file opens a shared file in an app"
+                    "open_file has not returned this URI since the app started: call it, and send the URI it returns"
                 }
                 intent.data = data
             }
@@ -81,10 +87,20 @@ class IntentDispatcherImpl
             }
 
             applyFlags(intent, request)
+            if (file != null) intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             request.extras?.forEach { (key, value) ->
                 putExtraWithInference(intent, key, value, request.extrasTypes?.get(key))
             }
             return intent
+        }
+
+        /** A shared file goes to one named app, which can read it, and only until its screen is closed. */
+        private fun requireOneReader(request: SendIntentRequest) {
+            require(request.packageName != null || request.component != null) {
+                "Name the app that gets the file, in package or component"
+            }
+            val refused = request.flags.orEmpty().firstOrNull { it in WIDER_ACCESS_FLAGS }
+            require(refused == null) { "$refused cannot be used with a file of open_file: it is for reading only" }
         }
 
         private fun applyFlags(
@@ -293,6 +309,15 @@ class IntentDispatcherImpl
             private const val TYPE_BROADCAST = "broadcast"
             private const val TYPE_SERVICE = "service"
             private const val FLAG_ACTIVITY_NEW_TASK = "FLAG_ACTIVITY_NEW_TASK"
+            private const val FILE_HINT =
+                ": the app is not installed or has no screen for this type of file. Give open_file the mime_type the " +
+                    "app expects, or name its screen in component"
+            private val WIDER_ACCESS_FLAGS =
+                setOf(
+                    "FLAG_GRANT_WRITE_URI_PERMISSION",
+                    "FLAG_GRANT_PERSISTABLE_URI_PERMISSION",
+                    "FLAG_GRANT_PREFIX_URI_PERMISSION",
+                )
             private val VALID_TYPES = setOf(TYPE_ACTIVITY, TYPE_BROADCAST, TYPE_SERVICE)
 
             private val flagMap: Map<String, Int> by lazy {

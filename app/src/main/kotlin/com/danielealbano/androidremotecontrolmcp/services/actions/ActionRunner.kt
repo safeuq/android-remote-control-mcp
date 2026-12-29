@@ -27,6 +27,11 @@ import javax.inject.Singleton
 
 internal typealias ToolHandler = suspend (CallToolRequest) -> CallToolResult
 
+internal fun textOf(result: CallToolResult): String {
+    val texts = result.content.filterIsInstance<TextContent>()
+    return texts.joinToString("\n") { it.text }
+}
+
 /** Runs learned actions, one at a time, through the handlers of the tools they were recorded from. */
 @Singleton
 @Suppress("TooManyFunctions")
@@ -71,8 +76,14 @@ class ActionRunner
         ): CallToolResult =
             exclusively {
                 openAtFirstScreen(action.packageId)
+                val known = values.toMutableMap()
                 action.steps.forEachIndexed { index, step ->
-                    val error = errorOf { runStep(action, index, values, handlerOf) }
+                    val error =
+                        errorOf {
+                            runStep(action, index, known, handlerOf).also { result ->
+                                step.output?.let { known[it] = textOf(result) }
+                            }
+                        }
                     if (error != null) {
                         return@exclusively failed(
                             "Step ${index + 1} of ${action.steps.size} (${step.tool}) failed: $error\n" +
@@ -310,9 +321,7 @@ class ActionRunner
         /** The error [block] ended with, thrown or returned, or null when it worked. */
         private suspend fun errorOf(block: suspend () -> CallToolResult?): String? =
             try {
-                block()?.takeIf { it.isError == true }?.let { result ->
-                    result.content.filterIsInstance<TextContent>().joinToString("\n") { it.text }
-                }
+                block()?.takeIf { it.isError == true }?.let(::textOf)
             } catch (toolFailure: McpToolException) {
                 toolFailure.message ?: toolFailure::class.simpleName.orEmpty()
             }

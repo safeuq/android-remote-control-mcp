@@ -32,8 +32,15 @@ internal fun stepText(step: ActionStep): UiText {
         "press_back" -> uiText(R.string.apps_step_back)
         "dismiss_keyboard" -> uiText(R.string.apps_step_close_keyboard)
         "open_file" -> uiText(R.string.apps_step_open_file, argument("path"))
+        "send_intent" -> uiText(R.string.apps_step_send_file, mark(appOf(step)))
         else -> uiText(R.string.apps_step_other, mark(step.tool))
     }
+}
+
+/** The app the intent of [step] goes to: Android goes by the component when there is one. */
+private fun appOf(step: ActionStep): String {
+    val target = step.arguments["component"] ?: step.arguments["package"]
+    return (target as? JsonPrimitive)?.contentOrNull.orEmpty().substringBefore('/')
 }
 
 /** The node [selector] names: its label, or the last part of its resource id or class name. */

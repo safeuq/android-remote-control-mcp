@@ -217,8 +217,8 @@
     <string name="mcp_tool_send_intent">Send Intent</string>
     <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; opens a link or address (URI) in the app that handles it -->
     <string name="mcp_tool_open_uri">Open URI</string>
-    <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; opens a file of the device in another app -->
-    <string name="mcp_tool_open_file">Open File in App</string>
+    <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; gets a file of the device ready so that another tool can open it in an app -->
+    <string name="mcp_tool_open_file">Prepare File to Open</string>
     <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; lists the phone's notifications -->
     <string name="mcp_tool_notification_list">Notification List</string>
     <!-- Settings, MCP Tools: name of a tool an AI agent can use, next to its on/off switch, also shown in the banner at the top of the screen while an AI agent uses it; an action name, like a menu item; opens a notification -->
@@ -616,8 +616,8 @@
     <string name="tool_call_action_send_intent">Sending an Android intent</string>
     <!-- Active tool banner: Opens an address without showing it in the banner. -->
     <string name="tool_call_action_open_uri">Opening a link</string>
-    <!-- Active tool banner: Opens a file of the device in another app without showing its name in the banner. -->
-    <string name="tool_call_action_open_file">Opening a file in an app</string>
+    <!-- Active tool banner: Gets a file of the device ready to be opened in an app, without showing its name in the banner. -->
+    <string name="tool_call_action_open_file">Preparing a file to open</string>
     <!-- Active tool banner: Lists received notifications without displaying their contents. -->
     <string name="tool_call_action_notification_list">Listing notifications</string>
     <!-- Active tool banner: Opens one received notification, which launches its app, which is not the same as opening the notification shade (tool_call_action_open_notifications). A status that describes what the AI agent is doing now, never an instruction to the user. -->
@@ -2317,8 +2317,10 @@
     <string name="apps_step_back">Go back</string>
     <!-- A step of an action: closes the on-screen keyboard -->
     <string name="apps_step_close_keyboard">Close the keyboard</string>
-    <!-- A step of an action; %1$s is the path of a file -->
-    <string name="apps_step_open_file">Open the file %1$s</string>
+    <!-- A step of an action: gets a file ready, which the next step opens in an app; %1$s is the path of the file -->
+    <string name="apps_step_open_file">Prepare the file %1$s</string>
+    <!-- A step of an action, after the one that prepares the file; %1$s is the package name of an app, such as com.example.app -->
+    <string name="apps_step_send_file">Open the file in %1$s</string>
     <!-- A step of an action that has no text of its own; %1$s is the technical name of a tool -->
     <string name="apps_step_other">Run %1$s</string>
     <!-- Under a step of an action that is not always needed; %1$s is the name of a value, such as accept; true stays in English -->

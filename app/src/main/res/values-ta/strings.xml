@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">கேமரா படத்தைச் சேமி</string>
     <string name="mcp_tool_send_intent">இன்டென்ட் அனுப்பு</string>
     <string name="mcp_tool_open_uri">URI ஐத் திற</string>
-    <string name="mcp_tool_open_file">ஆப்ஸில் ஃபைலைத் திற</string>
+    <string name="mcp_tool_open_file">திறக்க ஃபைலைத் தயார்செய்</string>
     <string name="mcp_tool_notification_list">அறிவிப்புப் பட்டியல்</string>
     <string name="mcp_tool_notification_open">அறிவிப்பைத் திற</string>
     <string name="mcp_tool_notification_dismiss">அறிவிப்பை நிராகரி</string>
@@ -295,7 +295,7 @@
     <string name="tool_call_action_save_camera_video">வீடியோவைப் பதிவு செய்கிறது</string>
     <string name="tool_call_action_send_intent">Android intent அனுப்புகிறது</string>
     <string name="tool_call_action_open_uri">இணைப்பைத் திறக்கிறது</string>
-    <string name="tool_call_action_open_file">ஆப்ஸில் ஃபைலைத் திறக்கிறது</string>
+    <string name="tool_call_action_open_file">திறக்க ஃபைலைத் தயார்செய்கிறது</string>
     <string name="tool_call_action_notification_list">அறிவிப்புகளைப் பட்டியலிடுகிறது</string>
     <string name="tool_call_action_notification_open">அறிவிப்பைத் திறக்கிறது</string>
     <string name="tool_call_action_notification_dismiss">அறிவிப்பை நிராகரிக்கிறது</string>
@@ -1144,7 +1144,8 @@
     <string name="apps_step_press_key">%1$s ஐ அழுத்து</string>
     <string name="apps_step_back">பின்செல்</string>
     <string name="apps_step_close_keyboard">கீபோர்டை மூடு</string>
-    <string name="apps_step_open_file">%1$s ஃபைலைத் திற</string>
+    <string name="apps_step_open_file">%1$s ஃபைலைத் தயார்செய்</string>
+    <string name="apps_step_send_file">%1$s இல் ஃபைலைத் திற</string>
     <string name="apps_step_other">%1$s ஐ இயக்கு</string>
     <string name="apps_step_optional">ஆப்ஸ் இதைக் காட்டி, %1$s true ஆக இருக்கும்போது மட்டும்</string>
     <string name="apps_step_index">பல பொருந்தினால், எது என்பதை %1$s குறிக்கும்</string>

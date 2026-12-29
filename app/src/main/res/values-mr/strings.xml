@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">कॅमेरा फोटो सेव्ह करा</string>
     <string name="mcp_tool_send_intent">इंटेंट पाठवा</string>
     <string name="mcp_tool_open_uri">URI उघडा</string>
-    <string name="mcp_tool_open_file">अ‍ॅपमध्ये फाइल उघडा</string>
+    <string name="mcp_tool_open_file">उघडण्यासाठी फाइल तयार करा</string>
     <string name="mcp_tool_notification_list">सूचनांची सूची</string>
     <string name="mcp_tool_notification_open">सूचना उघडा</string>
     <string name="mcp_tool_notification_dismiss">सूचना डिसमिस करा</string>
@@ -295,7 +295,7 @@
     <string name="tool_call_action_save_camera_video">व्हिडिओ रेकॉर्ड करत आहे</string>
     <string name="tool_call_action_send_intent">Android इंटेंट पाठवत आहे</string>
     <string name="tool_call_action_open_uri">लिंक उघडत आहे</string>
-    <string name="tool_call_action_open_file">अ‍ॅपमध्ये फाइल उघडत आहे</string>
+    <string name="tool_call_action_open_file">उघडण्यासाठी फाइल तयार करत आहे</string>
     <string name="tool_call_action_notification_list">सूचना सूचीबद्ध करत आहे</string>
     <string name="tool_call_action_notification_open">एक सूचना उघडत आहे</string>
     <string name="tool_call_action_notification_dismiss">सूचना डिसमिस करत आहे</string>
@@ -1144,7 +1144,8 @@
     <string name="apps_step_press_key">%1$s दाबा</string>
     <string name="apps_step_back">मागे जा</string>
     <string name="apps_step_close_keyboard">कीबोर्ड बंद करा</string>
-    <string name="apps_step_open_file">%1$s फाइल उघडा</string>
+    <string name="apps_step_open_file">%1$s फाइल तयार करा</string>
+    <string name="apps_step_send_file">%1$s मध्ये फाइल उघडा</string>
     <string name="apps_step_other">%1$s चालवा</string>
     <string name="apps_step_optional">फक्त अ‍ॅपने ते दाखवल्यास आणि %1$s true असल्यास</string>
     <string name="apps_step_index">अनेक जुळण्या असल्यास, कोणती ते %1$s सांगते</string>

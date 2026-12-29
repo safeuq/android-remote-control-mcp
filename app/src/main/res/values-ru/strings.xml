@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Сохранить фото</string>
     <string name="mcp_tool_send_intent">Отправить интент</string>
     <string name="mcp_tool_open_uri">Открыть URI</string>
-    <string name="mcp_tool_open_file">Открыть файл в приложении</string>
+    <string name="mcp_tool_open_file">Подготовить файл к открытию</string>
     <string name="mcp_tool_notification_list">Список уведомлений</string>
     <string name="mcp_tool_notification_open">Открыть уведомление</string>
     <string name="mcp_tool_notification_dismiss">Скрыть уведомление</string>
@@ -299,7 +299,7 @@
     <string name="tool_call_action_save_camera_video">Запись видео</string>
     <string name="tool_call_action_send_intent">Отправка интента Android</string>
     <string name="tool_call_action_open_uri">Открытие ссылки</string>
-    <string name="tool_call_action_open_file">Открытие файла в приложении</string>
+    <string name="tool_call_action_open_file">Подготовка файла к открытию</string>
     <string name="tool_call_action_notification_list">Список уведомлений</string>
     <string name="tool_call_action_notification_open">Открытие уведомления</string>
     <string name="tool_call_action_notification_dismiss">Скрытие уведомления</string>
@@ -1192,7 +1192,8 @@
     <string name="apps_step_press_key">Нажать %1$s</string>
     <string name="apps_step_back">Назад</string>
     <string name="apps_step_close_keyboard">Закрыть клавиатуру</string>
-    <string name="apps_step_open_file">Открыть файл %1$s</string>
+    <string name="apps_step_open_file">Подготовить файл %1$s</string>
+    <string name="apps_step_send_file">Открыть файл в %1$s</string>
     <string name="apps_step_other">Выполнить %1$s</string>
     <string name="apps_step_optional">Только если приложение это показывает и %1$s равно true</string>
     <string name="apps_step_index">Если совпадений несколько, %1$s указывает нужное</string>

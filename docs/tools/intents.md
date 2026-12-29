@@ -1,6 +1,6 @@
 # Intents
 
-These three tools send Android intents, which is how apps start each other's screens and services, so a model can open a settings page, a deep link or an app-specific action directly instead of navigating to it, where `android_send_intent` gives full control over the intent, `android_open_uri` opens a URI the way a tap on a link does, and `android_open_file` opens a file of the phone in the app you name.
+These three tools send Android intents, which is how apps start each other's screens and services, so a model can open a settings page, a deep link or an app-specific action directly instead of navigating to it, where `android_send_intent` gives full control over the intent, `android_open_uri` opens a URI the way a tap on a link does, and `android_open_file` gives the URI of a file of the phone, for `android_send_intent` to open it in an app.
 
 ## `android_send_intent`
 
@@ -10,7 +10,7 @@ Sends an intent that starts an activity, sends a broadcast or starts a service, 
 |---|---|---|---|
 | `type` | string | | `activity`, `broadcast` or `service` |
 | `action` | string | | The intent action, such as `android.intent.action.VIEW` |
-| `data` | string | | The data URI of the intent |
+| `data` | string | | The data URI of the intent, which can be the one [`android_open_file`](#android_open_file) returned |
 | `component` | string | | The target as `package/class`, such as `com.example.app/com.example.app.MyActivity` |
 | `package` | string | | The target package, like `am -p`, which lets a broadcast reach a receiver declared in that app's manifest without its class name |
 | `extras` | object | | The extras, with their types taken from the JSON values |
@@ -68,23 +68,36 @@ The call fails with invalid params when `uri` is missing, and with an action fai
 
 ## `android_open_file`
 
-Opens a file of the shared storage in an app, which gets read access to that file and nothing else, and returns `Sent '<path>' to <app>: read the screen to see whether the app opened it`. It reaches the files outside the [storage locations](files.md) and those another app made too, except the ones under `Android/data` and `Android/obb`, which Android keeps to their own apps. It exists only in this fork.
+Returns the URI of a file of the shared storage, such as `content://com.danielealbano.androidremotecontrolmcp.sharedfiles/shared/Download/Charge%20alarm.flo`, and opens nothing itself: `android_send_intent` opens the file with that URI as its `data`. It reaches the files outside the [storage locations](files.md) and those another app made too, except the ones under `Android/data` and `Android/obb`, which Android keeps to their own apps. It exists only in this fork.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `path` | string | | The path in the shared storage, such as `Download/report.pdf` |
-| `app` | string | | The package name of the app that opens the file, such as `com.llamalab.automate` |
-| `activity` | string | | The class of the screen that opens it, such as `.FlowImportActivity`, for an app with several |
-| `mime_type` | string | by the extension | The type of the file, for an app that opens only its own type |
+| `mime_type` | string | by the extension | The type of the file, for an app that opens only its own type, which `android_send_intent` then puts in the intent |
+
+First get the URI:
 
 ```json
-{ "path": "Download/Charge alarm.flo", "app": "com.llamalab.automate" }
+{ "path": "Download/Charge alarm.flo" }
 ```
+
+Then send it to the app with `android_send_intent`:
+
+```json
+{
+  "type": "activity",
+  "action": "android.intent.action.VIEW",
+  "data": "content://com.danielealbano.androidremotecontrolmcp.sharedfiles/shared/Download/Charge%20alarm.flo",
+  "package": "com.llamalab.automate"
+}
+```
+
+The app gets read access to that file and nothing else. The intent must name it in `package` or `component`, and is refused with a flag that gives more: `FLAG_GRANT_WRITE_URI_PERMISSION`, `FLAG_GRANT_PERSISTABLE_URI_PERMISSION` or `FLAG_GRANT_PREFIX_URI_PERMISSION`. Only a URI that `android_open_file` returned is taken, exactly as it returned it, and only until Android Remote Control MCP restarts, after which the file has to be opened again. With [Privacy Mode](../guides/privacy-mode.md) on, the URI holds the placeholders that were in `path`, and still leads to the real file.
 
 The tool needs Android's All files access, and nobody is asked for it before the tool is used: a call without it opens Android's page for it on the phone, or shows a notification that opens it when the phone is locked, and fails with a permission error that tells which of the two happened, so switch the access on and call the tool again. What that access means for the other tools is in the [security guide](../guides/security.md#all-files-access).
 
-The call fails with invalid params when `path` or `app` is missing or the path leaves the shared storage, and with an action failed error when there is no such file, the app is not installed or has no screen for that type of file, or Android denies it.
+The call fails with invalid params when `path` is missing or the path leaves the shared storage, and with an action failed error when there is no such file.
 
 ## Security
 
-`android_send_intent` can start any exported activity, send any broadcast and start any service of the phone, so authentication is what keeps it away from strangers, and since `flags` accepts every intent flag, `FLAG_GRANT_READ_URI_PERMISSION` and `FLAG_GRANT_WRITE_URI_PERMISSION` included, a call can also give the target app temporary access to a URI. The server log keeps only the scheme and the host of the URIs these tools receive, as in `https://example.com/...`, so their paths and queries never end up in the log. The tool refuses the URIs of the files of the app itself, which only `android_open_file` hands out, one file at a time and for reading only.
+`android_send_intent` can start any exported activity, send any broadcast and start any service of the phone, so authentication is what keeps it away from strangers, and since `flags` accepts every intent flag, `FLAG_GRANT_READ_URI_PERMISSION` and `FLAG_GRANT_WRITE_URI_PERMISSION` included, a call can also give the target app temporary access to a URI. The server log keeps only the scheme and the host of the URIs these tools receive, as in `https://example.com/...`, so their paths and queries never end up in the log. The tool refuses the URIs of the files of the app itself, except a URI that `android_open_file` returned, which gives one app one file, for reading only.

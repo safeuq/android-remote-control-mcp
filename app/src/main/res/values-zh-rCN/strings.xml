@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">保存相机照片</string>
     <string name="mcp_tool_send_intent">发送 Intent</string>
     <string name="mcp_tool_open_uri">打开 URI</string>
-    <string name="mcp_tool_open_file">在应用中打开文件</string>
+    <string name="mcp_tool_open_file">准备要打开的文件</string>
     <string name="mcp_tool_notification_list">列出通知</string>
     <string name="mcp_tool_notification_open">打开通知</string>
     <string name="mcp_tool_notification_dismiss">关闭通知</string>
@@ -293,7 +293,7 @@
     <string name="tool_call_action_save_camera_video">正在录制视频</string>
     <string name="tool_call_action_send_intent">正在发送 Android Intent</string>
     <string name="tool_call_action_open_uri">正在打开链接</string>
-    <string name="tool_call_action_open_file">正在应用中打开文件</string>
+    <string name="tool_call_action_open_file">正在准备要打开的文件</string>
     <string name="tool_call_action_notification_list">正在读取通知列表</string>
     <string name="tool_call_action_notification_open">正在打开通知</string>
     <string name="tool_call_action_notification_dismiss">正在关闭通知</string>
@@ -1120,7 +1120,8 @@
     <string name="apps_step_press_key">按 %1$s 键</string>
     <string name="apps_step_back">返回</string>
     <string name="apps_step_close_keyboard">关闭键盘</string>
-    <string name="apps_step_open_file">打开文件 %1$s</string>
+    <string name="apps_step_open_file">准备文件 %1$s</string>
+    <string name="apps_step_send_file">在 %1$s 中打开文件</string>
     <string name="apps_step_other">运行 %1$s</string>
     <string name="apps_step_optional">仅当应用显示该项且 %1$s 为 true 时</string>
     <string name="apps_step_index">有多个匹配项时，由 %1$s 指定是哪一个</string>

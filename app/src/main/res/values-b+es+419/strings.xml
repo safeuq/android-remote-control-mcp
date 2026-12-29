@@ -102,7 +102,7 @@
     <string name="mcp_tool_save_camera_photo">Guardar foto</string>
     <string name="mcp_tool_send_intent">Enviar intent</string>
     <string name="mcp_tool_open_uri">Abrir URI</string>
-    <string name="mcp_tool_open_file">Abrir archivo en app</string>
+    <string name="mcp_tool_open_file">Preparar archivo para abrir</string>
     <string name="mcp_tool_notification_list">Listar notificaciones</string>
     <string name="mcp_tool_notification_open">Abrir notificación</string>
     <string name="mcp_tool_notification_dismiss">Descartar notificación</string>
@@ -297,7 +297,7 @@
     <string name="tool_call_action_save_camera_video">Grabando un video</string>
     <string name="tool_call_action_send_intent">Enviando un intent de Android</string>
     <string name="tool_call_action_open_uri">Abriendo un vínculo</string>
-    <string name="tool_call_action_open_file">Abriendo un archivo en una app</string>
+    <string name="tool_call_action_open_file">Preparando un archivo para abrirlo</string>
     <string name="tool_call_action_notification_list">Listando notificaciones</string>
     <string name="tool_call_action_notification_open">Abriendo una notificación</string>
     <string name="tool_call_action_notification_dismiss">Descartando una notificación</string>
@@ -1168,7 +1168,8 @@
     <string name="apps_step_press_key">Presionar %1$s</string>
     <string name="apps_step_back">Volver</string>
     <string name="apps_step_close_keyboard">Cerrar el teclado</string>
-    <string name="apps_step_open_file">Abrir el archivo %1$s</string>
+    <string name="apps_step_open_file">Preparar el archivo %1$s</string>
+    <string name="apps_step_send_file">Abrir el archivo en %1$s</string>
     <string name="apps_step_other">Ejecutar %1$s</string>
     <string name="apps_step_optional">Solo cuando la app lo muestra y %1$s es true</string>
     <string name="apps_step_index">Cuando coinciden varios, %1$s indica cuál</string>
